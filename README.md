@@ -13,6 +13,7 @@ Um ambiente aberto para estudar a Bíblia a fundo em português: o texto integra
 | [`biblioteca.html`](biblioteca.html) | Os **73 livros** (1.336 capítulos, 35.794 versículos). Um toque num versículo abre o original palavra a palavra, os textos ligados a ele e um espaço para anotar. O capítulo inteiro também pode ser lido no original e na Septuaginta. |
 | [`palavras.html`](palavras.html) | Busca no texto português, hebraico e grego. Cada lema tem glosa, transliteração, distribuição por livro e todas as ocorrências (13.920 lemas, 443.066 palavras), mais as 555.658 palavras da Septuaginta. A ficha mostra que palavras gregas traduzem um termo hebraico, e o caminho inverso. |
 | [`lugares.html`](lugares.html) | Os **1.285 lugares** citados no cânon comum, no mapa, com filtro por capítulo, grau de segurança da localização e versículos. |
+| [`sinopse.html`](sinopse.html) | Os quatro Evangelhos em colunas: **247 episódios** que cobrem todos os 3.779 versículos, em português ou em grego, com as palavras em comum marcadas por grupo de Evangelhos. |
 | [`trilhas.html`](trilhas.html) | Oito percursos guiados com pergunta, texto, original e progresso guardado: presença, *hésed*, águas, o Servo, o Antigo no Novo, a Septuaginta, primeiros passos em hebraico, Paulo. |
 | [`alfabetos.html`](alfabetos.html) | Hebraico e grego do zero: letras, vogais, exercício e a soma das letras (gematria e isopsefia). |
 | [`caderno.html`](caderno.html) | Anotações e destaques, guardados só no aparelho, com exportação e importação. |
@@ -60,13 +61,13 @@ Ao publicar mudanças que renomeiem arquivos, suba também a versão de `CACHE` 
 - As glosas que ainda faltam em português aparecem em inglês (cerca de 5% das palavras da Septuaginta, 7% das do Novo Testamento e 10% das hebraicas).
 - A Septuaginta é a de Brenton (1851), baseada sobretudo no Códice Vaticano, e não uma edição crítica como Rahlfs ou Göttingen. Lemas e correspondências com o hebraico foram atribuídos por programa, sem revisão especializada: a correspondência é uma estimativa estatística, não um alinhamento manual.
 - Tobias, Judite, Eclesiástico, as adições a Ester e alguns outros capítulos seguem no grego uma divisão de versículos diferente da portuguesa. O atlas mostra o capítulo grego inteiro, sem ligar versículo a versículo.
+- A divisão da sinopse em episódios é do atlas, na ordem tradicional das sinopses; nos trechos que cada Evangelho põe em outro momento, a correspondência é uma escolha editorial. Em português, as palavras em comum são achadas pela grafia (início da palavra) e dependem da tradução; em grego, pelo lema, sem contar artigos, pronomes, preposições e conjunções.
 - As referências cruzadas cobrem só os 66 livros do cânon comum.
 - As referências cruzadas são de origem coletiva, ordenadas por votos, e não representam uma tradição exegética específica.
 - As localizações discutidas nas jornadas trazem a hipótese adotada e o selo *debatido*; a rota do Êxodo é a mais incerta.
 
 ## Próximos passos possíveis
 
-- Sinopse dos Evangelhos em colunas.
 - Trilhas novas: Salmos, parábolas, Apocalipse e seus ecos no Antigo Testamento.
 - Leitura paralela com uma segunda tradução de licença aberta.
 

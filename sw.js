@@ -3,7 +3,7 @@
    que cada visita veja a versão publicada — e nunca um HTML novo com
    dados, código ou estilo velhos. Mapas, fontes, corpus e dados/: stale-while-revalidate. */
 "use strict";
-var CACHE = "atlas-biblico-v5";
+var CACHE = "atlas-biblico-v6";
 var CORE = ["./", "index.html", "assets/atlas.css", "assets/tema.js", "assets/ui.js", "assets/icone.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
