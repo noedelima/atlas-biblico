@@ -42,7 +42,7 @@ var AF = [
   {id:"a-sem502", sobre:"sem", fonte:"calc", conf:"der",
    txt:"Nascimento de Sem derivado: Arfaxade nasce 2 anos após o Dilúvio quando Sem tem 100 (Gn 11:10) → Sem nasce quando Noé tem 502; o '500' de Gn 5:32 abrange os três filhos."},
   {id:"a-tera", sobre:"tera", fonte:"acad", conf:"deb",
-   txt:"Abrão nasce quando Terá tem 70 (leitura direta de Gn 11:26) ou 130 (harmonização de Gn 11:32 com At 7:4). O atlas exibe 70 e anota o crux."},
+   txt:"Abrão nasce quando Terá tem 70 (leitura direta de Gn 11:26) ou 130 (harmonização de Gn 11:32 com At 7:4). O atlas exibe 70 e anota a questão."},
   {id:"a-babel-pelegue", sobre:"ev-babel", fonte:"trad", conf:"prob",
    txt:"“Nos seus dias repartiu-se a terra” (Gn 10:25): a leitura tradicional situa a dispersão de Babel dentro da vida de Pelegue."},
   {id:"a-eden", sobre:"eden", fonte:"acad", conf:"deb",
@@ -147,7 +147,7 @@ var PESSOAS = [
    txt:"E viveu Terá setenta anos, e gerou a Abrão, a Naor e a Harã. […] E foram os dias de Terá duzentos e cinco anos; e morreu Terá em Harã."},
   {id:"abrao", nome:"Abrão", he:"אַבְרָם", sig:"pai exaltado", ref:"Gn 11:26; 12:1-4", linha:"sem", pericope:"p12", pai:"tera",
    c:{TM:[100,175],LXX:[100,175],PS:[100,175]}, ponte:"F2",
-   modulo:{href:"patriarcas.html#abraao", label:"seguir a jornada — Patriarcas (F2)"},
+   modulo:{href:"patriarcas.html#abraao", label:"seguir a jornada — Patriarcas"},
    txt:"Ora, o Senhor disse a Abrão: Sai-te da tua terra, e da tua parentela, e da casa de teu pai, para a terra que eu te mostrarei. E far-te-ei uma grande nação, e abençoar-te-ei […] e em ti serão benditas todas as famílias da terra."},
 
   /* fora das linhas numeradas */
@@ -158,10 +158,10 @@ var PESSOAS = [
   {id:"abel", nome:"Abel", he:"הֶבֶל", sig:"sopro, vapor", ref:"Gn 4:2-10", linha:"caim", pericope:"p4", pai:"adao", c:null,
    txt:"E Abel foi pastor de ovelhas, e Caim foi lavrador da terra. […] E atentou o Senhor para Abel e para a sua oferta. […] A voz do sangue do teu irmão clama a mim desde a terra."},
   {id:"cam", nome:"Cam", he:"חָם", sig:"quente (?)", ref:"Gn 10:6-20", linha:"noe-filhos", pericope:"p9", pai:"noe", c:null,
-   modulo:{href:"tabua-nacoes.html", label:"70 nações — módulo 2"},
+   modulo:{href:"tabua-nacoes.html", label:"70 nações — Patriarcas"},
    txt:"E os filhos de Cam são: Cuxe, e Mizraim, e Pute, e Canaã."},
   {id:"jafe", nome:"Jafé", he:"יֶפֶת", sig:"que Ele alargue (Gn 9:27)", ref:"Gn 10:2-5", linha:"noe-filhos", pericope:"p9", pai:"noe", c:null,
-   modulo:{href:"tabua-nacoes.html", label:"70 nações — módulo 2"},
+   modulo:{href:"tabua-nacoes.html", label:"70 nações — Patriarcas"},
    txt:"Os filhos de Jafé são: Gomer, e Magogue, e Madai, e Javã, e Tubal, e Meseque, e Tiras."}
 ];
 
@@ -194,7 +194,7 @@ var EVENTOS = [
   {id:"ev-criacao", nome:"Criação",              tipo:"marco", pericope:"p1"},
   {id:"ev-diluvio", nome:"Dilúvio",              tipo:"marco", pericope:"p7",  lugar:"ararat"},
   {id:"ev-babel",   nome:"Babel — a dispersão",  tipo:"faixa", pericope:"p10", lugar:"sinar", af:["a-babel-pelegue"]},
-  {id:"ev-ur",      nome:"Partida de Ur (→ F2)", tipo:"rota",  pericope:"p12", rota:["ur","hara","canaa"]}
+  {id:"ev-ur",      nome:"Partida de Ur", tipo:"rota",  pericope:"p12", rota:["ur","hara","canaa"]}
 ];
 
 /* ── PERÍCOPES — a espinha canônica de Gn 1–11 ──────────────────── */
@@ -223,7 +223,7 @@ var PERICOPES = [
    resumo:"Dez patriarcas, dez longevidades — e Enoque, que não morreu.",
    texto:"Este é o livro das gerações de Adão. No dia em que Deus criou o homem, à semelhança de Deus o fez. […] E andou Enoque com Deus; e já não apareceu, porquanto Deus para si o tomou.",
    paralelos:[{r:"Lc 3:36-38",n:"genealogia de Jesus"},{r:"1Cr 1:1-4",n:"o espelho do cronista"},{r:"Hb 11:5",n:"Enoque trasladado"},{r:"Jd 14-15",n:"a profecia de Enoque"}],
-   pessoas:["adao","sete","enos","caina","maalalel","jarede","enoque","matusalem","lameque","noe"], lugares:[], modulo:{href:"genesis5.html", label:"ver o módulo 1 — linha do tempo de Gn 5"}},
+   pessoas:["adao","sete","enos","caina","maalalel","jarede","enoque","matusalem","lameque","noe"], lugares:[], modulo:{href:"genesis5.html", label:"ver as longevidades — linha do tempo de Gn 5"}},
   {id:"p6", ref:"Gn 6:1-8", titulo:"A corrupção da terra",
    resumo:"A maldade se multiplica; Noé acha graça.",
    texto:"E viu o Senhor que a maldade do homem se multiplicara sobre a terra, e que toda imaginação dos pensamentos de seu coração era só má continuamente. […] Noé, porém, achou graça aos olhos do Senhor.",
@@ -243,7 +243,7 @@ var PERICOPES = [
    resumo:"Setenta povos de três linhagens repovoam o mapa.",
    texto:"Estas, pois, são as gerações dos filhos de Noé: Sem, Cam e Jafé; e nasceram-lhes filhos depois do dilúvio. […] Destes foram repartidas as ilhas das nações nas suas terras, cada qual segundo a sua língua, segundo as suas famílias, entre as suas nações.",
    paralelos:[{r:"1Cr 1:5-23",n:"o espelho do cronista"},{r:"At 17:26",n:"de um só fez toda a raça"},{r:"Dt 32:8",n:"repartiu as heranças às nações"},{r:"Ap 7:9",n:"de todas as nações, no fim"}],
-   pessoas:["sem","cam","jafe"], lugares:["sinar","ereque","acade","ninive","cala"], modulo:{href:"tabua-nacoes.html", label:"ver o módulo 2 — mapa da Tábua das Nações"}},
+   pessoas:["sem","cam","jafe"], lugares:["sinar","ereque","acade","ninive","cala"], modulo:{href:"tabua-nacoes.html", label:"ver o mapa da Tábua das Nações"}},
   {id:"p10", ref:"Gn 11:1-9", titulo:"Babel",
    resumo:"Uma língua, uma torre — e a confusão que dispersa.",
    texto:"E era toda a terra de uma mesma língua e de uma mesma fala. […] Eia, edifiquemos nós uma cidade e uma torre cujo cume toque nos céus […] Por isso se chamou o seu nome Babel, porquanto ali confundiu o Senhor a língua de toda a terra.",
@@ -259,7 +259,7 @@ var PERICOPES = [
    texto:"E tomou Terá a Abrão, seu filho, e a Ló, filho de Harã, filho de seu filho, e a Sarai, sua nora […] e saíram com eles de Ur dos Caldeus, para irem à terra de Canaã; e vieram até Harã, e habitaram ali.",
    paralelos:[{r:"At 7:2-4",n:"Estêvão: da Mesopotâmia a Harã"},{r:"Js 24:2",n:"“dalém do rio” serviram a outros deuses"},{r:"Ne 9:7",n:"que escolheste a Abrão e o tiraste de Ur"},{r:"Hb 11:8",n:"saiu, sem saber para onde ia"}],
    pessoas:["tera","abrao"], lugares:["ur","hara","canaa"], evento:"ev-ur",
-   modulo:{href:"patriarcas.html#abraao-1", label:"seguir a jornada — módulo Patriarcas (F2)"}}
+   modulo:{href:"patriarcas.html#abraao-1", label:"seguir a jornada — Patriarcas"}}
 ];
 
 /* ── CRONOLOGIA — nascimento/morte em Anno Mundi por tradição ───── */

@@ -3,235 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Atlas Bíblico Interativo — a biblioteca: a Bíblia inteira para ler, livro a livro, capítulo a capítulo, incluindo os deuterocanônicos do cânon católico. Texto integral carregado sob demanda.">
-<title>A biblioteca — a Bíblia inteira, livro a livro</title>
-<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<meta name="theme-color" content="#0e1218">
-<link rel="manifest" href="manifest.webmanifest">
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>A Bíblia inteira, para ler e estudar | Atlas Bíblico</title>
+<meta name="description" content="73 livros e 35.794 versículos em português, com o hebraico e o grego palavra a palavra, os textos ligados e os lugares de cada capítulo.">
+<meta name="theme-color" content="#fbfbf8">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Atlas Bíblico Interativo">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="A biblioteca — a Bíblia inteira, livro a livro">
-<meta property="og:description" content="A Bíblia inteira com os deuterocanônicos, de Gênesis ao Apocalipse, verso a verso — o leitor do Atlas Bíblico Interativo.">
+<meta property="og:site_name" content="Atlas Bíblico Interativo">
+<meta property="og:title" content="A Bíblia inteira, para ler e estudar | Atlas Bíblico">
+<meta property="og:description" content="73 livros e 35.794 versículos em português, com o hebraico e o grego palavra a palavra, os textos ligados e os lugares de cada capítulo.">
 <meta property="og:url" content="https://noedelima.github.io/atlas-biblico/biblioteca.html">
 <meta property="og:image" content="https://noedelima.github.io/atlas-biblico/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script src="dados-biblioteca.js"></script>
-<script src="texto/core.js"></script>
-<style>
-  /* ═══ DESIGN TOKENS · Atlas Bíblico Interativo · v1 · WCAG 2.1 AA ═══ */
-  :root{
-    color-scheme:dark;
-    --bg:#0e1218; --panel:#161d27; --panel-2:#131922; --field:#0f1620;
-    --line:#26303d; --line-strong:#5d7183;
-    --ink:#eceae3; --muted:#9aa6b6;
-    --gold1:#e9c46a; --gold2:#d4933c;
-    --focus:#e9c46a;
-    --serif:Georgia,"Times New Roman",serif;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; background:
-      radial-gradient(1200px 600px at 80% -10%, #1b2a3a 0, transparent 60%),
-      radial-gradient(900px 500px at -10% 110%, #16202b 0, transparent 55%),
-      var(--bg);
-    color:var(--ink); font-family:var(--sans); line-height:1.5; -webkit-font-smoothing:antialiased;
-  }
-  :focus-visible{outline:2px solid var(--focus); outline-offset:2px; border-radius:4px}
-  .wrap{max-width:1240px; margin:0 auto; padding:26px 20px 56px}
-  .crumbs{margin-bottom:14px;font-size:13px}
-  .crumbs a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px}
-  .crumbs a:hover{color:var(--ink)}
-  .kicker{color:var(--gold1); font-size:12px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:8px}
-  h1{font-family:var(--serif); font-weight:600; font-size:clamp(22px,3.2vw,31px); margin:0 0 4px}
-  .sub{color:var(--muted); font-size:14px; max-width:74ch; margin:0}
-  .sub b{color:var(--ink)}
-
-  .main{display:grid; grid-template-columns:minmax(300px,4fr) 8fr; gap:18px; margin-top:20px; align-items:start}
-  @media(max-width:900px){.main{grid-template-columns:1fr}}
-
-  .shelfcard{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px}
-  .sec{color:var(--gold1); font-size:11px; letter-spacing:.12em; text-transform:uppercase; margin:12px 2px 7px}
-  .sec:first-child{margin-top:2px}
-  .books{display:flex; flex-wrap:wrap; gap:6px}
-  .bk{appearance:none; font:inherit; font-size:12px; color:var(--ink); background:#22303f; border:1px solid var(--line); border-radius:8px; padding:5px 9px; cursor:pointer; min-height:30px}
-  .bk:hover{border-color:var(--gold1); color:var(--gold1)}
-  .bk[aria-pressed="true"]{background:linear-gradient(180deg,#2a3547,#222c3b); color:var(--gold1); border-color:var(--gold2); font-weight:600}
-  .bk.dc{border-style:dashed}
-  .dcchip{display:inline-block; font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; border-radius:5px; padding:1px 7px; margin-left:8px; background:#22303f; color:#9fc6ea; vertical-align:3px}
-
-  .reader{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; min-height:420px}
-  .rhead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:10px}
-  .rhead h2{font-family:var(--serif); font-weight:600; font-size:22px; margin:0}
-  .rhead .meta{color:var(--muted); font-size:12px}
-  .caps{display:flex; flex-wrap:wrap; gap:5px; margin:10px 0 14px}
-  .cap{appearance:none; font:inherit; font-size:11.5px; color:var(--muted); background:var(--field); border:1px solid var(--line); border-radius:7px; min-width:34px; min-height:30px; padding:4px 6px; cursor:pointer; text-align:center}
-  .cap:hover{color:var(--gold1); border-color:var(--gold1)}
-  .cap[aria-pressed="true"]{color:#0e1218; background:var(--gold1); border-color:var(--gold2); font-weight:700}
-  .versos{font-family:var(--serif); font-size:15.5px; line-height:1.95; color:#e7e4da; max-width:72ch}
-  .versos sup{color:var(--gold1); font-size:10.5px; margin-right:3px; font-weight:600}
-  .versos .fonte{color:var(--muted); font-size:11.5px; font-family:var(--sans); margin-top:16px; border-top:1px solid var(--line); padding-top:10px}
-  .vazio{color:var(--muted); font-size:14px; padding:30px 6px; font-style:italic}
-  .rnav{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap}
-  .chip{font-size:12px; color:var(--ink); background:#22303f; border:1px solid var(--line); border-radius:20px; padding:6px 13px; cursor:pointer; min-height:32px; appearance:none; font-family:inherit}
-  .chip:hover{border-color:var(--gold1); color:var(--gold1)}
-  .chip[disabled]{opacity:.4; cursor:default}
-
-  footer{margin-top:26px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:14px; line-height:1.7}
-  footer b{color:var(--ink)}
-  footer a{color:var(--gold1)}
-  @media(prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
-</style>
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/atlas.css">
+<script src="assets/tema.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <nav class="crumbs" aria-label="Navegação"><a href="./">← Atlas Bíblico Interativo</a> · <a href="panorama.html">o panorama</a></nav>
-    <div class="kicker">Atlas Bíblico Interativo · A biblioteca</div>
-    <h1>A biblioteca — a Bíblia inteira, livro a livro</h1>
-    <p class="sub" id="subst">Todo o corpus do atlas para ler de ponta a ponta: escolha um livro na estante, um capítulo, e leia — o texto carrega sob demanda, livro por livro. No fim de cada livro, a seta segue para o próximo: dá para ir de Gênesis ao Apocalipse sem sair da página.</p>
-  </header>
-
-  <div class="main">
-    <section class="shelfcard" id="shelf" aria-label="A estante — escolha um livro"></section>
-
-    <section class="reader" aria-label="Leitura">
-      <div class="rhead">
-        <h2 id="rtitle">Escolha um livro</h2>
-        <span class="meta" id="rmeta"></span>
-      </div>
-      <div class="caps" id="capnav" role="group" aria-label="Capítulos"></div>
-      <div class="versos" id="rtexto"><p class="vazio">A estante está à esquerda — comece por onde quiser: o princípio (Gn 1), o pastor (Sl 23), o Verbo (Jo 1)…</p></div>
-      <div class="rnav">
-        <button type="button" class="chip" id="bprev">◂ capítulo anterior</button>
-        <button type="button" class="chip" id="bnext">próximo capítulo ▸</button>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <b>Fontes do texto:</b> os 66 livros do cânon comum vêm da <b>Bíblia Livre</b> (BLIVRE — revisão moderna e livre da Almeida, CC-BY 3.0 BR); os sete <b>deuterocanônicos</b> (Tobias, Judite, 1–2 Macabeus, Sabedoria, Eclesiástico, Baruc) vêm da tradução do <b>Pe. Antônio Pereira de Figueiredo</b> (da Vulgata, 1778–1790; edição de 1950, domínio público), digitalizada por OCR e revisada — a ortografia é a da edição, e algum resíduo de leitura pode ter escapado. As <b>adições gregas</b> de Ester e de Daniel vêm da mesma tradução, em fichas próprias junto aos seus livros.
-    <br><b>Para estudar com mapas e cronologia:</b> <a href="./">os módulos do atlas</a> · <a href="panorama.html">o panorama — a Bíblia, costurada</a>
-  </footer>
-</div>
-
-<script>
-(function(){
-  "use strict";
-  var B=window.BIBLIOTECA, T=window.TEXTO;
-  var SEC={tora:"Torá", hist:"História", poet:"Poéticos", prof:"Profetas", evan:"Evangelhos e Atos", cart:"As cartas", apoc:"Apocalipse"};
-  var porSigla={}; B.forEach(function(l,i){l.idx=i; porSigla[l.s]=l;});
-
-  var totC=0, totV=0; B.forEach(function(l){totC+=l.c; totV+=l.v;});
-  document.getElementById("subst").innerHTML=
-    "<b>"+B.filter(function(l){return !l.ad;}).length+" livros · "+totC.toLocaleString("pt-BR")+" capítulos · "+totV.toLocaleString("pt-BR")+" versículos</b> — a Bíblia inteira, com os sete deuterocanônicos do cânon católico (borda tracejada na estante) e as adições gregas de Ester e de Daniel. Escolha um livro e um capítulo; o texto carrega sob demanda. No fim de cada livro, a seta segue para o próximo: dá para ir de Gênesis ao Apocalipse sem sair da página.";
-
-  /* estante */
-  var shelf=document.getElementById("shelf");
-  var bkBtns={};
-  Object.keys(SEC).forEach(function(g){
-    var h=document.createElement("div"); h.className="sec"; h.textContent=SEC[g]; shelf.appendChild(h);
-    var box=document.createElement("div"); box.className="books";
-    B.filter(function(l){return l.g===g;}).forEach(function(l){
-      var b=document.createElement("button");
-      b.type="button"; b.className="bk"+(l.d?" dc":""); b.setAttribute("aria-pressed","false");
-      b.textContent=l.n; b.title=l.s+" — "+l.c+" capítulos";
-      b.addEventListener("click",function(){abrir(l.s,1,true);});
-      box.appendChild(b); bkBtns[l.s]=b;
-    });
-    shelf.appendChild(box);
-  });
-
-  /* carga sob demanda */
-  var pendentes={};
-  function carregar(sigla,cb){
-    if(T.livro(sigla)) return cb(true);
-    var l=porSigla[sigla];
-    if(pendentes[sigla]){pendentes[sigla].push(cb); return;}
-    pendentes[sigla]=[cb];
-    var s=document.createElement("script");
-    s.src="texto/"+l.f+".js";
-    s.onload=function(){pendentes[sigla].forEach(function(f){f(true);}); delete pendentes[sigla];};
-    s.onerror=function(){pendentes[sigla].forEach(function(f){f(false);}); delete pendentes[sigla];};
-    document.head.appendChild(s);
-  }
-
-  function chaves(l){
-    if(l.ks) return l.ks;
-    var a=[]; for(var i=1;i<=l.c;i++) a.push(String(i));
-    return a;
-  }
-  var curS=null, curC="1";
-  var rtitle=document.getElementById("rtitle"), rmeta=document.getElementById("rmeta"),
-      capnav=document.getElementById("capnav"), rtexto=document.getElementById("rtexto"),
-      bprev=document.getElementById("bprev"), bnext=document.getElementById("bnext");
-
-  function render(){
-    var l=porSigla[curS], lv=T.livro(curS);
-    rtitle.innerHTML=l.n+(l.d?"<span class='dcchip'>deuterocanônico</span>":"");
-    rmeta.textContent=SEC[l.g]+" · "+l.c+" capítulo"+(l.c>1?"s":"")+" · "+l.v.toLocaleString("pt-BR")+" versículos · capítulo "+curC;
-    capnav.textContent="";
-    var ks=chaves(l);
-    ks.forEach(function(c){
-      var b=document.createElement("button");
-      b.type="button"; b.className="cap"; b.textContent=c;
-      b.setAttribute("aria-pressed",c===curC?"true":"false");
-      b.addEventListener("click",function(){abrir(curS,c,false);});
-      capnav.appendChild(b);
-    });
-    var arr=lv.caps[curC]||[];
-    var h="<p>"+arr.map(function(t,i){return "<sup>"+(i+1)+"</sup>"+t;}).join(" ")+"</p>";
-    var fonte=l.fonte||(T.META.nome+" ("+T.META.sigla+") · "+T.META.nota+" · "+T.META.licenca);
-    h+="<div class='fonte'>"+l.n+" "+curC+" · "+fonte+"</div>";
-    rtexto.innerHTML=h;
-    Object.keys(bkBtns).forEach(function(s){bkBtns[s].setAttribute("aria-pressed",s===curS?"true":"false");});
-    var ki=ks.indexOf(curC);
-    var first=l.idx===0&&ki===0, last=l.idx===B.length-1&&ki===ks.length-1;
-    bprev.disabled=first; bnext.disabled=last;
-    var lp=B[l.idx-1], ln=B[l.idx+1];
-    bprev.textContent=(ki===0&&!first)?"◂ "+lp.n+" "+chaves(lp)[chaves(lp).length-1]:"◂ capítulo anterior";
-    bnext.textContent=(ki===ks.length-1&&!last)?ln.n+" "+chaves(ln)[0]+" ▸":"próximo capítulo ▸";
-    if(history.replaceState) history.replaceState(null,"","#"+encodeURIComponent(curS)+"."+curC);
-  }
-
-  function abrir(sigla,cap,scrollTop){
-    var l=porSigla[sigla]; if(!l) return;
-    var ks=chaves(l); cap=String(cap);
-    if(ks.indexOf(cap)===-1) cap=ks[0];
-    rtitle.textContent=l.n; rmeta.textContent="carregando…";
-    carregar(sigla,function(ok){
-      if(!ok){rmeta.textContent="não foi possível carregar o livro"; return;}
-      curS=sigla; curC=cap; render();
-      if(scrollTop) rtexto.scrollIntoView({behavior:"auto",block:"nearest"});
-    });
-  }
-
-  bprev.addEventListener("click",function(){
-    var l=porSigla[curS]; if(!l) return;
-    var ks=chaves(l), ki=ks.indexOf(curC);
-    if(ki>0) abrir(curS,ks[ki-1],false);
-    else if(l.idx>0){var lp=B[l.idx-1]; abrir(lp.s,chaves(lp)[chaves(lp).length-1],false);}
-  });
-  bnext.addEventListener("click",function(){
-    var l=porSigla[curS]; if(!l) return;
-    var ks=chaves(l), ki=ks.indexOf(curC);
-    if(ki<ks.length-1) abrir(curS,ks[ki+1],false);
-    else if(l.idx<B.length-1){var ln=B[l.idx+1]; abrir(ln.s,chaves(ln)[0],false);}
-  });
-
-  function doHash(){
-    var m=decodeURIComponent(location.hash).match(/^#(.+)\.(\d+)$/);
-    if(m&&porSigla[m[1]]){abrir(m[1],m[2],false); return true;}
-    return false;
-  }
-  window.addEventListener("hashchange",doHash);
-  doHash();
-})();
-</script>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo"></header>
+<main class="leitor" id="conteudo">
+<nav id="shelf" aria-label="Livros da Bíblia"></nav>
+<article class="folha-leitura">
+<header class="cab-leitura"><button type="button" class="btn" id="babre" aria-expanded="false" aria-controls="shelf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Livros</button><h1 id="rtitle"></h1>
+<div class="navcap"><button type="button" class="btn leve" id="bprev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><select id="rcaps" class="campo" aria-label="Capítulo"></select><button type="button" class="btn leve" id="bnext"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="modos"><div id="modos" role="group" aria-label="Modo de leitura"><button type="button" class="btn min" data-m="texto">Português</button><button type="button" class="btn min" data-m="original">Original</button></div><button type="button" class="btn min leve" id="tmenos" aria-label="Diminuir a letra">A−</button><button type="button" class="btn min leve" id="tmais" aria-label="Aumentar a letra">A+</button></div></header>
+<div id="rtexto"></div>
+<section id="caplug" hidden><h2 id="caplugt"></h2><div id="capmapa"></div><a id="caplink" class="btn" href="lugares.html">Explorar estes lugares</a></section>
+<div class="pnav"><button type="button" class="btn" id="bprev2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></button><button type="button" class="btn" id="bnext2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span></span></button></div>
+</article>
+<aside id="estudo" aria-label="Estudo do versículo"><div id="estvazio"><h2>Toque em um versículo</h2><p>Aqui aparecem o hebraico ou o grego palavra a palavra, os textos ligados de toda a Bíblia e um espaço para suas notas.</p></div>
+<div id="estcheio" hidden><header><h2 id="estref"></h2><button type="button" class="btn min leve" id="estcopia">Copiar</button><button type="button" class="btn min leve" id="estfecha" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="abas" id="estabas" role="tablist" aria-label="Ferramentas"></div><div id="estcorpo"></div></div></aside>
+</main>
+<footer class="rodape"></footer>
+<script src="dados-biblioteca.js"></script>
+<script src="texto/core.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/mapa.js"></script>
+<script src="assets/estudo.js"></script>
+<script src="assets/leitura.js"></script>
 </body>
 </html>

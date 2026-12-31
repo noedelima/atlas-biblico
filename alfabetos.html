@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Aprenda a ler hebraico e grego bíblico | Atlas Bíblico</title>
+<meta name="description" content="As 22 letras do hebraico e as 24 do grego, com som, valor e palavras da Bíblia, um treino curto e as primeiras frases para ler no original.">
+<meta name="theme-color" content="#fbfbf8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Atlas Bíblico Interativo">
+<meta property="og:title" content="Aprenda a ler hebraico e grego bíblico | Atlas Bíblico">
+<meta property="og:description" content="As 22 letras do hebraico e as 24 do grego, com som, valor e palavras da Bíblia, um treino curto e as primeiras frases para ler no original.">
+<meta property="og:url" content="https://noedelima.github.io/atlas-biblico/alfabetos.html">
+<meta property="og:image" content="https://noedelima.github.io/atlas-biblico/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/atlas.css">
+<script src="assets/tema.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo"></header>
+<main id="conteudo" class="lar alf">
+<div class="cabeca"><h1>Alfabetos</h1><p class="sub">Algumas horas espalhadas em poucos dias bastam para reconhecer as letras. Depois disso, o texto original deixa de ser um desenho.</p>
+<div id="idioma" role="group" aria-label="Idioma"><button type="button" class="btn" data-l="he">Hebraico</button><button type="button" class="btn" data-l="gr">Grego</button></div></div>
+<div class="alfa"><div id="letras"></div><div id="letra" class="cartao" aria-live="polite"></div></div>
+<section id="vogais"><h2>As vogais são pontos</h2><p>O hebraico antigo se escrevia só com consoantes. Séculos depois, os copistas acrescentaram sinais em volta das letras para fixar a pronúncia. Aqui, a letra ב com cada vogal:</p><div id="vogtab"></div></section>
+<section><h2>Treine</h2><div id="quiz" class="cartao"></div></section>
+<section><h2>Leia as primeiras frases</h2><p>Tente ler em voz alta, letra por letra. Toque para conferir.</p><ol id="frases"></ol></section>
+<section class="cartao" id="somas"><h2>Letras que também são números</h2><p>Hebreus e gregos não tinham algarismos: cada letra valia um número. Somar as letras de uma palavra e comparar com outras é a base da gematria, leitura tradicional judaica muito usada na Cabala. O atlas faz a conta; o sentido é uma interpretação, e tradições diferentes chegam a conclusões diferentes.</p><label for="calc">Palavra em hebraico ou grego</label><input id="calc" class="campo" autocomplete="off" spellcheck="false"><p id="calcr" role="status"></p><div id="sug" class="pacoes"><button type="button" class="btn heb" lang="he" data-p="אהבה">אהבה</button><button type="button" class="btn heb" lang="he" data-p="אחד">אחד</button><button type="button" class="btn heb" lang="he" data-p="דוד">דוד</button><button type="button" class="btn heb" lang="he" data-p="נרון קסר">נרון קסר</button><button type="button" class="btn gre" lang="grc" data-p="Ἰησοῦς">Ἰησοῦς</button></div></section>
+<div class="seguir"><a href="trilhas.html#hebraico"><small>Próximo passo</small>Gênesis 1 em hebraico, do zero</a><a href="biblioteca.html#Gn.1"><small>Na leitura</small>Abrir o texto e escolher “Original”</a></div>
+</main>
+<footer class="rodape"></footer>
+<script src="dados-biblioteca.js"></script>
+<script src="texto/core.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/estudo.js"></script>
+<script src="assets/alfabetos.js"></script>
+</body>
+</html>

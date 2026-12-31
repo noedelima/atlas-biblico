@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>1.285 lugares da Bíblia no mapa | Atlas Bíblico</title>
+<meta name="description" content="Todos os lugares citados na Bíblia em um mapa de relevo, com cada versículo, as identificações propostas e o grau de certeza.">
+<meta name="theme-color" content="#fbfbf8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Atlas Bíblico Interativo">
+<meta property="og:title" content="1.285 lugares da Bíblia no mapa | Atlas Bíblico">
+<meta property="og:description" content="Todos os lugares citados na Bíblia em um mapa de relevo, com cada versículo, as identificações propostas e o grau de certeza.">
+<meta property="og:url" content="https://noedelima.github.io/atlas-biblico/lugares.html">
+<meta property="og:image" content="https://noedelima.github.io/atlas-biblico/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/atlas.css">
+<script src="assets/tema.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo"></header>
+<main id="conteudo" class="lug">
+<section class="lug-lista" aria-label="Lista de lugares"><h1>Lugares da Bíblia</h1><input id="lq" class="campo" type="search" placeholder="Nome do lugar" aria-label="Nome do lugar" autocomplete="off" spellcheck="false">
+<div class="duplo"><select id="llivro" class="campo" aria-label="Livro"></select><select id="ltipo" class="campo" aria-label="Tipo"><option value="">Todos os tipos</option><option value="cidade">Cidades</option><option value="regiao">Regiões</option><option value="relevo">Montes e vales</option><option value="agua">Águas</option><option value="obra">Construções</option></select></div>
+<p id="lcont" role="status"></p><ul id="llista"></ul></section>
+<section class="lug-mapa" aria-label="Mapa"><div id="lmapa"></div><aside id="lficha" aria-label="Sobre o lugar" hidden></aside></section>
+</main>
+<footer class="rodape"></footer>
+<script src="dados-biblioteca.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/mapa.js"></script>
+<script src="assets/estudo.js"></script>
+<script src="assets/pag-lugares.js"></script>
+</body>
+</html>

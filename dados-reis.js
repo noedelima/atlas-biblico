@@ -53,7 +53,7 @@ var LUG = [
   {id:"betel",    nome:"Betel",     lon:35.24, lat:31.93, conf:"att",  idl:"o santuário do sul de Jeroboão", af:"a-betel-dan", ldx:-46, ldy:-8},
   {id:"samaria",  nome:"Samaria",   lon:35.20, lat:32.28, conf:"att",  idl:"Sebastia — a casa de Onri", af:"a-samaria", ldx:12, ldy:-4},
   {id:"carmelo",  nome:"monte Carmelo", lon:35.09, lat:32.67, conf:"prob", idl:"el-Muhraqa — o fogo que respondeu", af:"a-carmelo", ldx:-104, ldy:-4},
-  {id:"dota",     nome:"Dotã",      lon:35.40, lat:32.42, conf:"att",  idl:"Tell Dothan — os cavalos de fogo", af:"a-dota"},
+  {id:"dota",     nome:"Dotã",      lon:35.240, lat:32.414, conf:"att",  idl:"Tell Dothan — os cavalos de fogo", af:"a-dota"},
   {id:"megido",   nome:"Megido",    lon:35.18, lat:32.58, conf:"att",  idl:"Tel Megiddo — a morte de Josias", af:"a-megido", ldx:-56, ldy:10}
 ];
 
@@ -105,7 +105,7 @@ var ETAPAS = [
   {perna:"juda", lugar:"jerusalem", ref:"2Rs 25:8-11", leitura:"2Rs 25:1-12", titulo:"A queda de Jerusalém",
    via:[[35.15,32.20]],
    nota:"586 a.C. — as crônicas babilônicas registram; as óstracas de Laquis dão a voz das últimas semanas. A casa arde; o povo parte."},
-  {perna:"juda", lugar:"jerusalem", ref:"2Rs 25:27-30", leitura:"2Rs 25:27-30", titulo:"Uma mesa na Babilônia (→ F7)", futura:true, exilio:true,
+  {perna:"juda", lugar:"jerusalem", ref:"2Rs 25:27-30", leitura:"2Rs 25:27-30", titulo:"Uma mesa na Babilônia", futura:true, exilio:true,
    nota:"O livro dos Reis termina com um detalhe estranho e cheio de esperança: Joaquim, rei preso, come à mesa do rei da Babilônia. A lâmpada de Davi não se apagou. <a href='exilio.html' style='color:#e9c46a'>Seguir o exílio e o retorno →</a>"}
 ];
 

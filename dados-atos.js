@@ -40,7 +40,7 @@ var AF = [
   {id:"a-malta", fonte:"trad", conf:"prob",
    txt:"Malta (Melita, At 28:1) é segura; a 'baía de São Paulo' como ponto do naufrágio é tradição plausível — a náutica de At 27 é elogiada por especialistas."},
   {id:"a-roma", fonte:"anais", conf:"att",
-   txt:"Roma dispensa apresentação; Átios termina com Paulo pregando 'sem impedimento' — e a tradição situa seu martírio sob Nero (~67)."},
+   txt:"Roma dispensa apresentação; Atos termina com Paulo pregando 'sem impedimento' — e a tradição situa seu martírio sob Nero (~67)."},
   {id:"a-patmos", fonte:"anais", conf:"att",
    txt:"Patmos, a ilha do desterro (Ap 1:9), é segura; a 'gruta do Apocalipse' é tradição bizantina. A data usual da visão é ~95 d.C. (Domiciano), com leitura alternativa sob Nero."},
   {id:"a-igrejas", fonte:"anais", conf:"att",
@@ -90,7 +90,7 @@ var PERNAS = [
 
 var ETAPAS = [
   {perna:"jerusalem", lugar:"jerusalem", ref:"At 2:1-4", leitura:"At 2:1-13,36-41", titulo:"Pentecostes — Babel revertida",
-   nota:"Em Gn 11 as línguas dispersaram; aqui, 'cada um os ouvia na sua própria língua' (At 2:6) — o atlas visitou Babel na F1; a lista de nações de At 2:9-11 é um mapa inteiro."},
+   nota:"Em Gn 11 as línguas dispersaram; aqui, 'cada um os ouvia na sua própria língua' (At 2:6) — a história de Babel está em Gênesis 1–11; a lista de nações de At 2:9-11 é um mapa inteiro."},
   {perna:"jerusalem", lugar:"jerusalem", ref:"At 7:59-60", leitura:"At 7:54-60; 8:1-4", titulo:"Estêvão — a primeira testemunha",
    nota:"O discurso de Estêvão (At 7) recapitula o atlas inteiro — Abraão, José, Moisés, o tabernáculo, o Templo. E a dispersão que a morte dele provoca leva a semente adiante."},
   {perna:"jerusalem", lugar:"samaria", ref:"At 8:5-8", leitura:"At 8:4-8,26-39", titulo:"Filipe — Samaria e o caminho de Gaza",

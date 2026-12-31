@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Caderno de estudo | Atlas Bíblico</title>
+<meta name="description" content="Seus destaques e notas de leitura, guardados só neste aparelho e prontos para exportar.">
+<meta name="theme-color" content="#fbfbf8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Atlas Bíblico Interativo">
+<meta property="og:title" content="Caderno de estudo | Atlas Bíblico">
+<meta property="og:description" content="Seus destaques e notas de leitura, guardados só neste aparelho e prontos para exportar.">
+<meta property="og:url" content="https://noedelima.github.io/atlas-biblico/caderno.html">
+<meta property="og:image" content="https://noedelima.github.io/atlas-biblico/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/atlas.css">
+<script src="assets/tema.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo"></header>
+<main id="conteudo" class="lar cad">
+<div class="cabeca"><h1>Caderno</h1><p class="sub">Tudo o que você destacou ou anotou durante a leitura, na ordem da Bíblia. Fica só neste aparelho: exporte uma cópia de vez em quando.</p></div>
+<div id="cacoes"><input id="cq" class="campo" type="search" placeholder="Buscar nas notas" aria-label="Buscar nas notas"><button type="button" class="btn" id="ctxt">Exportar texto</button><button type="button" class="btn" id="cjson">Salvar cópia</button></div>
+<div id="cvazio"><h2>Ainda não há notas</h2><p>Na leitura, toque em um versículo e abra “Anotar”.</p><a class="btn cheio" href="biblioteca.html">Ir para a leitura</a></div>
+<ol id="notas"></ol><p class="recupera"><label class="btn min" for="cimp">Recuperar de uma cópia</label><input id="cimp" type="file" accept="application/json,.json" class="so-leitor"></p>
+</main>
+<footer class="rodape"></footer>
+<script src="dados-biblioteca.js"></script>
+<script src="texto/core.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/estudo.js"></script>
+<script src="assets/caderno.js"></script>
+</body>
+</html>

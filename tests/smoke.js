@@ -8,7 +8,13 @@ const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..");
 const url = (f) => "file://" + path.join(ROOT, f);
-const PAGES = ["index.html", "atlas.html", "patriarcas.html", "exodo.html", "conquista.html", "monarquia.html", "reis.html", "exilio.html", "panorama.html", "evangelhos.html", "atos.html", "cartas.html", "escritos.html", "profetas.html", "biblioteca.html", "genesis5.html", "tabua-nacoes.html"];
+const PAGES = ["index.html", "atlas.html", "patriarcas.html", "exodo.html", "conquista.html", "monarquia.html", "reis.html", "exilio.html", "panorama.html", "evangelhos.html", "atos.html", "cartas.html", "escritos.html", "profetas.html", "biblioteca.html", "genesis5.html", "tabua-nacoes.html",
+  "palavras.html", "lugares.html", "trilhas.html", "alfabetos.html", "caderno.html"];
+
+/* `node tests/smoke.js biblioteca caderno dados celular` roda só essas partes
+   (o caderno precisa da biblioteca antes); sem argumentos, roda tudo. */
+const SO = process.argv.slice(2);
+const roda = (n) => !SO.length || SO.includes(n.replace(".html", ""));
 
 let failures = 0;
 function check(name, ok, extra) {
@@ -24,7 +30,7 @@ function check(name, ok, extra) {
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push("PAGEERROR: " + e.message));
 
-  for (const f of PAGES) {
+  for (const f of PAGES.filter(roda)) {
     errors.length = 0;
     console.log("\n" + f);
     await page.goto(url(f));
@@ -33,9 +39,9 @@ function check(name, ok, extra) {
 
     if (f === "index.html") {
       const links = await page.$$eval(".mods a.mod", (as) => as.map((a) => a.getAttribute("href")));
-      check("16 módulos na landing", links.length === 16, links.join(","));
-      const logo = await page.$$eval('img[src="assets/logo.svg"]', (m) => m.length);
-      check("logo na landing", logo === 1);
+      check("12 jornadas + 3 visões de conjunto na página inicial", links.length === 15 && new Set(links).size === 15, links.join(","));
+      const estudo = await page.$$eval(".ferr-casa a.mod", (as) => as.map((a) => a.getAttribute("href").split("#")[0]).join(","));
+      check("5 ferramentas de estudo", estudo === "biblioteca.html,palavras.html,lugares.html,trilhas.html,alfabetos.html", estudo);
       const ctas = await page.$$eval(".ctas a.cta", (as) => as.map((a) => a.getAttribute("href")));
       check("2 chamadas no hero (atlas + biblioteca)",
         ctas.length === 2 && ctas.includes("atlas.html") && ctas.includes("biblioteca.html"), ctas.join(","));
@@ -45,14 +51,16 @@ function check(name, ok, extra) {
         l: document.getElementById("vlink").getAttribute("href")
       }));
       check("verso do dia preenchido", verso.t > 20 && /\d/.test(verso.r), JSON.stringify(verso));
-      check("verso → capítulo na biblioteca", /^biblioteca\.html#[A-Za-z]+\.\d+$/.test(verso.l), verso.l);
-      const stats = await page.$$eval(".stats .stat b", (bs) => bs.map((b) => b.textContent));
-      check("faixa de números (73 · 35.794 · 52 · 16)",
-        stats.join("|") === "73|35.794|52|16", stats.join("|"));
+      check("verso → versículo na biblioteca", /^biblioteca\.html#[A-Za-z]+\.\d+\.\d+$/.test(verso.l), verso.l);
+      await page.click('#rotas button[data-i="7"]');
+      await page.waitForTimeout(300);
+      const rota = await page.evaluate(() => ({
+        href: document.querySelector("#rotatx a").getAttribute("href"),
+        pts: document.querySelectorAll("#capa .ponto").length
+      }));
+      check("escolher jornada redesenha o mapa", rota.href === "atos.html" && rota.pts >= 12, JSON.stringify(rota));
       const secoes = await page.$$eval(".secao h2", (hs) => hs.length);
       check("4 seções nomeadas", secoes === 4, secoes);
-      const nums = await page.$$eval(".mod .num", (ns) => ns.map((n) => n.textContent).join(""));
-      check("jornada numerada 1–8", nums === "12345678", nums);
     }
 
     if (f === "atlas.html") {
@@ -248,7 +256,7 @@ function check(name, ok, extra) {
 
     if (f === "panorama.html") {
       const eras = await page.$$eval("#pan a.era", (as) => as.map((a) => a.getAttribute("href")));
-      check("10 eras clicáveis (com o NT e as cartas)", eras.length === 10, eras.join(","));
+      check("11 eras clicáveis (com os Escritos, o NT e as cartas)", eras.length === 11 && eras.includes("escritos.html"), eras.join(","));
       check("eras apontam para os 10 módulos",
         ["atlas.html","patriarcas.html","exodo.html","conquista.html","monarquia.html","reis.html","exilio.html","evangelhos.html","atos.html","cartas.html"]
           .every((h) => eras.includes(h)), eras.join(","));
@@ -464,6 +472,102 @@ function check(name, ok, extra) {
       check("console limpo após interações", errors.length === 0, errors.join(" | "));
     }
 
+    if (f === "genesis5.html") {
+      await page.click('.seg button[data-trad="LXX"]');
+      await page.waitForTimeout(200);
+      const lxx = await page.evaluate(() => document.getElementById("insight").textContent);
+      check("LXX: Matusalém 14 anos além do Dilúvio", lxx.includes("14 anos"), lxx);
+      await page.focus("#tl .hit");
+      await page.keyboard.press("Enter");
+      const nome = await page.evaluate(() => document.getElementById("pname").textContent);
+      check("ficha abre pelo teclado", nome === "Adão", nome);
+      await page.keyboard.press("Escape");
+      check("Esc fecha e devolve o foco", await page.evaluate(() => !document.getElementById("pname") && document.activeElement.classList.contains("hit")));
+    }
+
+    if (f === "biblioteca.html") {
+      const refs = await page.evaluate(() => ["João 3:16", "Jó 1", "jo 3", "JÓ 3", "1 Co 13", "I Coríntios 13", "II Sm 7", "1 João 4", "gn1.1", "salmos 23", "ex 3"]
+        .map((q) => { const r = A.lerRef(q); return r ? r.s + r.c + (r.v ? ":" + r.v : "") : "?"; }).join(" "));
+      check("busca entende referências", refs === "Jo3:16 Jó1 Jo3 Jó3 1Co13 1Co13 2Sm7 1Jo4 Gn1:1 Sl23 Êx3", refs);
+      await page.evaluate(() => { location.hash = "#Gn.1.1"; });
+      await page.waitForSelector("#estcorpo .pal");
+      const gn = await page.evaluate(() => [document.querySelectorAll("#estcorpo .pal").length, document.querySelector("#estcorpo .pal .t").textContent]);
+      check("Gn 1:1 em hebraico: 7 palavras, bereshit", gn[0] === 7 && gn[1] === "bereshit", gn.join("/"));
+      await page.click("#estcorpo .pal");
+      await page.waitForSelector("#estcorpo .ficha dl");
+      check("ficha da palavra abre", (await page.textContent("#estcorpo .ficha")).includes("princípio"));
+      await page.click('#estabas [data-a="refs"]');
+      await page.waitForSelector("#estcorpo .lref li");
+      check("textos ligados a Gn 1:1", (await page.$$eval("#estcorpo .lref li", (l) => l.length)) >= 5);
+      await page.click('#estabas [data-a="nota"]');
+      await page.fill("#ntxt", "nota <b>de</b> teste");
+      await page.click('#estcorpo .cores [data-c="oliva"]');
+      const nota = await page.evaluate(() => Estudo.notas()["Gn 1:1"]);
+      check("nota guardada no aparelho", nota && nota.t === "nota <b>de</b> teste" && nota.cor === "oliva", JSON.stringify(nota));
+      await page.click('#modos [data-m="original"]');
+      await page.waitForSelector("#rtexto .pal");
+      check("capítulo inteiro no original", (await page.$$eval("#rtexto .vsel", (v) => v.length)) === 31);
+      await page.click('#modos [data-m="texto"]');
+    }
+
+    if (f === "caderno.html") {
+      const cad = await page.evaluate(() => ({ n: document.querySelectorAll("#notas li").length, html: document.querySelectorAll("#notas li p b").length }));
+      check("caderno lista a nota, sem interpretar HTML", cad.n === 1 && cad.html === 0, JSON.stringify(cad));
+      await page.fill("#cq", "zzz");
+      check("busca sem resultado avisa", (await page.textContent("#notas")).includes("Nenhuma nota com “zzz”"));
+      await page.fill("#cq", "");
+      await page.click("#notas [data-x]");
+      await page.click("#notas [data-x]");
+      check("apagar pede confirmação e apaga", (await page.$$eval("#notas li", (l) => l.length)) === 0);
+    }
+
+    if (f === "palavras.html") {
+      await page.evaluate(() => { location.hash = "#lema=H2617"; });
+      await page.waitForSelector("#pres .gl");
+      const t = await page.textContent("#pres .ficha");
+      check("hésed: 247 ocorrências", t.includes("247"), t.slice(0, 120));
+      await page.fill("#pq", "luz do mundo");
+      await page.keyboard.press("Enter");
+      await page.waitForSelector("#pres mark", { timeout: 30000 });
+      check("busca em português: 'luz do mundo' em 3 versículos", (await page.$$eval("#pres mark", (m) => m.length)) === 3);
+    }
+
+    if (f === "lugares.html") {
+      await page.waitForFunction(() => window.ATLAS_LUGARES);
+      const l = await page.evaluate(() => ({ n: ATLAS_LUGARES.length, fora: ATLAS_LUGARES.filter((x) => x[5].some((c) => Math.abs(c[1]) > 90 || Math.abs(c[0]) > 180)).length }));
+      check("1.285 lugares com coordenadas válidas", l.n === 1285 && l.fora === 0, JSON.stringify(l));
+      await page.fill("#lq", "betania");
+      await page.waitForTimeout(400);
+      check("busca de lugar sem acento", (await page.textContent("#llista")).includes("Betânia"));
+      await page.click("#llista button");
+      await page.waitForSelector("#lficha h2");
+      check("ficha do lugar com versículos", (await page.$$eval("#lficha .refs a", (a) => a.length)) > 3);
+      await page.evaluate(() => { location.hash = "#cap=At.27"; });
+      await page.waitForTimeout(900);
+      check("lugares de Atos 27", /lugares em Atos 27/.test(await page.textContent("#lcont")), await page.textContent("#lcont"));
+    }
+
+    if (f === "trilhas.html") {
+      const t = await page.evaluate(() => TRILHAS.map((x) => x.id + x.passos.length).join(" "));
+      check("7 trilhas", t.split(" ").length === 7, t);
+      await page.evaluate(() => { location.hash = "#hesed.1"; });
+      await page.waitForSelector("#tv p sup");
+      check("passo traz o texto", (await page.textContent("#tv")).includes("misericordioso"));
+      await page.click("#tp");
+      await page.waitForTimeout(200);
+      check("progresso guardado e avança", await page.evaluate(() => location.hash === "#hesed.2" && A.guarda("trilhas").hesed[0] === 0));
+    }
+
+    if (f === "alfabetos.html") {
+      check("22 letras hebraicas", (await page.$$eval("#letras button", (b) => b.length)) === 22);
+      await page.fill("#calc", "אהבה");
+      check("soma das letras: ahavá = 13", (await page.textContent("#calcr b")) === "13");
+      await page.click('#idioma [data-l="gr"]');
+      check("24 letras gregas", (await page.$$eval("#letras button", (b) => b.length)) === 24);
+      await page.fill("#calc", "Ἰησοῦς");
+      check("isopsefia: Iēsoûs = 888", (await page.textContent("#calcr b")) === "888");
+    }
+
     if (f === "tabua-nacoes.html") {
       const dados = await page.evaluate(() => ({
         povos: window.NACOES.POVOS.length,
@@ -482,7 +586,7 @@ function check(name, ok, extra) {
       // clicar em Dedã na árvore abre o card correto
       await page.evaluate(() => {
         const hits = [...document.querySelectorAll("#arvore .hit")];
-        const q = hits.find((h) => h.getAttribute("aria-label").startsWith("Dedã"));
+        const q = hits.find((h) => h.textContent === "Dedã");
         q.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       });
       await page.waitForTimeout(250);
@@ -491,7 +595,7 @@ function check(name, ok, extra) {
       const jebuseuSome = await page.evaluate(() => {
         location.hash = "#imperios";
         return new Promise((r) => setTimeout(() => {
-          const labels = [...document.querySelectorAll("#nodes .hit")].map((h) => h.getAttribute("aria-label"));
+          const labels = [...document.querySelectorAll("#mapa .ponto")].map((h) => h.getAttribute("aria-label"));
           r(labels.some((l) => l.includes("Jebuseu")));
         }, 350));
       });
@@ -500,10 +604,10 @@ function check(name, ok, extra) {
       check("nomenclatura evolui (Quitim→Roma, Madai→Média)", dados.quitimRoma && dados.madaiMedia);
       await page.evaluate(() => { location.hash = "#horizonte"; });
       await page.waitForTimeout(300);
-      const rings = await page.$$eval("#nodes .papel-ring", (r) => r.length);
+      const rings = await page.$$eval("#mapa .papel-ring", (r) => r.length);
       check("anéis de papel no horizonte", rings >= 15, rings);
       await page.evaluate(() => {
-        const hits = [...document.querySelectorAll(".hit")];
+        const hits = [...document.querySelectorAll("#mapa .ponto")];
         const q = hits.find((h) => h.getAttribute("aria-label").includes("Magogue"));
         q.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       });
@@ -520,6 +624,50 @@ function check(name, ok, extra) {
     check("manifest PWA presente", man === 1);
     const icone = await page.$$eval('link[rel="icon"][href="assets/icone.svg"]', (m) => m.length);
     check("favicon vetorial", icone === 1);
+    const csp = await page.$$eval('meta[http-equiv="Content-Security-Policy"]', (m) => m[0] && m[0].content);
+    check("política de conteúdo sem script embutido", !!csp && !/script-src|default-src[^;]*unsafe/.test(csp), csp);
+  }
+
+  /* toda referência citada nos dados precisa existir no texto */
+  if (roda("dados")) {
+    console.log("\nreferências dos dados");
+    const fs = require("fs"), vm = require("vm"), c = {};
+    c.window = c;
+    vm.createContext(c);
+    const carrega = (a) => vm.runInContext(fs.readFileSync(path.join(ROOT, a), "utf8"), c);
+    carrega("dados-biblioteca.js"); carrega("texto/core.js");
+    c.BIBLIOTECA.forEach((b) => carrega("texto/" + b.f + ".js"));
+    const siglas = c.BIBLIOTECA.map((b) => b.s).sort((a, b) => b.length - a.length).join("|");
+    const re = new RegExp("(?<![\\p{L}\\d])(" + siglas + ") (\\d+)(?::(\\d+)(?:-(\\d+))?)?(?![\\d,:])", "gu");
+    const ruins = []; let n = 0;
+    fs.readdirSync(ROOT).filter((a) => /^dados.*\.js$/.test(a) && a !== "dados-biblioteca.js").forEach((a) => {
+      for (const m of fs.readFileSync(path.join(ROOT, a), "utf8").matchAll(re)) {
+        const caps = c.TEXTO.livro(m[1]).caps, um = Object.keys(caps).length === 1; n++;
+        const cap = um && !m[3] ? caps[1] : caps[m[2]], v = +(m[4] || m[3] || (um ? m[2] : 1));
+        if (!cap || v > cap.length) ruins.push(a + " " + m[0]);
+      }
+    });
+    check(n + " referências resolvem no texto", ruins.length === 0, ruins.join(" · "));
+  }
+
+  /* termos de bastidor não chegam ao visitante (GUIA-DE-VOZ.md) */
+  {
+    const fs = require("fs"), ruins = [];
+    PAGES.forEach((f) => { const m = fs.readFileSync(path.join(ROOT, f), "utf8").match(/mainstream|espinha (canônica|narrativa)|MVP|protótipo|roadmap|WCAG|módulo \d|\bF\d\b/i); if (m) ruins.push(f + ": " + m[0]); });
+    check("nenhum termo de bastidor nas páginas", ruins.length === 0, ruins.join(" · "));
+  }
+
+  /* celular: nada estoura a largura, nenhum erro */
+  console.log("\ncelular (390 px)");
+  const cel = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const ec = [];
+  cel.on("pageerror", (e) => ec.push(e.message));
+  for (const f of roda("celular") ? PAGES : []) {
+    ec.length = 0;
+    await cel.goto(url(f));
+    await cel.waitForTimeout(300);
+    const sobra = await cel.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    check(f, sobra <= 1 && !ec.length, sobra + " px " + ec.join(" | "));
   }
 
   await browser.close();

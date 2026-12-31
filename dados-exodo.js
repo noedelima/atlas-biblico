@@ -58,12 +58,12 @@ var LUG = [
   {id:"ramesses",  nome:"Ramessés",       lon:31.83, lat:30.80, conf:"att",  idl:"Pi-Ramessés (Qantir), delta oriental", af:"a-ramesses", ldx:-70, ldy:-6},
   {id:"sucote-eg", nome:"Sucote",         lon:32.10, lat:30.55, conf:"prob", idl:"Tell el-Maskhuta, Wadi Tumilat", af:"a-sucote-eg", ldy:12},
   {id:"mar-juncos",nome:"mar dos Juncos", lon:32.45, lat:30.25, conf:"deb",  idl:"yam suf — lagos Amargos (?)", af:"a-mar"},
-  {id:"mara",      nome:"Mara · Elim",    lon:32.78, lat:29.75, conf:"deb",  idl:"‘Ain Hawwara · Wadi Gharandel (?)", af:"a-mara"},
+  {id:"mara",      nome:"Mara · Elim",    lon:32.93, lat:29.30, conf:"deb",  idl:"‘Ain Hawwara · Wadi Gharandel (?)", af:"a-mara"},
   {id:"sim",       nome:"deserto de Sim", lon:33.15, lat:29.10, conf:"deb",  idl:"entre Elim e o Sinai (Êx 16:1)", af:"a-sim", ldx:-98, ldy:-2},
   {id:"refidim",   nome:"Refidim",        lon:33.60, lat:28.68, conf:"deb",  idl:"Wadi Feiran (?)", af:"a-refidim", ldx:-58, ldy:-4},
   {id:"sinai",     nome:"monte Sinai",    lon:33.98, lat:28.54, conf:"prob", idl:"Jebel Musa — tradição desde o séc. IV", af:"a-sinai", ldy:14},
-  {id:"quibrote",  nome:"Quibrote-Taavá", lon:34.20, lat:29.15, conf:"deb",  idl:"rota Sinai → Cades (hipotética)", af:"a-quibrote"},
-  {id:"cades",     nome:"Cades-Barneia",  lon:34.42, lat:30.69, conf:"prob", idl:"Ein el-Qudeirat", af:"a-cades", ldx:-96, ldy:-4},
+  {id:"quibrote",  nome:"Quibrote-Taavá", lon:34.275, lat:28.789, conf:"deb",  idl:"rota Sinai → Cades (hipotética)", af:"a-quibrote"},
+  {id:"cades",     nome:"Cades-Barneia",  lon:34.422, lat:30.648, conf:"prob", idl:"Ein el-Qudeirat", af:"a-cades", ldx:-96, ldy:-4},
   {id:"hor",       nome:"monte Hor",      lon:35.41, lat:30.32, conf:"deb",  idl:"tradição: Jebel Harun, junto a Petra", af:"a-hor", ldy:13},
   {id:"punom",     nome:"Punom",          lon:35.49, lat:30.63, conf:"deb",  idl:"Feinan — a serpente de bronze (Nm 33:42-43)", af:"a-punom"},
   {id:"moabe",     nome:"planícies de Moabe", lon:35.60, lat:31.85, conf:"att", idl:"defronte de Jericó, além do Jordão", af:"a-moabe", ldx:-125, ldy:-6},
@@ -111,7 +111,7 @@ var ETAPAS = [
   {perna:"terra", lugar:"moabe", ref:"Nm 22:1", leitura:"Dt 1:1-8", titulo:"As planícies de Moabe", quando:"ano 40 · mês 11 (Dt 1:3)", via:[[35.55,31.0],[35.58,31.5]],
    nota:"Defronte de Jericó: Balaão (Nm 22–24), Baal-Peor (Nm 25) e todo o Deuteronômio acontecem aqui."},
   {perna:"terra", lugar:"nebo", ref:"Dt 34:1,4-5", leitura:"Dt 34", titulo:"Moisés vê a terra"},
-  {perna:"terra", lugar:"gilgal", ref:"Js 3:15-17", leitura:"Js 3:9-17; 4:19-24", titulo:"A travessia do Jordão (→ F4)", futura:true, quando:"ano 41 · mês 1 · dia 10 (Js 4:19)",
+  {perna:"terra", lugar:"gilgal", ref:"Js 3:15-17", leitura:"Js 3:9-17; 4:19-24", titulo:"A travessia do Jordão", futura:true, quando:"ano 41 · mês 1 · dia 10 (Js 4:19)",
    nota:"A ponte para a Conquista: as doze pedras de Gilgal são o memorial da passagem. <a href='conquista.html' style='color:#e9c46a'>Seguir a Conquista →</a>"}
 ];
 
