@@ -5,7 +5,7 @@ var esc=A.esc, T_=window.TRILHAS, cx=A.$("#conteudo"), P=A.guarda("trilhas")||{}
 function feitos(t){return (P[t.id]||[]).filter(function(i){return i<t.passos.length;}).length;}
 function lista(){
   document.title="Trilhas de estudo | Atlas Bíblico";
-  cx.innerHTML='<div class="cabeca lar"><h1>Trilhas de estudo</h1><p class="sub">Cada trilha segue uma ideia pela Bíblia inteira, passo a passo, sempre com o texto original por perto e uma pergunta sem resposta pronta.</p></div><div class="lar trs">'+T_.map(function(t){var f=feitos(t),n=t.passos.length;return '<a class="tr" href="#'+t.id+'" style="--c:var(--'+t.cor+')"><h2>'+t.t+"</h2><p>"+t.s+'</p><span class="prog"><i style="width:'+100*f/n+'%"></i></span><small>'+(f===n?"Concluída":f?f+" de "+n+" passos":n+" passos")+"</small></a>";}).join("")+"</div>";
+  cx.innerHTML='<div class="cabeca lar"><h1>Trilhas de estudo</h1><p class="sub">Cada trilha segue uma ideia pela Bíblia inteira, passo a passo, sempre com o texto original por perto e uma pergunta sem resposta pronta.</p></div><div class="lar trs">'+T_.map(function(t){var f=feitos(t),n=t.passos.length;return '<a class="tr" href="#'+t.id+'" style="--c:var(--'+t.cor+')"><h2>'+t.t+"</h2><p>"+t.s+'</p><span class="prog"><i style="width:'+100*f/n+'%"></i></span><small>'+(f===n?"Concluída":f?f+" de "+n+" passos":n+" passos")+"</small></a>";}).join("")+"</div>"+(T_.some(feitos)?'<p class="lar guia levar">Seu progresso fica neste aparelho. <a href="caderno.html#levar">Levar para outro</a></p>':"");
 }
 function trilha(t,i){
   var s=t.passos[i], n=t.passos.length; document.title=s.t+" | Trilhas | Atlas Bíblico"; P[t.id]=P[t.id]||[];

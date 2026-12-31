@@ -10,14 +10,14 @@ Um ambiente aberto para estudar a Bíblia a fundo em português: o texto integra
 
 | Página | O que faz |
 |---|---|
-| [`biblioteca.html`](biblioteca.html) | Os **73 livros** (1.336 capítulos, 35.794 versículos). Um toque num versículo abre o original palavra a palavra, os textos ligados a ele e um espaço para anotar. O capítulo inteiro também pode ser lido no original e na Septuaginta. |
+| [`biblioteca.html`](biblioteca.html) | Os **73 livros** (1.336 capítulos, 35.794 versículos). Um toque num versículo abre o original palavra a palavra, os textos ligados a ele e um espaço para anotar. O capítulo inteiro também pode ser lido no original e na Septuaginta. O leitor marca os capítulos lidos e o ponto onde parou. |
 | [`palavras.html`](palavras.html) | Busca no texto português, hebraico e grego. Cada lema tem glosa, transliteração, distribuição por livro e todas as ocorrências (13.920 lemas, 443.066 palavras), mais as 555.658 palavras da Septuaginta. A ficha mostra que palavras gregas traduzem um termo hebraico, e o caminho inverso. |
 | [`lugares.html`](lugares.html) | Os **1.285 lugares** citados no cânon comum, no mapa, com filtro por capítulo, grau de segurança da localização e versículos. |
 | [`comecar.html`](comecar.html) | Para quem nunca leu a Bíblia: **trinta leituras** de até oito minutos, de Gênesis ao Apocalipse, com contexto, uma palavra original, uma pergunta, 23 mapas e progresso guardado no aparelho. |
 | [`sinopse.html`](sinopse.html) | Os quatro Evangelhos em colunas: **247 episódios** que cobrem todos os 3.779 versículos, em português ou em grego, com as palavras em comum marcadas por grupo de Evangelhos. |
 | [`trilhas.html`](trilhas.html) | Nove percursos guiados com pergunta, texto, original e progresso guardado: presença, *hésed*, águas, o Servo, o processo de Jó, o Antigo no Novo, a Septuaginta, primeiros passos em hebraico, Paulo. |
 | [`alfabetos.html`](alfabetos.html) | Hebraico e grego do zero: letras, vogais, exercício e a soma das letras (gematria e isopsefia). |
-| [`caderno.html`](caderno.html) | Anotações, destaques e respostas do plano e das trilhas, guardados só no aparelho, com exportação e importação. |
+| [`caderno.html`](caderno.html) | Anotações, destaques e respostas do plano e das trilhas, guardados só no aparelho, sem cadastro. O progresso passa para outro aparelho por link ou QR code, e uma cópia em arquivo leva tudo, com as anotações. |
 
 ### Percorrer
 

@@ -544,6 +544,59 @@ function check(name, ok, extra) {
       await page.click("#notas [data-x]");
       await page.click("#notas [data-x]");
       check("apagar pede confirmação e apaga", (await page.$$eval("#notas li", (l) => l.length)) === 0);
+
+      /* leitura guardada: marcador, capítulos lidos, link, cópia e lembrete */
+      const zera = () => page.evaluate(() => localStorage.clear());
+      await zera();
+      await page.goto(url("biblioteca.html") + "#Gn.1"); await page.waitForSelector("#rtexto .vs");
+      await page.click("#rlido");
+      check("terminar o capítulo marca a leitura e leva o marcador ao seguinte", await page.evaluate(() => A.guarda("lidos").Gn.join() === "1" && A.guarda("marcador").c === "2") && (await page.textContent('.bk[data-s="Gn"] em')) === "1/50");
+      await page.evaluate(() => { location.hash = "#Rt.4"; });
+      await page.waitForTimeout(300); await page.click("#rlido");
+      check("o marcador de outro livro não sai do lugar", (await page.evaluate(() => A.guarda("marcador").s)) === "Gn" && (await page.textContent("#rvolta a")) === "Voltar ao marcador: Gênesis 2");
+      await page.evaluate(() => { location.hash = "#Gn.5.3"; }); await page.waitForTimeout(400); await page.click("#rfita");
+      check("marcar onde parei guarda o versículo", await page.evaluate(() => { const m = A.guarda("marcador"); return m.s === "Gn" && m.c === "5" && m.v === 3; }) && (await page.getAttribute("#rfita", "aria-pressed")) === "true");
+      await page.goto(url("index.html"));
+      check("a página inicial continua no marcador", (await page.getAttribute("#cont", "href")) === "biblioteca.html#Gn.5.3");
+
+      await page.evaluate(() => { A.guarda("plano", [1, 2, 30]); A.guarda("trilhas", { processo: [0, 9] }); A.guarda("respostas", { "plano.1": "minha resposta" }); });
+      await page.goto(url("caderno.html")); await page.waitForSelector(".lqr svg");
+      const ida = await page.evaluate(() => { const d = Progresso.atual(); return { u: Progresso.link(d), volta: JSON.stringify(Progresso.decodifica(Progresso.codifica(d))) === JSON.stringify(d) }; });
+      const cheio = await page.evaluate(() => { const d = Progresso.limpo({ plano: Array.from({ length: 30 }, (_, i) => i + 1), trilhas: Object.fromEntries(TRILHAS.map((t) => [t.id, t.passos.map((_, i) => i)])), lidos: Object.fromEntries(BIBLIOTECA.map((b) => [b.s, Progresso.caps(b)])), marcador: { s: "EtG", c: "16", v: 1 } }); const u = Progresso.link(d); return { caps: Progresso.conta(d).caps, volta: JSON.stringify(Progresso.decodifica(Progresso.codifica(d))) === JSON.stringify(d), n: u.length, qr: QR.matriz(u).length }; });
+      check("o link leva o progresso inteiro e volta igual, mesmo com a Bíblia toda lida", ida.volta && cheio.volta && cheio.caps === 1336 && cheio.n < 350 && cheio.qr <= 73, JSON.stringify(cheio));
+      const qr = await page.evaluate(async () => { const t = QR.matriz("https://noedelima.github.io/atlas-biblico/").map((l) => l.map((b) => (b ? 1 : 0)).join("")).join(""); let h = 0; for (const c of t) h = (h * 31 + +c) >>> 0; return t.length + ":" + h; });
+      check("QR code igual ao que foi conferido com leitores", qr === "841:2671346596", qr);
+
+      await page.evaluate(() => { localStorage.clear(); A.guarda("plano", [3]); A.guarda("lidos", { Gn: ["7"] }); A.guarda("marcador", { s: "Mt", c: "2", v: null, n: "Mateus" }); });
+      const frag = ida.u.slice(ida.u.indexOf("#"));
+      await page.goto("about:blank"); await page.goto(url("caderno.html") + frag); await page.waitForSelector("#tsim");
+      check("a chegada mostra o que vem e nada grava antes do sim", /2\scapítulos lidos, 3\sdias do plano e 2\spassos das trilhas/.test(await page.textContent("#trazer")) && /passa de Mateus 2 para Gênesis 5:3/.test(await page.textContent("#trazer")) && (await page.evaluate(() => A.guarda("plano").join())) === "3");
+      await page.click("#tsim");
+      check("trazer une os dois aparelhos e limpa o endereço", await page.evaluate(() => A.guarda("plano").slice().sort((a, b) => a - b).join() === "1,2,3,30" && A.guarda("lidos").Gn.join() === "1,7" && A.guarda("lidos").Rt.join() === "4" && A.guarda("trilhas").processo.length === 2 && A.guarda("marcador").s === "Gn" && !A.guarda("respostas") && !location.hash));
+      const antes = await page.evaluate(() => JSON.stringify(localStorage));
+      let ruins = 0; for (const h of [frag.slice(0, -3), "#trazer=", "#trazer=%3Cimg%20src=x%3E", frag.slice(0, 20) + (frag[20] === "A" ? "B" : "A") + frag.slice(21)]) { await page.goto("about:blank"); await page.goto(url("caderno.html") + h); if (/está incompleto/.test(await page.textContent("#trazer")) && !(await page.$("#tsim"))) ruins++; }
+      check("link cortado ou alterado é recusado sem mexer em nada", ruins === 4 && (await page.evaluate(() => JSON.stringify(localStorage))) === antes, String(ruins));
+
+      await page.evaluate(() => { A.guarda("notas", { "Gn 1:1": { t: "nota do aparelho", cor: "oliva", em: 5 } }); A.guarda("respostas", { "plano.1": "resposta" }); });
+      await page.goto("about:blank"); await page.goto(url("caderno.html"));
+      const [bx] = await Promise.all([page.waitForEvent("download"), page.click("#cjson")]), arq = await bx.path(), lido = JSON.parse(require("fs").readFileSync(arq, "utf8"));
+      check("a cópia leva notas, respostas, plano, trilhas, capítulos e marcador", lido.versao === 2 && lido.trilhas.processo.length === 2 && lido.lidos.Gn.length === 2 && lido.marcador.c === "5" && !!lido.notas["Gn 1:1"] && /Última cópia/.test(await page.textContent("#lcopia")));
+      await page.evaluate(() => { localStorage.clear(); A.guarda("notas", { "Gn 1:1": { t: "outra nota", cor: "", em: 9 } }); A.guarda("marcador", { s: "Mt", c: "2" }); });
+      await page.setInputFiles("#cimp", arq); await page.waitForFunction(() => A.guarda("trilhas"));
+      check("recuperar soma ao que já existe, sem perder texto nem marcador", await page.evaluate(() => { const n = A.guarda("notas")["Gn 1:1"].t; return n.includes("outra nota") && n.includes("nota do aparelho") && A.guarda("marcador").s === "Mt" && A.guarda("lidos").Gn.join() === "1,7"; }));
+      await page.evaluate(() => localStorage.clear());
+      await page.setInputFiles("#cimp", { name: "v1.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ formato: "atlas-biblico-notas", versao: 1, notas: { "Sl 23:1": { t: "antiga", cor: "trigo", em: 1 }, "<img> 1:1": { t: "x" } }, respostas: {}, plano: [1, 99, "x"] })) });
+      await page.waitForFunction(() => A.guarda("notas"));
+      check("cópias antigas continuam abrindo, sem os campos inválidos", await page.evaluate(() => Object.keys(A.guarda("notas")).join() === "Sl 23:1" && A.guarda("plano").join() === "1"));
+
+      await page.goto(url("index.html"));
+      const cedo = await page.$(".lembrete"); await page.evaluate(() => A.guarda("mudou", Date.now() - 15 * 864e5)); await page.reload();
+      const tarde = await page.$(".lembrete"); await page.click(".lembrete button"); await page.reload();
+      check("lembrete de cópia só depois de duas semanas, e pode ser adiado", !cedo && !!tarde && !(await page.$(".lembrete")));
+      await zera(); await page.evaluate(() => localStorage.setItem("atlas.plano", "[1]")); await page.reload();
+      check("quem já tinha leitura guardada também entra no prazo do lembrete", await page.evaluate(() => A.guarda("mudou") > 0));
+      await zera(); await page.goto(url("caderno.html"));
+      check("console limpo após guardar e levar", errors.length === 0, errors.join(" | "));
     }
 
     if (f === "palavras.html") {

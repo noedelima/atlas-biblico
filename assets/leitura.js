@@ -34,7 +34,7 @@ function abrir(s,c,v){
   A.$$(".bk",shelf).forEach(function(q){var on=q.dataset.s===s;q.classList.toggle("on",on);if(on){q.setAttribute("aria-current","true");shelf.scrollTop=Math.max(0,q.offsetTop-shelf.clientHeight/3);}else q.removeAttribute("aria-current");});
   caps.innerHTML=k.map(function(x){return '<option value="'+x+'"'+(x===c?" selected":"")+">"+(s==="Sl"?"Salmo ":"Capítulo ")+x+"</option>";}).join("");
   [["#bprev",-1],["#bnext",1],["#bprev2",-1],["#bnext2",1]].forEach(function(q){var e=A.$(q[0]),r=vizinho(q[1]);e.disabled=!r;e.dataset.r=r||"";if(q[0].slice(-1)==="2")e.lastElementChild.textContent=rot(r);else e.setAttribute("aria-label",r?"Ir para "+rot(r):"");});
-  A.guarda("ultimo",{s:s,c:c,n:b.n});
+  A.guarda("ultimo",{s:s,c:c,n:b.n}); leitura();
   if(!novo){marca();estudo();return;}
   txt.innerHTML='<p class="vazio">Abrindo '+esc(b.n)+"…</p>";
   A.texto(s).then(function(){if(n===seq)pinta();},function(){if(n===seq)txt.innerHTML='<p class="vazio">Não foi possível carregar este livro. Verifique a conexão e tente de novo.</p>';});
@@ -59,6 +59,30 @@ function pinta(){
   fonte(b);marca();lugares();
 }
 function fonte(b){var m=TEXTO.META; txt.appendChild(A.el("p",{class:"fonte"},esc(b.n)+" "+C+". "+(b.fonte?"Tradução do Pe. Antônio Pereira de "+esc(b.fonte):esc(m.nome)+", "+esc(m.licenca)+", "+esc(m.nota))+"."));}
+/* capítulos lidos e marcador */
+function lidos(s){var L=A.guarda("lidos")||{};return Array.isArray(L[s])?L[s]:[];}
+function rotM(m){return m.n+" "+m.c+(m.v?":"+m.v:"");}
+function estante(s){var b=info(s),n=lidos(s).length,t=chaves(b).length,e=A.$('.bk[data-s="'+s+'"]',shelf),i=A.$("em",e);if(i)i.remove();if(n)e.appendChild(A.el("em",{title:n===t?"livro lido":n+" de "+t+" capítulos lidos"},n===t?"lido":n+"/"+t));}
+function leitura(){
+  var l=lidos(S), on=l.indexOf(C)>=0, t=chaves(info(S)).length, m=A.guarda("marcador"), aqui=!!m&&m.s===S&&m.c===C, b=A.$("#rlido"), f=A.$("#rfita"), vt=A.$("#rvolta");
+  b.setAttribute("aria-pressed",on); b.classList.toggle("cheio",!on); b.textContent=on?"Capítulo lido. Desmarcar":"Terminei este capítulo";
+  A.$("#rprog").textContent=l.length?l.length===t?"Você leu "+info(S).n+" inteiro.":l.length+" de "+t+" capítulos de "+info(S).n+".":"";
+  f.setAttribute("aria-pressed",aqui); A.$("span",f).textContent=aqui?"Marcador em "+C+(m.v?":"+m.v:""):"Marcar onde parei"; f.title=aqui?"Tirar o marcador":"";
+  vt.hidden=!m||aqui; if(m&&!aqui){var a=A.$("a",vt);a.href="#"+m.s+"."+m.c+(m.v?"."+m.v:"");a.textContent="Voltar ao marcador: "+rotM(m);}
+}
+function guardaM(m){if(A.guarda("marcador",m))return true;A.avisar("O navegador não permitiu salvar.");return false;}
+A.$("#rfita").addEventListener("click",function(){
+  var m=A.guarda("marcador"), n={s:S,c:C,v:V,n:info(S).n};
+  if(m&&m.s===S&&m.c===C&&(m.v===V||!V)){A.guarda("marcador",null);A.avisar("Marcador retirado");}else if(guardaM(n))A.avisar("Marcador em "+rotM(n)); leitura();
+});
+A.$("#rlido").addEventListener("click",function(){
+  var L=A.guarda("lidos")||{}, l=lidos(S), i=l.indexOf(C), m=A.guarda("marcador"), r=vizinho(1);
+  if(i>=0)l.splice(i,1);else l.push(C); if(l.length)L[S]=l;else delete L[S]; if(!A.guarda("lidos",L)){A.avisar("O navegador não permitiu salvar.");return;}
+  /* o marcador anda junto, a não ser que esteja guardando lugar em outro livro */
+  if(i<0&&r&&(!m||m.s===S)){var q=r.split("."),n={s:q[0],c:q[1],v:null,n:info(q[0]).n};if(guardaM(n))A.avisar("Capítulo lido. Marcador em "+rotM(n));}
+  estante(S); leitura();
+});
+Object.keys(A.guarda("lidos")||{}).forEach(function(s){if(info(s))estante(s);});
 function escolhe(v){if(String(getSelection())!=="")return; if(V===v&&est.classList.contains("on")&&innerWidth>1180)v=null; history.replaceState(null,"","#"+S+"."+C+(v?"."+v:""));V=v;marca(true);estudo(true);}
 txt.addEventListener("click",function(e){var q=e.target.closest(".vs,.vsel");if(q)escolhe(+q.dataset.v);});
 txt.addEventListener("keydown",function(e){var q=e.target.closest(".vs");if(q&&(e.key==="Enter"||e.key===" ")){e.preventDefault();escolhe(+q.dataset.v);}});

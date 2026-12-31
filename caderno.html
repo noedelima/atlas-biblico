@@ -26,10 +26,17 @@
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header class="topo"></header>
 <main id="conteudo" class="lar cad">
-<div class="cabeca"><h1>Caderno</h1><p class="sub">Tudo o que você destacou ou anotou durante a leitura, na ordem da Bíblia. Fica só neste aparelho: exporte uma cópia de vez em quando.</p></div>
-<div id="cacoes"><input id="cq" class="campo" type="search" placeholder="Buscar nas notas" aria-label="Buscar nas notas"><button type="button" class="btn" id="ctxt">Exportar texto</button><button type="button" class="btn" id="cjson">Salvar cópia</button></div>
+<div class="cabeca"><h1>Caderno</h1><p class="sub">Sua leitura, seus destaques e suas anotações. Tudo fica só neste aparelho, sem cadastro.</p></div>
+<div id="lembra"></div>
+<section id="trazer" class="cartao" tabindex="-1" aria-live="polite" hidden></section>
+<section id="cprog" aria-label="Seu progresso" hidden></section>
+<div id="cacoes"><input id="cq" class="campo" type="search" placeholder="Buscar nas notas" aria-label="Buscar nas notas"><button type="button" class="btn" id="ctxt">Exportar texto</button></div>
 <div id="cvazio"><h2>Ainda não há notas</h2><p>Na leitura, toque em um versículo e abra “Anotar”. O que você responder no <a href="comecar.html">plano de leitura</a> e nas trilhas também aparece aqui.</p><a class="btn cheio" href="biblioteca.html">Ir para a leitura</a></div>
-<ol id="notas"></ol><section id="respostas" hidden><h2>Suas respostas</h2><p class="guia">O que você escreveu no plano de leitura e nas trilhas.</p><ol id="rlista"></ol></section><p class="recupera"><label class="btn min" for="cimp">Recuperar de uma cópia</label><input id="cimp" type="file" accept="application/json,.json" class="so-leitor"></p>
+<ol id="notas"></ol><section id="respostas" hidden><h2>Suas respostas</h2><p class="guia">O que você escreveu no plano de leitura e nas trilhas.</p><ol id="rlista"></ol></section>
+<section id="levar"><h2>Guardar e levar</h2><div class="levas">
+<div class="cartao"><h3>Continuar em outro aparelho</h3><p>O código e o link levam os capítulos lidos, o marcador, o plano e as trilhas. Suas notas e respostas não vão neles: para elas, use a cópia completa.</p><div id="lqr"></div></div>
+<div class="cartao"><h3>Cópia completa</h3><p>Um arquivo com tudo: leitura, notas, destaques e respostas. Guarde onde preferir e abra aqui, neste ou em outro aparelho.</p><p id="lcopia"></p><div class="recupera"><button type="button" class="btn cheio" id="cjson">Salvar cópia</button><input id="cimp" type="file" accept="application/json,.json" class="so-leitor"><label class="btn" for="cimp">Recuperar de uma cópia</label></div><p class="fonte">Vale salvar de vez em quando: limpar os dados do navegador apaga sua leitura, e o Safari pode fazer isso sozinho depois de um tempo sem visitas.</p></div>
+</div></section>
 </main>
 <footer class="rodape"></footer>
 <script src="dados-biblioteca.js"></script>
@@ -38,6 +45,7 @@
 <script src="dados-trilhas.js"></script>
 <script src="assets/ui.js"></script>
 <script src="assets/estudo.js"></script>
+<script src="assets/progresso.js"></script>
 <script src="assets/caderno.js"></script>
 </body>
 </html>
