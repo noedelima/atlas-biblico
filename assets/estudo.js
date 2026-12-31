@@ -119,8 +119,8 @@ function par(q,L,gr){
 E.ficha=function(cx,st,pal){
   cx.innerHTML='<p class="vazio">Abrindo a ficha…</p>';
   if(!st){cx.innerHTML='<p class="vazio">Ainda não há ficha para esta palavra. Costuma ser um nome próprio ou uma forma rara.</p>';return Promise.resolve();}
-  var comL=E.grego(st)||(pal&&pal.lxx), usL=pal?pal.lxx:comL;
-  return Promise.all([A.lexicoGrego(),A.usos(st.charAt(0)),A.manifesto(),A.equivalencias(),usL?A.usos("L"):{}]).then(function(r){
+  var comL=E.grego(st)||(pal&&pal.lxx);
+  return Promise.all([A.lexicoGrego(),A.usos(st.charAt(0)),A.manifesto(),A.equivalencias(),comL?A.usos("L"):{}]).then(function(r){
     var e=r[0][st]; if(!e){cx.innerHTML='<p class="vazio">Sem ficha para esta palavra.</p>';return;}
     var gr=E.grego(st), us=A.expandir(r[1][st]||""), ul=A.expandir(r[4][st]||""), nl=comL?e[5]||0:0, cl=gr?"gre":"heb", cp=pal&&pal.lxx?"gre":cl, base=pal?pal.s.replace(/\//g,""):e[0], pc=E.parcelas(base);
     var h='<div class="lema"><span class="s '+cl+'" lang="'+(gr?"grc":"he")+'">'+esc(e[0])+'</span><i>'+esc(e[1])+"</i></div><dl>"+
@@ -128,7 +128,7 @@ E.ficha=function(cx,st,pal){
       (pal?"<dt>Aqui</dt><dd>"+'<span class="'+cp+'">'+esc(base)+"</span>"+(pal.m?", "+esc(E.morf(pal.m,pal.lxx?"G":st)):"")+"</dd>":"")+
       "<dt>Aparece</dt><dd>"+[e[4]?A.num(e[4])+(e[4]===1?" vez":" vezes")+(gr?" no Novo Testamento":pal&&pal.lxx?" no hebraico":", em "+A.num(us.length)+(us.length===1?" versículo":" versículos")):"",nl?A.num(nl)+(nl===1?" vez":" vezes")+" na Septuaginta":""].filter(Boolean).join(" e ")+"</dd>"+par(r[3][st],r[0],gr)+
       "<dt>Valor das letras</dt><dd>"+pc.map(function(q){return '<span class="'+cp+'">'+q[0]+"</span>&nbsp;"+q[1];}).join(" + ")+(pc.length>1?" = <b>"+A.num(E.valor(base))+"</b>":"")+"</dd><dt>Strong</dt><dd>"+st+"</dd></dl>";
-    h+=E.barras(pal&&pal.lxx?ul:us.concat(ul))+'<div class="acoes"><a class="btn min cheio" href="palavras.html#lema='+st+'">Ver onde aparece</a></div>';
+    h+=E.barras(gr?us.concat(ul):comL?ul:us)+'<div class="acoes"><a class="btn min cheio" href="palavras.html#lema='+st+'">Ver onde aparece</a></div>';
     cx.innerHTML=h; var fr=A.el("p",{class:"fonte",style:"margin-bottom:0"}); cx.appendChild(fr); fr.textContent=(r[3][st]?"As correspondências entre hebraico e grego são estimadas por comparação automática dos versículos. ":"")+(gr||pal&&pal.lxx?"A soma das letras (isopsefia) era conhecida no mundo grego. É curiosidade de leitura, não prova de sentido.":"A soma das letras (gematria) é uma prática interpretativa judaica posterior ao texto. Vale como convite à leitura, não como prova.");
   }).catch(function(){cx.innerHTML='<p class="vazio">Não foi possível abrir a ficha. Verifique a conexão e tente de novo.</p>';});
 };

@@ -525,6 +525,13 @@ function check(name, ok, extra) {
       await page.evaluate(() => { location.hash = "#Mt.1"; });
       await page.waitForFunction(() => document.querySelector('#modos [data-m="lxx"]').hidden);
       check("Novo Testamento sem botão da Septuaginta", true);
+      await page.evaluate(() => { location.hash = "#Jo.1.1"; });
+      await page.waitForFunction(() => document.querySelector("#estref").textContent.includes("João"));
+      await page.click('#estabas [data-a="original"]');
+      await page.waitForSelector("#estcorpo .pal");
+      await page.click("#estcorpo .pal");
+      await page.waitForSelector("#estcorpo .ficha .barras");
+      check("ficha do Novo Testamento soma a Septuaginta no gráfico", (await page.$$eval("#estcorpo .barras i:not(.z):not(.nt)", (i) => i.length)) > 20);
       await page.click('#modos [data-m="texto"]');
     }
 
