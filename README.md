@@ -15,7 +15,7 @@ Um ambiente aberto para estudar a Bíblia a fundo em português: o texto integra
 | [`lugares.html`](lugares.html) | Os **1.285 lugares** citados no cânon comum, no mapa, com filtro por capítulo, grau de segurança da localização e versículos. |
 | [`comecar.html`](comecar.html) | Para quem nunca leu a Bíblia: **trinta leituras** de até oito minutos, de Gênesis ao Apocalipse, com contexto, uma palavra original, uma pergunta, 23 mapas e progresso guardado no aparelho. |
 | [`sinopse.html`](sinopse.html) | Os quatro Evangelhos em colunas: **247 episódios** que cobrem todos os 3.779 versículos, em português ou em grego, com as palavras em comum marcadas por grupo de Evangelhos. |
-| [`trilhas.html`](trilhas.html) | Oito percursos guiados com pergunta, texto, original e progresso guardado: presença, *hésed*, águas, o Servo, o Antigo no Novo, a Septuaginta, primeiros passos em hebraico, Paulo. |
+| [`trilhas.html`](trilhas.html) | Nove percursos guiados com pergunta, texto, original e progresso guardado: presença, *hésed*, águas, o Servo, o processo de Jó, o Antigo no Novo, a Septuaginta, primeiros passos em hebraico, Paulo. |
 | [`alfabetos.html`](alfabetos.html) | Hebraico e grego do zero: letras, vogais, exercício e a soma das letras (gematria e isopsefia). |
 | [`caderno.html`](caderno.html) | Anotações, destaques e respostas do plano e das trilhas, guardados só no aparelho, com exportação e importação. |
 

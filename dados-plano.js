@@ -87,7 +87,7 @@ window.PLANO=[
  {t:"Jó",r:["Jó 1:1-22; 2:1-13; 38:1-11; 42:1-6"],m:7,
   x:"Por que gente boa sofre? O livro de Jó não dá uma resposta de almanaque. Um homem justo perde tudo, e três amigos vêm consolá-lo. O melhor que fazem é ficar sete dias calados. Depois discutem por mais de trinta capítulos, até que Deus responde do meio de um redemoinho, com perguntas.",
   w:["חִנָּם","hinám","de graça, sem motivo","H2600","Jó 1:9","A pergunta do livro cabe nesta palavra: alguém ama a Deus de graça? Em 2:3 ela volta, com outro peso: Jó sofre sem motivo."],
-  p:"A resposta de Deus satisfaz você? E a Jó?",l:["biblioteca.html#Jó.3","O primeiro lamento de Jó"]},
+  p:"A resposta de Deus satisfaz você? E a Jó?",l:["trilhas.html#processo","A trilha “O processo de Jó”"]},
  {t:"O profeta que fugiu",r:["Jn 1:1-17; 2:1-10; 3:1-10; 4:1-11"],m:8,
   x:"Hoje você lê um livro inteiro. Deus manda Jonas a Nínive, grande cidade da Assíria, o terror de Israel, e ele compra passagem para o lado oposto. O peixe ocupa só três versículos. A parte mais surpreendente é a briga do último capítulo.",
   w:["גָּדוֹל","gadól","grande","H1419","Jn 1:2","Aparece catorze vezes neste livro pequeno: cidade grande, vento grande, peixe grande, raiva grande. Tudo é enorme, menos a compaixão de Jonas."],
