@@ -30,7 +30,7 @@ A.JORNADAS=[
   ["exilio.html","Exílio e retorno","De Babilônia aos muros"],["evangelhos.html","Os Evangelhos","De Belém à ascensão"],["atos.html","Atos e Apocalipse","De Jerusalém a Patmos"],["cartas.html","As cartas","De onde e para quem"],
   ["escritos.html","Os Escritos","Jó, Salmos e a sabedoria"],["profetas.html","Os profetas","Treze vozes na linha dos reis"]];
 A.REFER=[["panorama.html","Panorama","A Bíblia inteira numa linha"],["tabua-nacoes.html","Tábua das Nações","52 povos em cinco épocas"],["genesis5.html","Longevidades","De Adão a Noé, em três tradições"]];
-A.ESTUDO=[["biblioteca.html","Ler","A Bíblia inteira, com hebraico e grego"],["palavras.html","Palavras","Concordância em português, hebraico e grego"],["lugares.html","Lugares","O mapa de todos os lugares da Bíblia"],["trilhas.html","Trilhas","Percursos de estudo com perguntas"],["alfabetos.html","Alfabetos","Aprenda a ler hebraico e grego"],["caderno.html","Caderno","Suas notas e destaques"]];
+A.ESTUDO=[["biblioteca.html","Ler","A Bíblia inteira, com hebraico e grego"],["palavras.html","Palavras","Concordância em português, hebraico e grego"],["lugares.html","Lugares","O mapa de todos os lugares da Bíblia"],["sinopse.html","Sinopse","Os quatro Evangelhos lado a lado"],["trilhas.html","Trilhas","Percursos de estudo com perguntas"],["alfabetos.html","Alfabetos","Aprenda a ler hebraico e grego"],["caderno.html","Caderno","Suas notas e destaques"]];
 var aqui=(location.pathname.split("/").pop()||"index.html");
 function atual(h){return h===aqui?' aria-current="page"':"";}
 

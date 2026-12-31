@@ -81,7 +81,7 @@ function estudo(){
     A.$(".cores",cx).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cor=b.dataset.c;A.$$(".cores button",cx).forEach(function(x){x.setAttribute("aria-pressed",x===b);});salva();}); return;
   }
   cx.innerHTML='<p class="vazio">Abrindo…</p>'; var d=A.el("div");
-  var p=aba==="lxx"?Estudo.septuaginta(d,S,C,V,function(){poeModo("lxx");window.scrollTo({top:0});if(innerWidth<=1180)A.$("#estfecha").click();}):aba==="original"?Estudo.interlinear(d,S,[{c:C,v:V}]):Estudo.ligados(d,S,[{c:C,v:V}]);
+  var p=aba==="lxx"?Estudo.septuaginta(d,S,C,V,function(){poeModo("lxx");window.scrollTo({top:0});if(innerWidth<=1180)A.$("#estfecha").click();}):aba==="original"?Estudo.interlinear(d,S,[{c:C,v:V}]):Estudo.ligados(d,S,[{c:C,v:V}]).then(function(){if(/^(Mt|Mc|Lc|Jo)$/.test(S))d.insertBefore(A.el("a",{class:"btn min lado",href:"sinopse.html#"+S+"."+C+"."+V},"Comparar com os outros Evangelhos"),d.firstChild);});
   setTimeout(function(){if(as===assin&&d.children.length&&!d.parentNode){cx.textContent="";cx.appendChild(d);}},250);
   p.then(function(){if(as===assin&&!d.parentNode){cx.textContent="";cx.appendChild(d);}}).catch(function(){if(as===assin)cx.innerHTML='<p class="vazio">Não foi possível carregar. Verifique a conexão e tente de novo.</p>';});
 }

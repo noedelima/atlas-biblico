@@ -9,7 +9,7 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(__dirname, "..");
 const url = (f) => "file://" + path.join(ROOT, f);
 const PAGES = ["index.html", "atlas.html", "patriarcas.html", "exodo.html", "conquista.html", "monarquia.html", "reis.html", "exilio.html", "panorama.html", "evangelhos.html", "atos.html", "cartas.html", "escritos.html", "profetas.html", "biblioteca.html", "genesis5.html", "tabua-nacoes.html",
-  "palavras.html", "lugares.html", "trilhas.html", "alfabetos.html", "caderno.html"];
+  "palavras.html", "lugares.html", "sinopse.html", "trilhas.html", "alfabetos.html", "caderno.html"];
 
 /* `node tests/smoke.js biblioteca caderno dados celular` roda só essas partes
    (o caderno precisa da biblioteca antes); sem argumentos, roda tudo. */
@@ -41,7 +41,7 @@ function check(name, ok, extra) {
       const links = await page.$$eval(".mods a.mod", (as) => as.map((a) => a.getAttribute("href")));
       check("12 jornadas + 3 visões de conjunto na página inicial", links.length === 15 && new Set(links).size === 15, links.join(","));
       const estudo = await page.$$eval(".ferr-casa a.mod", (as) => as.map((a) => a.getAttribute("href").split("#")[0]).join(","));
-      check("5 ferramentas de estudo", estudo === "biblioteca.html,palavras.html,lugares.html,trilhas.html,alfabetos.html", estudo);
+      check("6 ferramentas de estudo", estudo === "biblioteca.html,palavras.html,lugares.html,trilhas.html,sinopse.html,alfabetos.html", estudo);
       const ctas = await page.$$eval(".ctas a.cta", (as) => as.map((a) => a.getAttribute("href")));
       check("2 chamadas no hero (atlas + biblioteca)",
         ctas.length === 2 && ctas.includes("atlas.html") && ctas.includes("biblioteca.html"), ctas.join(","));
@@ -577,6 +577,42 @@ function check(name, ok, extra) {
       check("lugares de Atos 27", /lugares em Atos 27/.test(await page.textContent("#lcont")), await page.textContent("#lcont"));
     }
 
+    if (f === "sinopse.html") {
+      const s = await page.evaluate(() => ({ n: Sinopse.eps.length, h: new Set(Sinopse.eps.map((e) => e.h)).size,
+        erra: Sinopse.eps.filter((e) => { const q = e.h.split("."); return Sinopse.achar(q[0], +q[1], +q[2]) !== e; }).length }));
+      check("247 episódios, cada um com endereço próprio", s.n === 247 && s.h === 247 && !s.erra, JSON.stringify(s));
+      await page.fill("#sq", "Lc 15");
+      check("busca por capítulo: Lucas 15 tem 3 episódios", (await page.$$eval(".eps li", (l) => l.length)) === 3);
+      await page.fill("#sq", "");
+      await page.click('#sfil [data-f="4"]');
+      check("filtro: nos quatro", (await page.$$eval(".eps li", (l) => l.length)) === 27);
+      await page.evaluate(() => { location.hash = "#Mc.1.10"; });
+      await page.waitForSelector(".cols mark.tres");
+      check("versículo abre o batismo em 4 colunas", (await page.$$eval(".cols section", (c) => c.length)) === 4 && (await page.textContent("h1")).includes("batismo"));
+      await page.evaluate(() => { location.hash = "#Mt.3.7"; });
+      await page.waitForFunction(() => document.querySelectorAll(".cols section").length === 2);
+      await page.click('#sling [data-m="grego"]');
+      await page.waitForSelector(".cols button.MtLc");
+      check("grego: “raça de víboras” igual em Mateus e Lucas", (await page.$$eval('.cols button.MtLc:not(.dif)[data-l="G2191"]', (b) => b.length)) === 2);
+      await page.click('.cols button[data-l="G2191"]');
+      await page.waitForSelector(".painel .ficha dl");
+      check("palavra grega abre a ficha", true);
+      await page.keyboard.press("Escape");
+      await page.click('#sling [data-m="texto"]');
+      /* trocar de língua com o português ainda chegando: vale o último pedido, sem aviso de erro */
+      const troca = await page.evaluate(async () => {
+        const espera = (t) => new Promise((r) => setTimeout(r, t)), tx = A.texto, or = A.original;
+        A.texto = (x) => espera(300).then(() => tx(x)); A.original = (x) => espera(700).then(() => or(x));
+        location.hash = "#Jo.3.1"; await espera(100);
+        document.querySelector('#sling [data-m="grego"]').click(); await espera(400);
+        const meio = document.querySelector(".cols").textContent; await espera(1200);
+        A.texto = tx; A.original = or;
+        return { erro: /Não foi possível/.test(meio), gregas: document.querySelectorAll('.cols .gr button').length };
+      });
+      check("troca de língua durante o carregamento não mostra erro", !troca.erro && troca.gregas > 50, JSON.stringify(troca));
+      check("console limpo após interações", errors.length === 0, errors.join(" | "));
+    }
+
     if (f === "trilhas.html") {
       const t = await page.evaluate(() => TRILHAS.map((x) => x.id + x.passos.length).join(" "));
       check("8 trilhas", t.split(" ").length === 8, t);
@@ -672,7 +708,7 @@ function check(name, ok, extra) {
     vm.createContext(c);
     const carrega = (a) => vm.runInContext(fs.readFileSync(path.join(ROOT, a), "utf8"), c);
     carrega("dados-biblioteca.js"); carrega("texto/core.js");
-    c.BIBLIOTECA.forEach((b) => carrega("texto/" + b.f + ".js"));
+    c.BIBLIOTECA.forEach((b) => carrega("texto/" + b.f + ".js")); carrega("dados-sinopse.js");
     const siglas = c.BIBLIOTECA.map((b) => b.s).sort((a, b) => b.length - a.length).join("|");
     const re = new RegExp("(?<![\\p{L}\\d])(" + siglas + ") (\\d+)(?::(\\d+)(?:-(\\d+))?)?(?![\\d,:])", "gu");
     const ruins = []; let n = 0;
@@ -683,6 +719,13 @@ function check(name, ok, extra) {
         if (!cap || v > cap.length) ruins.push(a + " " + m[0]);
       }
     });
+    const faltam = [], vistos = {};
+    c.SINOPSE.forEach((g) => g.e.forEach((e) => ["Mt", "Mc", "Lc", "Jo"].forEach((s, i) => (e[i + 1] ? e[i + 1].split(";") : []).forEach((p) => {
+      const [k, r] = p.split(":");
+      r.split(",").forEach((x) => { const a = x.split("-").map(Number); for (let v = a[0]; v <= (a[1] || a[0]); v++) { vistos[s + k + ":" + v] = 1; if (!((c.TEXTO.livro(s).caps[k] || [])[v - 1])) faltam.push("não existe " + s + " " + k + ":" + v); } });
+    }))));
+    ["Mt", "Mc", "Lc", "Jo"].forEach((s) => { const caps = c.TEXTO.livro(s).caps; Object.keys(caps).forEach((k) => caps[k].forEach((_, i) => { if (!vistos[s + k + ":" + (i + 1)]) faltam.push(s + " " + k + ":" + (i + 1)); })); });
+    check("sinopse cobre os " + Object.keys(vistos).length + " versículos dos Evangelhos", !faltam.length, faltam.slice(0, 8).join(" · "));
     const lx = {}, mal = []; let pal = 0;
     c.ATLAS_LXX = (s, d) => { lx[s] = d; };
     fs.readdirSync(path.join(ROOT, "dados/lxx")).forEach((a) => carrega("dados/lxx/" + a));
