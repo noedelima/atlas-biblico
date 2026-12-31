@@ -19,7 +19,8 @@ A.$("#capa").addEventListener("pointerdown",function(){tocou=true;}); mostra(1,t
 if(!A.reduz) tm=setInterval(function(){if(tocou||document.hidden||scrollY>innerHeight*.6)return;mostra((at+1)%J.length);},7500);
 
 /* continuar de onde parou */
-var u=A.guarda("ultimo"), c=A.$("#cont"); if(u&&u.n){c.href="biblioteca.html#"+encodeURIComponent(u.s)+"."+u.c;c.textContent="Continuar em "+u.n+" "+u.c;}
+A.lembrete(A.$("#lembra"));
+var u=A.guarda("marcador")||A.guarda("ultimo"), c=A.$("#cont"); if(u&&u.n){c.href="biblioteca.html#"+encodeURIComponent(u.s)+"."+u.c+(u.v?"."+u.v:"");c.textContent="Continuar em "+u.n+" "+u.c+(u.v?":"+u.v:"");}
 
 /* o plano de leitura, de onde parou */
 var pl=A.guarda("plano"); if(pl&&pl.length){var dn=1;while(pl.indexOf(dn)>=0)dn++; if(dn<=30){A.$("#plan").href=A.$("#coma").href="comecar.html#"+dn;A.$("#plan").textContent="Plano: dia "+dn;A.$("#comt").textContent="Sua leitura continua";A.$("#coma").textContent="Ler o dia "+dn;}else{A.$("#comt").textContent="Você leu os trinta dias";A.$("#coma").textContent="Ver o plano";A.$("#plan").textContent="Meu plano";}}

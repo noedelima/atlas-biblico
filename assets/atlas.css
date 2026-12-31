@@ -211,7 +211,7 @@ select.campo{padding-right:8px}
 /* Septuaginta */
 .nota-num,.aviso-num{font-size:16px;color:var(--tinta2)} .aviso-num{border:1px solid var(--linha);border-radius:10px;padding:12px 16px;background:var(--papel)} .nota-num b{color:var(--tinta)} .outro{color:var(--tinta);margin-right:4px} .so-lxx{color:var(--tinta)}
 .pares{display:flex;flex-direction:column;gap:2px} .pares a{padding:4px 0;color:inherit;text-decoration:none} .pares a:hover{text-decoration:underline} .pares .heb,.pares .gre{font-size:19px;font-weight:600}
-@media (max-width:430px){.modos{gap:5px;flex-wrap:nowrap} .modos .btn{padding-left:8px;padding-right:8px;white-space:nowrap;font-size:14.5px;min-width:0} .modos .leve{padding-left:5px;padding-right:5px}}
+@media (max-width:430px){.modos{gap:5px} .modos .btn{padding-left:8px;padding-right:8px;white-space:nowrap;font-size:14.5px;min-width:0} .modos .leve{padding-left:5px;padding-right:5px}}
 @media (max-width:340px){.modos .btn{padding-left:6px;padding-right:6px} .modos .leve{padding-left:3px;padding-right:3px}}
 
 /* sinopse */
@@ -271,3 +271,13 @@ select.campo{padding-right:8px}
 @media (max-width:1000px){.msp{grid-template-columns:190px minmax(0,1fr);gap:28px} .msdif .cartao,.msdif .cartao:nth-child(-n+2){grid-column:span 3}}
 @media (max-width:860px){.mslinha{--rot:78px} .msfx a{width:14px;margin-left:-7px} .msfx a::before{width:6px} .mseixo{font-size:12.5px} .mseixo i:nth-child(even){display:none} .mstam{margin-top:44px} .mspt,.msdif{margin-top:56px}
  .msp{display:block;padding:28px 0} .msp>header{position:static;margin-bottom:14px;gap:5px} .msp>header b{font-size:22px} .msp h3{font-size:26px} .msp>div>p{font-size:19px} .msp blockquote{font-size:21px} .msjo div{gap:26px} .msjo svg{width:190px} .msjo .heb{font-size:46px} .msisa{padding:20px 16px} .msrolo{padding:18px 16px} .msrolo .heb{font-size:27px} .msdif>div{display:block} .msdif .cartao{margin-bottom:14px}}
+
+/* leitura guardada: capítulos lidos, marcador, cópia e link */
+.bk em{float:right;font:500 14px/1.5 var(--sans);color:var(--tinta2);margin-left:6px} .bk.on em{color:inherit}
+#rfita{margin-right:auto} #rfita[aria-pressed=true] .ico{fill:currentColor} #rvolta{margin:4px 0 20px} .rfim{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:34px} .rfim p{margin:0;color:var(--tinta2)} #rlido[aria-pressed=true]{background:var(--oliva-c);border-color:var(--oliva-c);color:var(--tinta)}
+.lembrete{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:18px 0;padding:14px 18px;border-radius:12px;background:var(--trigo-c)} .lembrete p{margin:0;flex:1 1 320px}
+#trazer{margin:0 0 26px;border:2px solid var(--oliva)} #trazer:focus{outline:none} #trazer h2{margin-bottom:10px} #trazer p{font-size:18.5px;margin:0 0 6px}
+#cprog{margin-bottom:30px} #cprog p{font:600 21px/1.35 var(--serif);margin:0 0 10px} #cprog small{display:block;font-size:15px;color:var(--tinta2);margin-top:6px} #cprog .btn{margin-top:16px} .cbarra{height:10px;border-radius:5px;background:var(--linha);overflow:hidden;max-width:560px} .cbarra i{display:block;height:100%;background:var(--oliva);border-radius:5px}
+#levar{margin-top:60px;border-top:1px solid var(--linha);padding-top:34px} .levas{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:18px;align-items:start} .levas h3{font-size:24px;margin-bottom:8px} #lqr{display:flex;gap:22px;align-items:center;margin-top:16px} .lqr{flex:none;width:250px;aspect-ratio:1} .qr{display:block;width:100%;height:auto;border-radius:8px} .lac{display:flex;flex-direction:column;align-items:flex-start;gap:10px} .lac p{margin:0} .levas .recupera{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0} .levas .recupera .btn{margin:0;min-height:44px} #lqr .vazio{padding:0;margin:0} #cprog:not([hidden])~#cvazio .btn{display:none} #lcopia{font-weight:700} .guia.levar{margin-top:22px}
+@media (max-width:860px){.levas{grid-template-columns:1fr} #lqr{flex-direction:column;align-items:stretch} .lqr{width:min(260px,100%);margin:0 auto} .lac{align-items:stretch} .modos{flex-wrap:wrap} #rfita{order:3;flex:1 1 100%} #rlido{width:100%}}
+#rfita[aria-pressed=true]{background:var(--oliva-c);border-color:var(--oliva-c);color:var(--tinta)}

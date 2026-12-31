@@ -18,7 +18,50 @@ q.addEventListener("input",pinta);
 cx.addEventListener("click",function(e){var b=e.target.closest("[data-x]");if(!b)return;if(b.dataset.ok){Estudo.anotar(b.dataset.x,null);pinta();}else{b.dataset.ok=1;b.textContent="Apagar mesmo?";setTimeout(function(){if(b.isConnected){delete b.dataset.ok;b.textContent="Apagar";}},4000);}});
 function baixa(nome,tipo,t){var u=URL.createObjectURL(new Blob([t],{type:tipo})),a=A.el("a",{href:u,download:nome});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}
 A.$("#ctxt").onclick=function(){var l=lista(),ss={};l.forEach(function(x){ss[x.r.split(" ")[0]]=1;});Promise.all(Object.keys(ss).map(A.texto)).then(function(){baixa("caderno-biblico.md","text/markdown;charset=utf-8","# Caderno bíblico\n\n"+l.map(function(x){var p=TEXTO.passagem(x.r);return "## "+x.r+"\n\n> "+(p?p[0].versos[0].t:"")+"\n"+(x.n.t?"\n"+x.n.t+"\n":"");}).join("\n")+respostas().map(function(x){return "\n## "+x.o+"\n\n> "+x.p+"\n\n"+x.t+"\n";}).join(""));});};
-A.$("#cjson").onclick=function(){baixa("caderno-biblico.json","application/json",JSON.stringify({formato:"atlas-biblico-notas",versao:1,notas:Estudo.notas(),respostas:A.guarda("respostas")||{},plano:A.guarda("plano")||[]},null,1));};
-A.$("#cimp").onchange=function(){var a=this.files[0],eu=this;if(!a)return;if(a.size>5e6){A.avisar("Arquivo grande demais.");return;}var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.formato!=="atlas-biblico-notas")throw 0;var n=Estudo.notas(),k=0;Object.keys(d.notas).forEach(function(x){var v=d.notas[x];if(/^[1-3]?[A-Za-zÀ-ÿ]+ \d+:\d+$/.test(x)&&v){n[x]={t:String(v.t||"").slice(0,20000),cor:/^(trigo|oliva|roma|ceu)$/.test(v.cor)?v.cor:"",em:+v.em||Date.now()};k++;}});A.guarda("notas",n);var R=A.guarda("respostas")||{},rn=0;PERG.forEach(function(x){var v=(d.respostas||{})[x.k];if(typeof v==="string"&&v.trim()){R[x.k]=v.slice(0,20000);rn++;}});if(rn)A.guarda("respostas",R);if(Array.isArray(d.plano)){var F=A.guarda("plano")||[];d.plano.forEach(function(i){if(i>=1&&i<=np&&i%1===0&&F.indexOf(i)<0)F.push(i);});if(F.length)A.guarda("plano",F);}k+=rn;pinta();A.avisar(k+(k===1?" anotação recuperada":" anotações recuperadas"));}catch(e){A.avisar("Este arquivo não é uma cópia do caderno.");}eu.value="";};r.readAsText(a);};
-pinta();
+/* ── o que já foi lido ── */
+function plural(n,um,varios){return A.num(n)+"\u00a0"+(n===1?um:varios);}
+function resumo(k){return [k.caps&&plural(k.caps,"capítulo lido","capítulos lidos"),k.dias&&plural(k.dias,"dia do plano","dias do plano"),k.passos&&plural(k.passos,"passo das trilhas","passos das trilhas")].filter(Boolean);}
+function nomeM(m){return m.n+" "+m.c+(m.v?":"+m.v:"");}
+function progresso(){
+  var d=Progresso.atual(), k=Progresso.conta(d), tot=BIBLIOTECA.reduce(function(s,b){return s+Progresso.caps(b).length;},0), e=A.$("#cprog"), m=d.marcador, q=A.$("#lqr");
+  e.hidden=!k.tem;
+  e.innerHTML=k.tem?(resumo(k).length?"<p>"+resumo(k).join(" · ")+"</p>":"")+(k.caps?'<div class="cbarra" role="img" aria-label="'+A.num(k.caps)+" de "+A.num(tot)+' capítulos da Bíblia"><i style="width:'+Math.max(.5,100*k.caps/tot).toFixed(1)+'%"></i></div><small>A Bíblia inteira tem '+A.num(tot)+" capítulos.</small>":"")+(m?'<a class="btn cheio" href="biblioteca.html#'+m.s+"."+m.c+(m.v?"."+m.v:"")+'">Continuar em '+esc(nomeM(m))+"</a>":""):"";
+  var c=A.guarda("copia"); A.$("#lcopia").textContent=c?"Última cópia: "+new Date(c).toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})+".":"Você ainda não salvou nenhuma.";
+  if(!k.tem){q.innerHTML='<p class="vazio">Marque um capítulo como lido, ou comece o plano ou uma trilha, e o código aparece aqui.</p>';return;}
+  var u=Progresso.link(d); q.innerHTML='<div class="lqr"></div><div class="lac"><p>Aponte a câmera do outro aparelho para o código, ou mande o link para você.</p><button type="button" class="btn cheio" id="lcop">Copiar link</button>'+(navigator.share?'<button type="button" class="btn" id="lenv">Enviar link</button>':"")+"</div>";
+  A.$("#lcop").onclick=function(){A.copiar(u);}; var en=A.$("#lenv"); if(en)en.onclick=function(){navigator.share({title:"Minha leitura no Atlas Bíblico",url:u}).catch(function(){});};
+  A.carregar("assets/qr.js").then(function(){var x=A.$(".lqr",q);if(x)x.innerHTML=QR.svg(u,"QR code com o seu progresso");},function(){});
+}
+
+/* ── chegada por link: mostra o que vem e só grava se a pessoa quiser ── */
+function chegada(){
+  var h=location.hash.match(/^#trazer=(.*)$/), e=A.$("#trazer"); if(!h){e.hidden=true;return;}
+  var d=Progresso.decodifica(h[1]), k=d&&Progresso.conta(d), m=d&&d.marcador, antes=A.guarda("marcador"); e.hidden=false;
+  function sai(){history.replaceState(null,"",location.pathname+location.search);e.hidden=true;}
+  if(!k||!k.tem){e.innerHTML='<h2>Este link está incompleto</h2><p>Copie o link de novo no outro aparelho, em Caderno, ou use o QR code.</p><button type="button" class="btn">Fechar</button>';A.$("button",e).onclick=sai;}
+  else{
+    e.innerHTML="<h2>Trazer sua leitura para cá?</h2>"+(resumo(k).length?"<p>O link traz "+resumo(k).join(", ").replace(/, ([^,]*)$/," e $1")+".</p>":"")+(m?"<p>O marcador "+(antes&&(antes.s!==m.s||antes.c!==m.c||(antes.v||null)!==m.v)?"passa de "+esc(nomeM(antes))+" para ":"fica em ")+esc(nomeM(m))+".</p>":"")+'<p>O que você já leu neste aparelho continua marcado.</p><div class="pacoes"><button type="button" class="btn cheio" id="tsim">Trazer</button><button type="button" class="btn" id="tnao">Agora não</button></div>';
+    A.$("#tnao").onclick=sai; A.$("#tsim").onclick=function(){if(!Progresso.juntar(d)){A.avisar("O navegador não permitiu salvar.");return;}sai();pinta();progresso();A.avisar("Pronto. Sua leitura está aqui.");var p=A.$("#cprog a");if(p)p.focus();};
+  }
+  e.focus({preventScroll:true}); window.scrollTo(0,0);
+}
+
+/* ── cópia completa em arquivo ── */
+A.$("#cjson").onclick=function(){var d=Progresso.atual();baixa("caderno-biblico.json","application/json",JSON.stringify({formato:"atlas-biblico-notas",versao:2,notas:Estudo.notas(),respostas:A.guarda("respostas")||{},plano:d.plano,trilhas:d.trilhas,lidos:d.lidos,marcador:d.marcador},null,1));A.copiado();A.$("#lembra").textContent="";progresso();};
+/* quando os dois lados têm texto diferente, ficam os dois */
+function une(a,b){a=String(a||"");b=String(b||"").slice(0,20000);return a.indexOf(b)>=0?a:b.indexOf(a)>=0?b:a+"\n\n"+b;}
+A.$("#cimp").onchange=function(){
+  var a=this.files[0], eu=this; if(!a)return; if(a.size>5e6){A.avisar("Arquivo grande demais.");eu.value="";return;}
+  var r=new FileReader(); r.onload=function(){
+    var d; try{d=JSON.parse(r.result);if(!d||d.formato!=="atlas-biblico-notas")throw 0;}catch(e){A.avisar("Este arquivo não é uma cópia do atlas.");eu.value="";return;}
+    var n=Estudo.notas(), R=A.guarda("respostas")||{}, vn=d.notas||{}, vr=d.respostas||{}, k=0;
+    Object.keys(vn).forEach(function(x){var v=vn[x],q=n[x];if(!/^[1-3]?[A-Za-zÀ-ÿ]+ \d+:\d+$/.test(x)||!v)return;var cor=/^(trigo|oliva|roma|ceu)$/.test(v.cor)?v.cor:"";n[x]={t:une(q&&q.t,v.t),cor:q&&q.cor||cor,em:Math.max(+v.em||0,q&&q.em||0)||Date.now()};k++;});
+    PERG.forEach(function(x){var v=vr[x.k];if(typeof v==="string"&&v.trim()){R[x.k]=une(R[x.k],v);k++;}});
+    var ok=(!Object.keys(n).length||A.guarda("notas",n))&&(!Object.keys(R).length||A.guarda("respostas",R))&&Progresso.juntar(d,true), c=Progresso.conta(Progresso.limpo(d));
+    pinta(); progresso(); A.avisar(ok?"Cópia recuperada: "+[k&&plural(k,"anotação","anotações")].concat(resumo(c)).filter(Boolean).join(", "):"O navegador não permitiu salvar tudo."); eu.value="";
+  }; r.readAsText(a);
+};
+window.addEventListener("hashchange",chegada);
+A.lembrete(A.$("#lembra")); progresso(); chegada();
+pinta(); if(location.hash==="#levar")A.$("#levar").scrollIntoView();
 })();

@@ -36,7 +36,21 @@ var aqui=(location.pathname.split("/").pop()||"index.html");
 function atual(h){return h===aqui?' aria-current="page"':"";}
 
 /* ── armazenamento local (nada sai do aparelho) ── */
-A.guarda=function(k,v){try{if(v===undefined){var s=localStorage.getItem("atlas."+k);return s?JSON.parse(s):null;} if(v===null)localStorage.removeItem("atlas."+k); else localStorage.setItem("atlas."+k,JSON.stringify(v));return true;}catch(e){return v===undefined?null:false;}};
+/* `mudou` guarda desde quando há leitura ou nota fora da última cópia em arquivo */
+var CONTA=/^(notas|respostas|plano|trilhas|lidos|marcador)$/, pediu=false, QUINZENA=14*864e5;
+function mudou(){
+  if(!localStorage.getItem("atlas.mudou"))localStorage.setItem("atlas.mudou",String(Date.now()));
+  /* pede ao navegador que não descarte estes dados; o Firefox abriria uma pergunta, então fica de fora */
+  if(!pediu&&navigator.storage&&navigator.storage.persist&&!/Firefox/.test(navigator.userAgent)){pediu=true;navigator.storage.persist().catch(function(){});}
+}
+A.copiado=function(){A.guarda("mudou",null);A.guarda("adiado",null);A.guarda("copia",Date.now());};
+/* lembrete de cópia: só depois de duas semanas, e volta a esperar se a pessoa adiar */
+A.lembrete=function(alvo){
+  var m=A.guarda("mudou"), a=A.guarda("adiado"), h=Date.now(); if(!alvo||!m||h-m<QUINZENA||(a&&h-a<QUINZENA))return;
+  alvo.innerHTML='<div class="lembrete" role="note"><p><b>Sua leitura só existe neste aparelho.</b> Salve uma cópia para não perder o que você leu e anotou.</p><a class="btn min cheio" href="caderno.html#levar">Salvar uma cópia</a><button type="button" class="btn min leve">Agora não</button></div>';
+  A.$("button",alvo).onclick=function(){A.guarda("adiado",Date.now());alvo.textContent="";};
+};
+A.guarda=function(k,v){try{if(v===undefined){var s=localStorage.getItem("atlas."+k);return s?JSON.parse(s):null;} if(v===null)localStorage.removeItem("atlas."+k); else{localStorage.setItem("atlas."+k,JSON.stringify(v));if(CONTA.test(k))mudou();}return true;}catch(e){return v===undefined?null:false;}};
 
 /* ── carga sob demanda ── */
 var cargas={};
@@ -182,7 +196,7 @@ function montar(){
     rod.innerHTML='<div class="lar"><div><b>De onde vem o que você lê aqui</b>'+extra+
       '<p>Texto: <a href="https://sites.google.com/site/biblialivre/" rel="noopener">Bíblia Livre</a> (CC BY 3.0 BR); deuterocanônicos do Pe. Antônio Pereira de Figueiredo (domínio público). Hebraico, grego e léxico: <a href="https://www.STEPBible.org" rel="noopener">STEP Bible</a>, Tyndale House (CC BY 4.0), adaptados. Septuaginta: edição de Brenton (domínio público), com lemas do <a href="https://github.com/mattsbennett/lamp-septuagint-strongs" rel="noopener">Lamp Septuagint</a> (CC0). Lugares e referências cruzadas: <a href="https://www.openbible.info" rel="noopener">OpenBible.info</a> (CC BY 4.0). Relevo: <a href="https://registry.opendata.aws/terrain-tiles/" rel="noopener">Terrain Tiles</a>. Costas, lagos e rios: Natural Earth.</p></div>'+
       '<div><b>Continuar</b><ul>'+[A.COMECO].concat(A.ESTUDO).map(function(p){return '<li><a href="'+p[0]+'">'+p[1]+"</a></li>";}).join("")+"</ul></div>"+
-      '<div><b>O projeto</b><ul><li><a href="https://github.com/noedelima/atlas-biblico" rel="noopener">Código aberto no GitHub</a></li><li><a href="https://github.com/noedelima/atlas-biblico/issues" rel="noopener">Apontar um erro</a></li></ul><p style="margin-top:8px">Gratuito, sem anúncios e sem rastreamento. Suas notas ficam só neste aparelho.</p></div></div>';
+      '<div><b>O projeto</b><ul><li><a href="https://github.com/noedelima/atlas-biblico" rel="noopener">Código aberto no GitHub</a></li><li><a href="https://github.com/noedelima/atlas-biblico/issues" rel="noopener">Apontar um erro</a></li></ul><p style="margin-top:8px">Gratuito, sem anúncios e sem rastreamento. Sua leitura e suas notas ficam só neste aparelho. <a href="caderno.html#levar">Levar para outro</a></p></div></div>';
   }
   D.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();A.buscar();}});
   if("serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(function(){});
