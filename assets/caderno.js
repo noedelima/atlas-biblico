@@ -6,7 +6,7 @@ function ordem(r){var m=r.match(/^(\S+) (\d+):(\d+)/),i=window.BIBLIOTECA.findIn
 function lista(){var n=Estudo.notas();return Object.keys(n).filter(function(r){return /^\S+ \d+:\d+$/.test(r)&&A.livroInfo(r.split(" ")[0]);}).sort(function(a,b){return ordem(a)-ordem(b);}).map(function(r){return {r:r,n:n[r]};});}
 function pinta(){
   var l=lista(), f=A.norm(q.value.trim()); A.$("#cacoes").hidden=!l.length; A.$("#cvazio").hidden=!!l.length; if(f)l=l.filter(function(x){return A.norm(x.n.t+" "+x.r+" "+A.livroInfo(x.r.split(" ")[0]).n).indexOf(f)>=0;});
-  cx.innerHTML=l.map(function(x){return '<li class="m-'+esc(x.n.cor||"")+'"><a href="'+esc(A.urlRef(x.r))+'">'+esc(A.livroInfo(x.r.split(" ")[0]).n+" "+x.r.split(" ")[1])+'</a><blockquote data-r="'+esc(x.r)+'"></blockquote>'+(x.n.t?"<p>"+esc(x.n.t).replace(/\n/g,"<br>")+"</p>":"")+'<button type="button" class="btn min leve" data-x="'+esc(x.r)+'">Apagar</button></li>';}).join("");
+  cx.innerHTML=l.map(function(x){return '<li class="m-'+esc(x.n.cor||"")+'"><a href="'+esc(A.urlRef(x.r))+'">'+esc(A.livroInfo(x.r.split(" ")[0]).n+" "+x.r.split(" ")[1])+'</a><blockquote data-r="'+esc(x.r)+'"></blockquote>'+(x.n.t?"<p>"+esc(x.n.t).replace(/\n/g,"<br>")+"</p>":"")+'<button type="button" class="btn min leve" data-x="'+esc(x.r)+'">Apagar</button></li>';}).join("")||(f?'<li class="vazio" role="status">Nenhuma nota com “'+esc(q.value.trim())+'”.</li>':"");
   var ls={};l.forEach(function(x){ls[x.r.split(" ")[0]]=1;}); Object.keys(ls).forEach(function(s){A.texto(s).then(function(){A.$$("blockquote[data-r]",cx).forEach(function(b){if(b.dataset.r.split(" ")[0]===s){var p=TEXTO.passagem(b.dataset.r);b.textContent=p?p[0].versos[0].t:"";}});});});
 }
 q.addEventListener("input",pinta);

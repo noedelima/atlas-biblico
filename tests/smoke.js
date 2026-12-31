@@ -513,6 +513,9 @@ function check(name, ok, extra) {
     if (f === "caderno.html") {
       const cad = await page.evaluate(() => ({ n: document.querySelectorAll("#notas li").length, html: document.querySelectorAll("#notas li p b").length }));
       check("caderno lista a nota, sem interpretar HTML", cad.n === 1 && cad.html === 0, JSON.stringify(cad));
+      await page.fill("#cq", "zzz");
+      check("busca sem resultado avisa", (await page.textContent("#notas")).includes("Nenhuma nota com “zzz”"));
+      await page.fill("#cq", "");
       await page.click("#notas [data-x]");
       await page.click("#notas [data-x]");
       check("apagar pede confirmação e apaga", (await page.$$eval("#notas li", (l) => l.length)) === 0);
