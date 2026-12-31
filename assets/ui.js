@@ -30,6 +30,7 @@ A.JORNADAS=[
   ["exilio.html","Exílio e retorno","De Babilônia aos muros"],["evangelhos.html","Os Evangelhos","De Belém à ascensão"],["atos.html","Atos e Apocalipse","De Jerusalém a Patmos"],["cartas.html","As cartas","De onde e para quem"],
   ["escritos.html","Os Escritos","Jó, Salmos e a sabedoria"],["profetas.html","Os profetas","Treze vozes na linha dos reis"]];
 A.REFER=[["panorama.html","Panorama","A Bíblia inteira numa linha"],["tabua-nacoes.html","Tábua das Nações","52 povos em cinco épocas"],["genesis5.html","Longevidades","De Adão a Noé, em três tradições"]];
+A.COMECO=["comecar.html","Comece aqui","Trinta leituras curtas para quem nunca leu a Bíblia"];
 A.ESTUDO=[["biblioteca.html","Ler","A Bíblia inteira, com hebraico e grego"],["palavras.html","Palavras","Concordância em português, hebraico e grego"],["lugares.html","Lugares","O mapa de todos os lugares da Bíblia"],["sinopse.html","Sinopse","Os quatro Evangelhos lado a lado"],["trilhas.html","Trilhas","Percursos de estudo com perguntas"],["alfabetos.html","Alfabetos","Aprenda a ler hebraico e grego"],["caderno.html","Caderno","Suas notas e destaques"]];
 var aqui=(location.pathname.split("/").pop()||"index.html");
 function atual(h){return h===aqui?' aria-current="page"':"";}
@@ -127,7 +128,7 @@ A.buscar=function(){
   var inp=A.$("input",cx), ul=A.$("ul",cx), sel=0, volta=A.janela(cx,fecha);
   function fecha(){veu.remove();cx.remove();pal=null;volta();}
   veu.addEventListener("click",fecha);
-  var PG=A.ESTUDO.concat(A.JORNADAS,A.REFER);
+  var PG=[A.COMECO].concat(A.ESTUDO,A.JORNADAS,A.REFER);
   function item(h,t,s){return '<li><a href="'+A.esc(h)+'">'+A.esc(t)+(s?"<small>"+A.esc(s)+"</small>":"")+"</a></li>";}
   function pinta(){
     var q=inp.value.trim(), n=A.norm(q), h="";
@@ -158,7 +159,7 @@ function montar(){
     function li(p){return '<a href="'+p[0]+'"'+atual(p[0])+">"+p[1]+"<small>"+p[2]+"</small></a>";}
     var naJ=A.JORNADAS.concat(A.REFER).some(function(p){return p[0]===aqui;});
     topo.innerHTML='<a class="marca" href="./"><img src="assets/icone.svg" alt="" width="34" height="34">Atlas Bíblico</a>'+
-      '<nav aria-label="Principal"><a href="biblioteca.html"'+atual("biblioteca.html")+'>Ler</a><div class="menu"><button type="button" aria-expanded="false" aria-controls="mjorn"'+(naJ?' aria-current="page"':"")+">Jornadas "+A.ico("seta")+'</button><div class="menu-caixa" id="mjorn" hidden><b>A história, no mapa</b>'+A.JORNADAS.map(li).join("")+"<b>A visão de conjunto</b>"+A.REFER.map(li).join("")+"</div></div>"+
+      '<nav aria-label="Principal"><a class="comeco" href="comecar.html"'+atual("comecar.html")+'>'+A.COMECO[1]+'</a><a href="biblioteca.html"'+atual("biblioteca.html")+'>Ler</a><div class="menu"><button type="button" aria-expanded="false" aria-controls="mjorn"'+(naJ?' aria-current="page"':"")+">Jornadas "+A.ico("seta")+'</button><div class="menu-caixa" id="mjorn" hidden><b>A história, no mapa</b>'+A.JORNADAS.map(li).join("")+"<b>A visão de conjunto</b>"+A.REFER.map(li).join("")+"</div></div>"+
       A.ESTUDO.slice(1).map(function(p){return '<a href="'+p[0]+'"'+atual(p[0])+">"+p[1]+"</a>";}).join("")+"</nav>"+
       '<div class="fim"><button type="button" class="busca" aria-label="Buscar (Ctrl K)">'+A.ico("lupa")+"<span>Buscar no atlas</span></button>"+
       '<button type="button" class="icb tema" aria-label="Alternar tema claro e escuro"></button><button type="button" class="icb abre-menu" aria-label="Menu" aria-expanded="false">'+A.ico("menu")+"</button></div>";
@@ -180,7 +181,7 @@ function montar(){
     var extra=rod.innerHTML;
     rod.innerHTML='<div class="lar"><div><b>De onde vem o que você lê aqui</b>'+extra+
       '<p>Texto: <a href="https://sites.google.com/site/biblialivre/" rel="noopener">Bíblia Livre</a> (CC BY 3.0 BR); deuterocanônicos do Pe. Antônio Pereira de Figueiredo (domínio público). Hebraico, grego e léxico: <a href="https://www.STEPBible.org" rel="noopener">STEP Bible</a>, Tyndale House (CC BY 4.0), adaptados. Septuaginta: edição de Brenton (domínio público), com lemas do <a href="https://github.com/mattsbennett/lamp-septuagint-strongs" rel="noopener">Lamp Septuagint</a> (CC0). Lugares e referências cruzadas: <a href="https://www.openbible.info" rel="noopener">OpenBible.info</a> (CC BY 4.0). Relevo: <a href="https://registry.opendata.aws/terrain-tiles/" rel="noopener">Terrain Tiles</a>. Costas, lagos e rios: Natural Earth.</p></div>'+
-      '<div><b>Continuar</b><ul>'+A.ESTUDO.map(function(p){return '<li><a href="'+p[0]+'">'+p[1]+"</a></li>";}).join("")+"</ul></div>"+
+      '<div><b>Continuar</b><ul>'+[A.COMECO].concat(A.ESTUDO).map(function(p){return '<li><a href="'+p[0]+'">'+p[1]+"</a></li>";}).join("")+"</ul></div>"+
       '<div><b>O projeto</b><ul><li><a href="https://github.com/noedelima/atlas-biblico" rel="noopener">Código aberto no GitHub</a></li><li><a href="https://github.com/noedelima/atlas-biblico/issues" rel="noopener">Apontar um erro</a></li></ul><p style="margin-top:8px">Gratuito, sem anúncios e sem rastreamento. Suas notas ficam só neste aparelho.</p></div></div>';
   }
   D.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();A.buscar();}});
