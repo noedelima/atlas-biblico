@@ -10,10 +10,10 @@ Um ambiente aberto para estudar a Bíblia a fundo em português: o texto integra
 
 | Página | O que faz |
 |---|---|
-| [`biblioteca.html`](biblioteca.html) | Os **73 livros** (1.336 capítulos, 35.794 versículos). Um toque num versículo abre o original palavra a palavra, os textos ligados a ele e um espaço para anotar. O capítulo inteiro também pode ser lido no original. |
-| [`palavras.html`](palavras.html) | Busca no texto português, hebraico e grego. Cada lema tem glosa, transliteração, distribuição por livro e todas as ocorrências (13.920 lemas, 443.066 palavras). |
+| [`biblioteca.html`](biblioteca.html) | Os **73 livros** (1.336 capítulos, 35.794 versículos). Um toque num versículo abre o original palavra a palavra, os textos ligados a ele e um espaço para anotar. O capítulo inteiro também pode ser lido no original e na Septuaginta. |
+| [`palavras.html`](palavras.html) | Busca no texto português, hebraico e grego. Cada lema tem glosa, transliteração, distribuição por livro e todas as ocorrências (13.920 lemas, 443.066 palavras), mais as 555.658 palavras da Septuaginta. A ficha mostra que palavras gregas traduzem um termo hebraico, e o caminho inverso. |
 | [`lugares.html`](lugares.html) | Os **1.285 lugares** citados no cânon comum, no mapa, com filtro por capítulo, grau de segurança da localização e versículos. |
-| [`trilhas.html`](trilhas.html) | Sete percursos guiados com pergunta, texto, original e progresso guardado: presença, *hésed*, águas, o Servo, o Antigo no Novo, primeiros passos em hebraico, Paulo. |
+| [`trilhas.html`](trilhas.html) | Oito percursos guiados com pergunta, texto, original e progresso guardado: presença, *hésed*, águas, o Servo, o Antigo no Novo, a Septuaginta, primeiros passos em hebraico, Paulo. |
 | [`alfabetos.html`](alfabetos.html) | Hebraico e grego do zero: letras, vogais, exercício e a soma das letras (gematria e isopsefia). |
 | [`caderno.html`](caderno.html) | Anotações e destaques, guardados só no aparelho, com exportação e importação. |
 
@@ -39,6 +39,7 @@ Três visões de conjunto: o [Panorama](panorama.html), a [Tábua das Nações](
 | `dados*.js` | conteúdo autoral: etapas, lugares, povos, cronologias, trilhas, com fonte e confiança |
 | `texto/` | a tradução portuguesa, um arquivo por livro, e o leitor de referências (`core.js`) |
 | `dados/orig`, `dados/ref` | original morfossintático e referências cruzadas, um arquivo por livro (gerados) |
+| `dados/lxx`, `lexico-lxx.js`, `usos-L.js`, `equivalencias.js` | Septuaginta palavra a palavra, um arquivo por livro, com léxico, ocorrências e correspondência entre hebraico e grego (gerados) |
 | `dados/lexico.js`, `usos-*.js`, `lugares.js` | léxico, ocorrências e lugares (gerados) |
 | `assets/atlas.css`, `ui.js`, `mapa.js` | sistema visual, componentes e o motor de mapa |
 | `assets/*.js` (demais) | o código de cada página |
@@ -56,13 +57,15 @@ Ao publicar mudanças que renomeiem arquivos, suba também a versão de `CACHE` 
 ## Limites conhecidos
 
 - As glosas em português do hebraico e do grego são curtas e adaptadas do léxico do STEPBible: servem para orientar a leitura, não substituem um dicionário acadêmico.
-- Os deuterocanônicos têm só o texto português. O original (Septuaginta) e as referências cruzadas cobrem os 66 livros do cânon comum.
+- As glosas que ainda faltam em português aparecem em inglês (cerca de 5% das palavras da Septuaginta, 7% das do Novo Testamento e 10% das hebraicas).
+- A Septuaginta é a de Brenton (1851), baseada sobretudo no Códice Vaticano, e não uma edição crítica como Rahlfs ou Göttingen. Lemas e correspondências com o hebraico foram atribuídos por programa, sem revisão especializada: a correspondência é uma estimativa estatística, não um alinhamento manual.
+- Tobias, Judite, Eclesiástico, as adições a Ester e alguns outros capítulos seguem no grego uma divisão de versículos diferente da portuguesa. O atlas mostra o capítulo grego inteiro, sem ligar versículo a versículo.
+- As referências cruzadas cobrem só os 66 livros do cânon comum.
 - As referências cruzadas são de origem coletiva, ordenadas por votos, e não representam uma tradição exegética específica.
 - As localizações discutidas nas jornadas trazem a hipótese adotada e o selo *debatido*; a rota do Êxodo é a mais incerta.
 
 ## Próximos passos possíveis
 
-- Grego da Septuaginta para os deuterocanônicos e para comparar com o hebraico.
 - Sinopse dos Evangelhos em colunas.
 - Trilhas novas: Salmos, parábolas, Apocalipse e seus ecos no Antigo Testamento.
 - Leitura paralela com uma segunda tradução de licença aberta.
@@ -75,6 +78,8 @@ Ao publicar mudanças que renomeiem arquivos, suba também a versão de `CACHE` 
 | Pe. Antônio Pereira de Figueiredo (1778–1790, ed. 1950) | deuterocanônicos e adições gregas de Ester e Daniel | domínio público |
 | Bíblia Almeida, edição antiga | trechos em destaque | domínio público |
 | [STEPBible Data](https://github.com/STEPBible/STEPBible-Data), Tyndale House Cambridge | hebraico, grego, morfologia e léxico (adaptados) | CC BY 4.0 |
+| Septuaginta de L. C. L. Brenton (1851), [transcrição](https://github.com/mrgreekgeek/Brenton-LXX-Latex-print-project) | texto grego do Antigo Testamento e dos deuterocanônicos | domínio público |
+| [Lamp Septuagint](https://github.com/mattsbennett/lamp-septuagint-strongs) | números de Strong e lemas da Septuaginta (corrigidos e ampliados) | CC0 (números do STEPBible, CC BY 4.0; mapa de versículos da SIL, MIT) |
 | [OpenBible.info](https://www.openbible.info/) | lugares e referências cruzadas (adaptados) | CC BY 4.0 |
 | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) | altimetria do relevo (SRTM, GMTED, ETOPO1) | aberta, com atribuição |
 | [Natural Earth](https://www.naturalearthdata.com/) | costas, lagos e rios | domínio público |

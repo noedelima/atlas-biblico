@@ -10,7 +10,7 @@ window.Mapa=(function(){
 "use strict";
 var TAM=256;
 var FOLHAS=[
-  {n:"mundo",b:[-12,9,63,49],z:0},{n:"crescente",b:[28.5,27,40.5,38],z:5.9},{n:"egeu",b:[19,34,33,42],z:5.9},{n:"canaa",b:[34,30.4,36.6,33.6],z:7.7}];
+  {n:"mundo-leve",b:[-12,9,63,49],z:0},{n:"mundo",b:[-12,9,63,49],z:0},{n:"crescente",b:[28.5,27,40.5,38],z:5.9},{n:"egeu",b:[19,34,33,42],z:5.9},{n:"canaa",b:[34,30.4,36.6,33.6],z:7.7}];
 var AGUAS=[["Mar Grande (Mediterrâneo)",18.5,34.6,3.2,6.6],["Mar Grande",33.6,32.7,7,10],["Mar Negro",34.5,43.2,3.2,8],["Mar Vermelho",37.6,22.6,3.4,7],["Mar Egeu",25.1,38.6,4.8,8.5],["Adriático",16.2,42.6,4.4,8],["Golfo Pérsico",51.2,27.2,3.8,8],["Mar Cáspio",51,41.5,3.6,8],["Mar da Galileia",35.59,32.82,8.7,13],["Mar Salgado (Morto)",35.48,31.5,7.6,13],["Golfo de Ácaba",34.68,28.9,6.6,11],["Golfo de Suez",32.95,28.9,6.6,11],["Rio Nilo",31.1,26.6,4.8,9],["Rio Eufrates",40.6,35.05,4.8,9],["Rio Tigre",43.6,35.4,4.8,9],["Rio Jordão",35.56,32.3,8.3,13]];
 var REGIOES=[["EGITO",29.8,26.2,3.4,6.8],["SINAI",33.85,29.55,5.6,8.4],["ARÁBIA",43,26,3.2,6.6],["MESOPOTÂMIA",43.2,33.9,4,6.8],["ÁSIA MENOR",31.9,39.1,3.6,6.6],["GRÉCIA",22,39.4,4.3,7],["ITÁLIA",13.4,42.4,3.8,7],["PÉRSIA",54,32.3,3.2,6.6],["CUXE",32.5,17.5,3.2,6.6],["LÍBIA",19,28.8,3.2,6],["GALILEIA",35.3,32.86,8.1,10.6],["SAMARIA",35.18,32.24,8.1,10.6],["JUDÁ",35.02,31.45,8.1,10.6],["NEGUEBE",34.75,31.0,8.1,10.6],["GILEADE",35.85,32.3,8.1,10.6],["MOABE",35.8,31.35,8.1,10.6],["EDOM",35.6,30.55,7.6,10.6]];
 function mx(lon){return (lon+180)/360*TAM;}
@@ -32,15 +32,16 @@ function criar(cx,op){
   function px(lon){return (mx(lon)-v.x)*Math.pow(2,v.z)+W/2;} function py(lat){return (my(lat)-v.y)*Math.pow(2,v.z)+H/2;}
 
   /* folhas de relevo, trazidas conforme o zoom */
-  var imgs={};
+  /* a versão leve do mundo chega primeiro; as folhas detalhadas esperam por ela, para nunca terminarem em azul */
+  var imgs={}, chao=false;
   function folhas(){
     var k=Math.pow(2,v.z);
     FOLHAS.forEach(function(f){
       var x0=mx(f.b[0]),x1=mx(f.b[2]),y0=my(f.b[3]),y1=my(f.b[1]);
       var l=(x0-v.x)*k+W/2,t=(y0-v.y)*k+H/2,w=(x1-x0)*k,h=(y1-y0)*k, ve=v.z>=f.z&&l<W&&t<H&&l+w>0&&t+h>0, im=imgs[f.n];
-      if(ve&&!im){im=imgs[f.n]=A.el("img",{alt:"",draggable:"false",decoding:"async"});im.style.opacity=0;
-        if(f.n!=="mundo"){var g="linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent)";im.style.maskImage=g;im.style.maskComposite="intersect";im.style.webkitMaskImage=g;im.style.webkitMaskComposite="source-in";}
-        im.onload=function(){im._w=im.naturalWidth;im._h=im.naturalHeight;im.style.transition="opacity .35s";im.style.opacity=1;pede();}; im.src=base+f.n+".webp"; fl.appendChild(im);
+      if(ve&&!im&&(chao||f===FOLHAS[0])){im=imgs[f.n]=A.el("img",{alt:"",draggable:"false",decoding:"async"});im.style.opacity=0;
+        if(f.n.indexOf("mundo")){var g="linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent)";im.style.maskImage=g;im.style.maskComposite="intersect";im.style.webkitMaskImage=g;im.style.webkitMaskComposite="source-in";}
+        im.onload=function(){im._w=im.naturalWidth;im._h=im.naturalHeight;im.style.transition="opacity .35s";im.style.opacity=1;if(f===FOLHAS[0])chao=true;pede();}; im.onerror=function(){chao=true;pede();}; im.src=base+f.n+".webp"; fl.appendChild(im);
         /* mantém a ordem: a folha mais detalhada por cima */
         FOLHAS.forEach(function(q){if(imgs[q.n])fl.appendChild(imgs[q.n]);});}
       if(im&&im._w){im.style.display=ve?"":"none"; if(ve)im.style.transform="translate("+l+"px,"+t+"px) scale("+w/im._w+","+h/im._h+")";}

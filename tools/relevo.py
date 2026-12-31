@@ -144,6 +144,8 @@ def folha(nome):
     im.paste(Image.new("RGB", (W, H), (92, 143, 160)), mask=Image.fromarray(masc.astype(np.uint8)))
     os.makedirs(OUT, exist_ok=True)
     im.save(f"{OUT}/{nome}.webp", quality=q, method=6)
+    if nome == "mundo":  # versão leve, que chega antes das outras folhas
+        im.resize((400, round(400 * H / W)), Image.LANCZOS).save(f"{OUT}/mundo-leve.webp", quality=60, method=6)
     print(nome, W, H, os.path.getsize(f"{OUT}/{nome}.webp") // 1024, "KB")
 
 if __name__ == "__main__":

@@ -15,23 +15,24 @@ function grupos(us,linha){
   g.forEach(function(q){
     var b=A.livroInfo(q.s), e=A.el("details",{class:"gl"},"<summary><b>"+esc(b.n)+"</b><span>"+q.l.length+"</span></summary>"), feito=0; d.appendChild(e);
     function mais(){var ul=A.$("ul",e)||e.appendChild(A.el("ul",{class:"lref"})), p=q.l.slice(feito,feito+40), bt=A.$("button",e); feito+=p.length; if(bt)bt.remove();
-      A.texto(q.s).then(function(){p.forEach(function(u){var ar=TEXTO.livro(u.s).caps[u.c],t=ar&&ar[u.v-1]||"";ul.appendChild(A.el("li",null,'<a href="biblioteca.html#'+u.s+"."+u.c+"."+u.v+'">'+u.s+" "+u.c+":"+u.v+"</a><p>"+(linha?linha(t):esc(t))+"</p>"));});
+      A.texto(q.s).then(function(){p.forEach(function(u){if(!u.v){ul.appendChild(A.el("li",null,'<a href="biblioteca.html#'+u.s+"."+u.c+'">'+u.s+" "+u.c+"</a><p>No capítulo, com a numeração grega própria.</p>"));return;} var ar=TEXTO.livro(u.s).caps[u.c],t=ar&&ar[u.v-1]||"";ul.appendChild(A.el("li",null,'<a href="biblioteca.html#'+u.s+"."+u.c+"."+u.v+'">'+u.s+" "+u.c+":"+u.v+"</a><p>"+(linha?linha(t):esc(t))+"</p>"));});
         if(feito<q.l.length){var m=A.el("button",{type:"button",class:"btn min"},"Mostrar mais "+Math.min(40,q.l.length-feito));m.onclick=mais;e.appendChild(m);}});}
     e.addEventListener("toggle",function(){if(e.open&&!feito)mais();}); if(g.length<4||us.length<=25)e.open=true;
   }); return d;
 }
 
+function vezes(e){return (e[4]||0)+(e[5]||0);}
 function lemas(q){
   /* lemas cujo sentido em português traz a palavra buscada */
   lem.innerHTML=""; if(!q)return; var n=++seq;
-  A.lexico().then(function(L){
+  A.lexicoGrego().then(function(L){
     if(n!==seq)return; var qn=A.norm(q).trim(), o=[], he=/[\u0590-\u05ff]/.test(q), gr=/[\u0370-\u03ff\u1f00-\u1fff]/.test(q), st=q.trim().toUpperCase().match(/^([HG])0*(\d+)$/), cons=function(t){return t.normalize("NFD").replace(/[^\u05d0-\u05ea]/g,"");};
     for(var k in L){var e=L[k],p=0;
-      if(st)p=k===st[1]+("0000"+st[2]).slice(-4)?9:0; else if(he)p=cons(e[0])===cons(q)?5:0; else if(gr)p=A.norm(e[0])===qn?5:0;
+      if(st)p=k===st[1]+("0000"+st[2]).slice(-Math.max(4,st[2].length))?9:0; else if(he)p=cons(e[0])===cons(q)?5:0; else if(gr)p=A.norm(e[0])===qn?5:0;
       else if(qn.length>1){var ss=A.norm(e[2]).split(/[,(){}]+/).map(function(x){return x.trim();});p=ss[0]===qn?4:ss.indexOf(qn)>=0?3:ss.some(function(x){return (" "+x+" ").indexOf(" "+qn+" ")>=0;})?2:A.norm(e[1]).replace(/[^a-z]/g,"")===qn.replace(/[^a-z]/g,"")?2:0;}
       if(p)o.push([k,e,p]);}
-    o.sort(function(a,b){return b[2]-a[2]||b[1][4]-a[1][4];}); if(!o.length)return;
-    lem.innerHTML="<h2>"+(o.length===1?"A palavra original":"Palavras originais com esse sentido")+'</h2><div class="lemas">'+o.slice(0,14).map(function(x){var g=x[0][0]==="G";return '<a href="#lema='+x[0]+'"><span class="'+(g?"gre":"heb")+'" lang="'+(g?"grc":"he")+'">'+esc(x[1][0])+"</span><i>"+esc(x[1][1])+"</i><small>"+esc(x[1][2]||x[1][3])+", "+A.num(x[1][4])+"×</small></a>";}).join("")+"</div>";
+    o.sort(function(a,b){return b[2]-a[2]||vezes(b[1])-vezes(a[1]);}); if(!o.length)return;
+    lem.innerHTML="<h2>"+(o.length===1?"A palavra original":"Palavras originais com esse sentido")+'</h2><div class="lemas">'+o.slice(0,14).map(function(x){var g=x[0][0]==="G";return '<a href="#lema='+x[0]+'"><span class="'+(g?"gre":"heb")+'" lang="'+(g?"grc":"he")+'">'+esc(x[1][0])+"</span><i>"+esc(x[1][1])+"</i><small>"+esc(x[1][2]||x[1][3])+", "+A.num(vezes(x[1]))+"×</small></a>";}).join("")+"</div>";
   });
 }
 function busca(q){
@@ -46,10 +47,11 @@ function busca(q){
 }
 function lema(k){
   var n=++seq; lem.innerHTML="";A.$("#pex").hidden=true;out.innerHTML=""; var fi=A.el("div",{class:"ficha"});out.appendChild(fi);
-  Promise.all([A.lexico(),A.usos(k.charAt(0))]).then(function(r){if(n!==seq)return;var e=r[0][k];if(!e){out.innerHTML='<p class="vazio">Não há palavra com esse número.</p>';return;}
-    document.title=e[1]+" | Palavras | Atlas Bíblico"; inp.value=e[0]; Estudo.ficha(fi,k).then(function(){var a=A.$(".acoes",fi);if(a)a.remove();}); out.appendChild(A.el("h2",null,"Onde aparece")); out.appendChild(grupos(A.expandir(r[1][k]||""))); });
+  Promise.all([A.lexicoGrego(),A.usos(k.charAt(0)),k.charAt(0)==="G"?A.usos("L"):{}]).then(function(r){if(n!==seq)return;var e=r[0][k];if(!e){out.innerHTML='<p class="vazio">Não há palavra com esse número.</p>';return;}
+    document.title=e[1]+" | Palavras | Atlas Bíblico"; inp.value=e[0]; Estudo.ficha(fi,k).then(function(){var a=A.$(".acoes",fi);if(a)a.remove();}); var gr=k.charAt(0)==="G";
+    [[r[1][k],gr?"No Novo Testamento":"Onde aparece"],[r[2][k],"Na Septuaginta"]].forEach(function(q){if(!q[0])return;out.appendChild(A.el("h2",null,q[1]));out.appendChild(grupos(A.expandir(q[0])));}); });
 }
 f.addEventListener("submit",function(e){e.preventDefault();var h="#q="+encodeURIComponent(inp.value.trim());if(location.hash===h)busca(inp.value);else location.hash=h;});
-function rota(){var h=location.hash.slice(1),m=h.match(/^lema=([HG]\d{4})/);if(m){lema(m[1]);return;}m=h.match(/^q=(.*)/);busca(m?decodeURIComponent(m[1]):"");}
+function rota(){var h=location.hash.slice(1),m=h.match(/^lema=([HG]\d{4,5})/);if(m){lema(m[1]);return;}m=h.match(/^q=(.*)/);busca(m?decodeURIComponent(m[1]):"");}
 window.addEventListener("hashchange",rota); rota();
 })();

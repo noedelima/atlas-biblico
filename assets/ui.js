@@ -45,7 +45,7 @@ A.carregar=function(src){
   });
   return cargas[src];
 };
-var ORIG={}, REF={};
+var ORIG={}, REF={}, GREGA={}; window.ATLAS_LXX=function(s,d){GREGA[s]=d;};
 window.ATLAS_ORIG=function(s,d){ORIG[s]=d;}; window.ATLAS_REF=function(s,d){REF[s]=d;};
 A.manifesto=function(){return window.BIBLIOTECA?Promise.resolve(window.BIBLIOTECA):A.carregar("dados-biblioteca.js").then(function(){return window.BIBLIOTECA;});};
 A.livroInfo=function(sig){return (window.BIBLIOTECA||[]).filter(function(b){return b.s===sig;})[0]||null;};
@@ -55,9 +55,13 @@ A.texto=function(sig){
     return (window.TEXTO?Promise.resolve():A.carregar("texto/core.js")).then(function(){return A.carregar("texto/"+b.f+".js");}).then(function(){return TEXTO.livro(sig);});});
 };
 A.arquivo=function(sig){var b=A.livroInfo(sig);return b&&b.f;};
-function parte(dir,mapa){return function(sig){return mapa[sig]?Promise.resolve(mapa[sig]):A.manifesto().then(function(){var b=A.livroInfo(sig);if(!b||b.d)return null;return A.carregar("dados/"+dir+"/"+b.f+".js").then(function(){return mapa[sig];});});};}
-A.original=parte("orig",ORIG); A.referencias=parte("ref",REF);
+function parte(dir,mapa,todos){return function(sig){return mapa[sig]?Promise.resolve(mapa[sig]):A.manifesto().then(function(){var b=A.livroInfo(sig);if(!b||(b.d&&!todos))return null;return A.carregar("dados/"+dir+"/"+b.f+".js").then(function(){return mapa[sig];});});};}
+A.original=parte("orig",ORIG); A.referencias=parte("ref",REF); A.septuaginta=parte("lxx",GREGA,true);
 A.lexico=function(){return window.ATLAS_LEX?Promise.resolve(ATLAS_LEX):A.carregar("dados/lexico.js").then(function(){return ATLAS_LEX;});};
+/* léxico com a Septuaginta: [lema, translit, pt, en, vezes no texto original, vezes na Septuaginta] */
+var lexG=null;
+A.lexicoGrego=function(){return lexG||(lexG=Promise.all([A.lexico(),A.carregar("dados/lexico-lxx.js")]).then(function(r){var L=r[0],X=window.ATLAS_LEXL;for(var k in X){if(typeof X[k]==="number")L[k][5]=X[k];else L[k]=X[k];}return L;}).catch(function(e){lexG=null;throw e;}));};
+A.equivalencias=function(){return window.ATLAS_EQ?Promise.resolve(ATLAS_EQ):A.carregar("dados/equivalencias.js").then(function(){return ATLAS_EQ;});};
 A.lugares=function(){return window.ATLAS_LUGARES?Promise.resolve(ATLAS_LUGARES):A.carregar("dados/lugares.js").then(function(){return ATLAS_LUGARES;});};
 A.usos=function(l){var g="ATLAS_USOS_"+l;return window[g]?Promise.resolve(window[g]):A.carregar("dados/usos-"+l+".js").then(function(){return window[g];});};
 
@@ -175,7 +179,7 @@ function montar(){
   if(rod){
     var extra=rod.innerHTML;
     rod.innerHTML='<div class="lar"><div><b>De onde vem o que você lê aqui</b>'+extra+
-      '<p>Texto: <a href="https://sites.google.com/site/biblialivre/" rel="noopener">Bíblia Livre</a> (CC BY 3.0 BR); deuterocanônicos do Pe. Antônio Pereira de Figueiredo (domínio público). Hebraico, grego e léxico: <a href="https://www.STEPBible.org" rel="noopener">STEP Bible</a>, Tyndale House (CC BY 4.0), adaptados. Lugares e referências cruzadas: <a href="https://www.openbible.info" rel="noopener">OpenBible.info</a> (CC BY 4.0). Relevo: <a href="https://registry.opendata.aws/terrain-tiles/" rel="noopener">Terrain Tiles</a>. Costas, lagos e rios: Natural Earth.</p></div>'+
+      '<p>Texto: <a href="https://sites.google.com/site/biblialivre/" rel="noopener">Bíblia Livre</a> (CC BY 3.0 BR); deuterocanônicos do Pe. Antônio Pereira de Figueiredo (domínio público). Hebraico, grego e léxico: <a href="https://www.STEPBible.org" rel="noopener">STEP Bible</a>, Tyndale House (CC BY 4.0), adaptados. Septuaginta: edição de Brenton (domínio público), com lemas do <a href="https://github.com/mattsbennett/lamp-septuagint-strongs" rel="noopener">Lamp Septuagint</a> (CC0). Lugares e referências cruzadas: <a href="https://www.openbible.info" rel="noopener">OpenBible.info</a> (CC BY 4.0). Relevo: <a href="https://registry.opendata.aws/terrain-tiles/" rel="noopener">Terrain Tiles</a>. Costas, lagos e rios: Natural Earth.</p></div>'+
       '<div><b>Continuar</b><ul>'+A.ESTUDO.map(function(p){return '<li><a href="'+p[0]+'">'+p[1]+"</a></li>";}).join("")+"</ul></div>"+
       '<div><b>O projeto</b><ul><li><a href="https://github.com/noedelima/atlas-biblico" rel="noopener">Código aberto no GitHub</a></li><li><a href="https://github.com/noedelima/atlas-biblico/issues" rel="noopener">Apontar um erro</a></li></ul><p style="margin-top:8px">Gratuito, sem anúncios e sem rastreamento. Suas notas ficam só neste aparelho.</p></div></div>';
   }

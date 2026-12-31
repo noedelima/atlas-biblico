@@ -50,48 +50,91 @@ E.verso=function(sig,c,v){
   return A.original(sig).then(function(o){ if(!o)return null; var l=o.c[c]&&o.c[c][v]; if(!l)return []; return {tr:(o.x||[]).indexOf(c+"."+v)>=0,ps:l.map(function(i){var p=o.f[i].split("|");return {s:p[0],t:p[1],st:p[2],m:p[3]};})}; });
 };
 function glosa(L,st){var e=L[st];return e?(e[2]||e[3]||""):"";}
+/* uma fileira de palavras com a ficha embaixo; `lxx` marca o grego da Septuaginta */
+E.palavras=function(alvo,o,l,L,he,aoEscolher,lxx){
+  var cx=A.el("div",{class:"palavras"+(he?" rtl":""),lang:he?"he":"grc"}); alvo.appendChild(cx);
+  l.forEach(function(i){
+    var p=o.f[i].split("|"), b=A.el("button",{type:"button",class:"pal"},'<span class="s '+(he?"heb":"gre")+'">'+esc(p[0].replace(/\//g,""))+'</span><span class="t" lang="pt">'+esc(p[1])+'</span><span class="g" lang="pt">'+esc(glosa(L,p[2]))+"</span>");
+    b.addEventListener("click",function(){
+      var ja=A.$(".pal[aria-pressed=true]",alvo), fi=A.$(".ficha",alvo); if(ja)ja.removeAttribute("aria-pressed"); if(fi)fi.remove(); if(ja===b)return;
+      b.setAttribute("aria-pressed","true"); if(aoEscolher){aoEscolher(p);return;} var f=A.el("div",{class:"ficha"}); cx.after(f); E.ficha(f,p[2],{s:p[0],t:p[1],m:p[3],lxx:lxx});
+    });
+    cx.appendChild(b);
+  });
+};
+function refG(t){return t.replace(/(\d+)\.(\d+)/g,"$1:$2");}
+var FONTE_LXX="Septuaginta na edição de Brenton (1851), que segue em geral o Códice Vaticano. Lemas e análise feitos por computador com dados do STEP Bible: a maioria está certa, mas confira antes de citar.";
+/* versículo da Septuaginta: {ids, ref, extras} pela numeração do atlas */
+E.septuaginta=function(alvo,sig,cap,v,abrirCap){
+  return Promise.all([A.septuaginta(sig),A.lexicoGrego()]).then(function(r){
+    var o=r[0],L=r[1],k=cap+"."+v,l; alvo.textContent=""; if(!o)return;
+    if(o.p&&o.p[cap]){
+      alvo.innerHTML='<p>Neste capítulo o português segue a Vulgata latina, e o grego divide os versículos de outro modo. Por isso o atlas não liga um versículo ao outro.</p>'; var b=A.el("button",{type:"button",class:"btn"},"Ler o capítulo em grego"); if(abrirCap)b.addEventListener("click",abrirCap); alvo.appendChild(b); return;
+    }
+    l=o.c[cap]&&o.c[cap][v];
+    if(l&&o.r&&o.r[k])alvo.appendChild(A.el("p",{class:"nota-num"},"Na Septuaginta, este texto está em <b>"+esc(sig)+" "+esc(refG(o.r[k]).replace(/ /g," e "))+"</b>."));
+    if(l)E.palavras(alvo,o,l,L,false,null,true); else alvo.appendChild(A.el("p",{class:"vazio"},"A edição grega usada aqui não traz este versículo. A Septuaginta traduz, às vezes, um hebraico mais curto que o das nossas Bíblias."));
+    ((o.e||{})[k]||[]).forEach(function(x){alvo.appendChild(A.el("p",{class:"nota-num"},"Só na Septuaginta: <b>"+esc(sig)+" "+esc(refG(x[0]))+"</b>"));E.palavras(alvo,o,x[1],L,false,null,true);});
+    alvo.appendChild(A.el("p",{class:"fonte"},FONTE_LXX));
+  });
+};
+E.capituloGrego=function(alvo,sig,cap,port,notas){
+  return Promise.all([A.septuaginta(sig),A.lexicoGrego()]).then(function(r){
+    var o=r[0],L=r[1]; alvo.textContent="";
+    function cab(h){alvo.appendChild(A.el("div",{class:"vnum"},h));}
+    function extra(k){((o.e||{})[k]||[]).forEach(function(x){cab('<span class="so-lxx">'+esc(sig)+" "+esc(refG(x[0]))+", só na Septuaginta</span>");E.palavras(alvo,o,x[1],L,false,null,true);});}
+    if(o.p&&o.p[cap]){
+      alvo.appendChild(A.el("p",{class:"aviso-num"},"Os números abaixo são os da Septuaginta. Neste capítulo o português do atlas segue a Vulgata latina, com outra divisão e, em alguns livros, outra versão do relato."));
+      o.p[cap].forEach(function(x){cab("<span>"+esc(x[0])+"</span>");E.palavras(alvo,o,x[1],L,false,null,true);});
+    } else {
+      if(o.c[cap]&&o.c[cap][0]){cab("<span>Título do salmo</span>");E.palavras(alvo,o,o.c[cap][0],L,false,null,true);}
+      extra(cap+".0");
+      port.forEach(function(t,i){var v=i+1,k=cap+"."+v,l=o.c[cap]&&o.c[cap][v];
+        cab('<button type="button" class="vsel" data-v="'+v+'">'+v+'</button><span class="lin">'+(o.r&&o.r[k]?'<b class="outro">'+esc(refG(o.r[k]).replace(/ /g," e "))+" no grego</b> ":"")+esc(t)+"</span>");
+        if(l)E.palavras(alvo,o,l,L,false,null,true); else alvo.appendChild(A.el("p",{class:"vazio"},"Não aparece nesta edição grega.")); extra(k);});
+    }
+    alvo.appendChild(A.el("p",{class:"fonte"},FONTE_LXX));
+  });
+};
 E.interlinear=function(alvo,sig,versos,aoEscolher){
   /* versos: [{c,v}] */
   return Promise.all([A.original(sig),A.lexico()]).then(function(r){
     var o=r[0],L=r[1]; alvo.textContent="";
-    if(!o){alvo.innerHTML='<p class="vazio">Este livro chegou até nós pela tradição grega e latina; o atlas ainda não traz o texto original dele.</p>';return;}
+    if(!o){alvo.innerHTML='<p class="vazio">Este livro chegou até nós em grego. Abra a aba Septuaginta.</p>';return;}
     var he=!E.ehNT(sig);
     versos.forEach(function(q){
       var l=o.c[q.c]&&o.c[q.c][q.v]; var cab=A.el("div",{class:"vnum"},versos.length>1||q.mostra?"<span>"+sig+" "+q.c+":"+q.v+"</span>":""); alvo.appendChild(cab);
       if(!l){alvo.appendChild(A.el("p",{class:"vazio"},"Este versículo não aparece no texto original usado aqui."));return;}
       if((o.x||[]).indexOf(q.c+"."+q.v)>=0) alvo.appendChild(A.el("p",{class:"fonte"},"Os manuscritos mais antigos não trazem este versículo; o grego abaixo é o do texto recebido."));
-      var cx=A.el("div",{class:"palavras"+(he?" rtl":""),lang:he?"he":"grc"}); alvo.appendChild(cx);
-      l.forEach(function(i){
-        var p=o.f[i].split("|"), b=A.el("button",{type:"button",class:"pal"},'<span class="s '+(he?"heb":"gre")+'">'+esc(p[0].replace(/\//g,""))+'</span><span class="t" lang="pt">'+esc(p[1])+'</span><span class="g" lang="pt">'+esc(glosa(L,p[2]))+"</span>");
-        b.addEventListener("click",function(){
-          var ja=A.$(".pal[aria-pressed=true]",alvo), fi=A.$(".ficha",alvo); if(ja)ja.removeAttribute("aria-pressed"); if(fi)fi.remove(); if(ja===b)return;
-          b.setAttribute("aria-pressed","true"); if(aoEscolher){aoEscolher(p);return;} var f=A.el("div",{class:"ficha"}); cx.after(f); E.ficha(f,p[2],{s:p[0],t:p[1],m:p[3]});
-        });
-        cx.appendChild(b);
-      });
+      E.palavras(alvo,o,l,L,he,aoEscolher);
     });
     alvo.appendChild(A.el("p",{class:"fonte"},(he?"Texto hebraico de Leningrado":"Texto grego da edição NA28")+", via STEP Bible. O sentido abaixo de cada palavra é o básico do lema; o contexto decide. Toque numa palavra para abrir a ficha."));
   });
 };
 
 /* ── ficha da palavra ── */
+function par(q,L,gr){
+  if(!q)return ""; return "<dt>"+(gr?"Traduz o hebraico":"Na Septuaginta")+"</dt><dd class=\"pares\">"+q.split(" ").map(function(x){var y=x.split(":"),e=L[y[0]];return e?'<a href="palavras.html#lema='+y[0]+'"><span class="'+(gr?"heb":"gre")+'" lang="'+(gr?"he":"grc")+'">'+esc(e[0])+"</span> <i>"+esc(e[1])+"</i> "+esc(e[2]||e[3])+" <small>≈"+A.num(+y[1])+"×</small></a>":"";}).join("")+"</dd>";
+}
 E.ficha=function(cx,st,pal){
   cx.innerHTML='<p class="vazio">Abrindo a ficha…</p>';
-  return Promise.all([A.lexico(),A.usos(st.charAt(0)),A.manifesto()]).then(function(r){
+  if(!st){cx.innerHTML='<p class="vazio">Ainda não há ficha para esta palavra. Costuma ser um nome próprio ou uma forma rara.</p>';return Promise.resolve();}
+  var comL=E.grego(st)||(pal&&pal.lxx), usL=pal?pal.lxx:comL;
+  return Promise.all([A.lexicoGrego(),A.usos(st.charAt(0)),A.manifesto(),A.equivalencias(),usL?A.usos("L"):{}]).then(function(r){
     var e=r[0][st]; if(!e){cx.innerHTML='<p class="vazio">Sem ficha para esta palavra.</p>';return;}
-    var gr=E.grego(st), us=A.expandir(r[1][st]||""), cl=gr?"gre":"heb", base=pal?pal.s.replace(/\//g,""):e[0], pc=E.parcelas(base);
+    var gr=E.grego(st), us=A.expandir(r[1][st]||""), ul=A.expandir(r[4][st]||""), nl=comL?e[5]||0:0, cl=gr?"gre":"heb", cp=pal&&pal.lxx?"gre":cl, base=pal?pal.s.replace(/\//g,""):e[0], pc=E.parcelas(base);
     var h='<div class="lema"><span class="s '+cl+'" lang="'+(gr?"grc":"he")+'">'+esc(e[0])+'</span><i>'+esc(e[1])+"</i></div><dl>"+
       "<dt>Sentido básico</dt><dd><b>"+esc(e[2]||e[3])+"</b>"+(e[2]?"":" <small>(em inglês, ainda sem tradução)</small>")+"</dd>"+
-      (pal?"<dt>Aqui</dt><dd>"+'<span class="'+cl+'">'+esc(base)+"</span>, "+esc(E.morf(pal.m,st))+"</dd>":"")+
-      "<dt>Aparece</dt><dd>"+A.num(e[4])+(e[4]===1?" vez":" vezes")+", em "+A.num(us.length)+(us.length===1?" versículo":" versículos")+"</dd>"+
-      "<dt>Valor das letras</dt><dd>"+pc.map(function(q){return '<span class="'+cl+'">'+q[0]+"</span>&nbsp;"+q[1];}).join(" + ")+(pc.length>1?" = <b>"+A.num(E.valor(base))+"</b>":"")+"</dd><dt>Strong</dt><dd>"+st+"</dd></dl>";
-    h+=E.barras(us)+'<div class="acoes"><a class="btn min cheio" href="palavras.html#lema='+st+'">Ver onde aparece</a></div>';
-    cx.innerHTML=h; var fr=A.el("p",{class:"fonte",style:"margin-bottom:0"}); cx.appendChild(fr); fr.textContent=gr?"A soma das letras (isopsefia) era conhecida no mundo grego. É curiosidade de leitura, não prova de sentido.":"A soma das letras (gematria) é uma prática interpretativa judaica posterior ao texto. Vale como convite à leitura, não como prova.";
+      (pal?"<dt>Aqui</dt><dd>"+'<span class="'+cp+'">'+esc(base)+"</span>"+(pal.m?", "+esc(E.morf(pal.m,pal.lxx?"G":st)):"")+"</dd>":"")+
+      "<dt>Aparece</dt><dd>"+[e[4]?A.num(e[4])+(e[4]===1?" vez":" vezes")+(gr?" no Novo Testamento":pal&&pal.lxx?" no hebraico":", em "+A.num(us.length)+(us.length===1?" versículo":" versículos")):"",nl?A.num(nl)+(nl===1?" vez":" vezes")+" na Septuaginta":""].filter(Boolean).join(" e ")+"</dd>"+par(r[3][st],r[0],gr)+
+      "<dt>Valor das letras</dt><dd>"+pc.map(function(q){return '<span class="'+cp+'">'+q[0]+"</span>&nbsp;"+q[1];}).join(" + ")+(pc.length>1?" = <b>"+A.num(E.valor(base))+"</b>":"")+"</dd><dt>Strong</dt><dd>"+st+"</dd></dl>";
+    h+=E.barras(pal&&pal.lxx?ul:us.concat(ul))+'<div class="acoes"><a class="btn min cheio" href="palavras.html#lema='+st+'">Ver onde aparece</a></div>';
+    cx.innerHTML=h; var fr=A.el("p",{class:"fonte",style:"margin-bottom:0"}); cx.appendChild(fr); fr.textContent=(r[3][st]?"As correspondências entre hebraico e grego são estimadas por comparação automática dos versículos. ":"")+(gr||pal&&pal.lxx?"A soma das letras (isopsefia) era conhecida no mundo grego. É curiosidade de leitura, não prova de sentido.":"A soma das letras (gematria) é uma prática interpretativa judaica posterior ao texto. Vale como convite à leitura, não como prova.");
   }).catch(function(){cx.innerHTML='<p class="vazio">Não foi possível abrir a ficha. Verifique a conexão e tente de novo.</p>';});
 };
 E.barras=function(us){
   var n={},mx=1;us.forEach(function(u){n[u.s]=(n[u.s]||0)+1;mx=Math.max(mx,n[u.s]);});
-  return '<div class="barras" role="img" aria-label="Distribuição por livro, de Gênesis a Apocalipse">'+ORDEM.map(function(s,i){var q=n[s]||0;return '<i class="'+(q?(i>38?"nt":""):"z")+'" style="height:'+(q?Math.max(6,100*q/mx):2)+'%" title="'+s+": "+q+'"></i>';}).join("")+'</div><div class="barras-l"><span>Gênesis</span><span>Malaquias · Mateus</span><span>Apocalipse</span></div>';
+  return '<div class="barras" role="img" aria-label="Distribuição por livro, de Gênesis a Apocalipse">'+(window.BIBLIOTECA?BIBLIOTECA.map(function(b){return b.s;}):ORDEM).filter(function(s){return n[s]||ORDEM.indexOf(s)>=0;}).map(function(s){var q=n[s]||0;return '<i class="'+(q?(E.ehNT(s)?"nt":""):"z")+'" style="height:'+(q?Math.max(6,100*q/mx):2)+'%" title="'+s+": "+q+'"></i>';}).join("")+'</div><div class="barras-l"><span>Gênesis</span><span>Malaquias · Mateus</span><span>Apocalipse</span></div>';
 };
 
 /* ── textos ligados ── */
@@ -123,16 +166,17 @@ E.abrir=function(ref,aba){
   var veu=A.el("div",{class:"veu"}), cx=A.el("aside",{class:"painel",role:"dialog","aria-modal":"true","aria-label":"Estudo de "+ref},"<header><h2>"+esc(ref)+'</h2><a class="btn min" href="'+esc(A.urlRef(ref))+'">Abrir na leitura</a><button type="button" class="btn leve" aria-label="Fechar">'+A.ico("x")+'</button></header><div class="abas" role="tablist"></div><div class="corpo"></div>');
   document.body.appendChild(veu);document.body.appendChild(cx); var volta=A.janela(cx,fecha), corpo=A.$(".corpo",cx);
   function fecha(){veu.remove();cx.remove();ab=null;document.body.style.overflow="";volta();} ab=fecha; veu.addEventListener("click",fecha); A.$("header button",cx).addEventListener("click",fecha); document.body.style.overflow="hidden";
-  var AB=[["original",E.ehNT(sig)?"Grego":"Hebraico"],["texto","Português"],["refs","Textos ligados"],["lugares","Lugares"]], tl=A.$(".abas",cx);
+  var AB=[["original",E.ehNT(sig)?"Grego":"Hebraico"],["lxx","Septuaginta"],["texto","Português"],["refs","Textos ligados"],["lugares","Lugares"]].filter(function(a){return a[0]!=="lxx"||!E.ehNT(sig);}).filter(function(a){return a[0]!=="original"||ORDEM.indexOf(sig)>=0;}), tl=A.$(".abas",cx);
   AB.forEach(function(a){var b=A.el("button",{type:"button",role:"tab","data-a":a[0]},a[1]);b.addEventListener("click",function(){mostra(a[0]);});tl.appendChild(b);});
   function mostra(a){
     A.$$("button",tl).forEach(function(b){b.setAttribute("aria-selected",b.dataset.a===a);}); corpo.innerHTML='<p class="vazio">Abrindo…</p>'; corpo.scrollTop=0; var p;
     if(a==="texto"){corpo.innerHTML='<div class="versos">'+A.versosHtml(ps||[],true)+"</div>";return;}
     if(a==="original")p=E.interlinear(corpo,sig,vs.slice(0,12)); else if(a==="refs")p=E.ligados(corpo,sig,vs);
+    else if(a==="lxx"){corpo.textContent="";p=vs.slice(0,8).reduce(function(q,x){return q.then(function(){corpo.appendChild(A.el("h3",{class:"vnum"},esc(sig+" "+x.c+":"+x.v)));var d=corpo.appendChild(A.el("div"));return E.septuaginta(d,sig,x.c,x.v);});},Promise.resolve()).then(function(){A.$$(".fonte",corpo).slice(0,-1).forEach(function(f){f.remove();});});}
     else p=Promise.all(Object.keys(vs.reduce(function(o,q){o[q.c]=1;return o;},{})).map(function(c){return E.lugaresDe(sig,c);})).then(function(r){var ok={};vs.forEach(function(q){ok[q.c+"."+q.v]=1;});var l=[].concat.apply([],r).filter(function(o){return o.vs.some(function(x){return ok[x];});});corpo.innerHTML=l.length?'<ul class="lref">'+l.map(function(o){return '<li><a href="lugares.html#lugar='+o.l[0]+'">'+esc(o.l[1])+"</a> "+esc(o.l[3])+(o.l[5][0]?" "+A.selo(E.certeza(o.l[5][0][2])):"")+"</li>";}).join("")+"</ul>":'<p class="vazio">Este trecho não cita lugares.</p>';});
     p.catch(function(){corpo.innerHTML='<p class="vazio">Não foi possível carregar. Verifique a conexão e tente de novo.</p>';});
   }
-  mostra(aba||"original"); A.$("header button",cx).focus();
+  mostra(ORDEM.indexOf(sig)<0&&(!aba||aba==="original")?"lxx":aba||"original"); A.$("header button",cx).focus();
 };
 return E;
 })();

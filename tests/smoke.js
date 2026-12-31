@@ -507,6 +507,24 @@ function check(name, ok, extra) {
       await page.click('#modos [data-m="original"]');
       await page.waitForSelector("#rtexto .pal");
       check("capítulo inteiro no original", (await page.$$eval("#rtexto .vsel", (v) => v.length)) === 31);
+      await page.click('#modos [data-m="lxx"]');
+      await page.waitForFunction(() => /ΕΝ ἀρχῇ|Ἐν ἀρχῇ|ἀρχῇ/.test(document.querySelector("#rtexto").textContent));
+      check("Gênesis 1 na Septuaginta", (await page.$$eval("#rtexto .vsel", (v) => v.length)) === 31);
+      const lxx = async (h, re) => {
+        await page.evaluate((x) => { location.hash = x; }, h);
+        await page.waitForFunction((r) => new RegExp(r).test(document.querySelector("#rtexto").textContent), re, { timeout: 10000 }).catch(() => {});
+        return page.textContent("#rtexto");
+      };
+      check("Is 7:14 traz parthénos", (await lxx("#Is.7.14", "παρθένος")).includes("παρθένος"));
+      check("Sl 23 aponta para o salmo 22 grego", /22/.test(await lxx("#Sl.23.1", "ποιμαίνει")));
+      check("Sabedoria 3 em grego", (await lxx("#Sb.3.1", "ψυχαὶ")).includes("ψυχαὶ"));
+      check("deuterocanônico sem botão de hebraico", await page.$eval('#modos [data-m="original"]', (b) => b.hidden));
+      await page.evaluate(() => { location.hash = "#Tb.1"; });
+      await page.waitForSelector("#rtexto .aviso-num", { timeout: 10000 }).catch(() => {});
+      check("Tobias 1 avisa da numeração própria", (await page.$$eval("#rtexto .aviso-num", (a) => a.length)) === 1);
+      await page.evaluate(() => { location.hash = "#Mt.1"; });
+      await page.waitForFunction(() => document.querySelector('#modos [data-m="lxx"]').hidden);
+      check("Novo Testamento sem botão da Septuaginta", true);
       await page.click('#modos [data-m="texto"]');
     }
 
@@ -526,6 +544,11 @@ function check(name, ok, extra) {
       await page.waitForSelector("#pres .gl");
       const t = await page.textContent("#pres .ficha");
       check("hésed: 247 ocorrências", t.includes("247"), t.slice(0, 120));
+      check("hésed → éleos na Septuaginta", /ἔλεος/.test(t), t.slice(0, 300));
+      await page.evaluate(() => { location.hash = "#lema=G1656"; });
+      await page.waitForFunction(() => /Na Septuaginta/.test(document.querySelector("#pres").textContent));
+      const el = await page.textContent("#pres");
+      check("éleos: Novo Testamento, Septuaginta e hésed", /No Novo Testamento/.test(el) && /חֶסֶד|חֶ֫סֶד/.test(el));
       await page.fill("#pq", "luz do mundo");
       await page.keyboard.press("Enter");
       await page.waitForSelector("#pres mark", { timeout: 30000 });
@@ -549,7 +572,13 @@ function check(name, ok, extra) {
 
     if (f === "trilhas.html") {
       const t = await page.evaluate(() => TRILHAS.map((x) => x.id + x.passos.length).join(" "));
-      check("7 trilhas", t.split(" ").length === 7, t);
+      check("8 trilhas", t.split(" ").length === 8, t);
+      await page.evaluate(() => { location.hash = "#setenta.3"; });
+      await page.waitForSelector("#tl");
+      await page.click("#tl");
+      await page.waitForSelector(".painel .pal");
+      check("trilha abre Sl 40:6 na Septuaginta (39:7)", /39:7/.test(await page.textContent(".painel")) && (await page.textContent(".painel")).includes("σῶμα"));
+      await page.keyboard.press("Escape");
       await page.evaluate(() => { location.hash = "#hesed.1"; });
       await page.waitForSelector("#tv p sup");
       check("passo traz o texto", (await page.textContent("#tv")).includes("misericordioso"));
@@ -647,6 +676,17 @@ function check(name, ok, extra) {
         if (!cap || v > cap.length) ruins.push(a + " " + m[0]);
       }
     });
+    const lx = {}, mal = []; let pal = 0;
+    c.ATLAS_LXX = (s, d) => { lx[s] = d; };
+    fs.readdirSync(path.join(ROOT, "dados/lxx")).forEach((a) => carrega("dados/lxx/" + a));
+    Object.keys(lx).forEach((s) => {
+      const caps = c.TEXTO.livro(s).caps, d = lx[s];
+      Object.keys(d.c).forEach((k) => Object.keys(d.c[k]).forEach((v) => {
+        if (!caps[k] || +v > caps[k].length) mal.push(s + " " + k + ":" + v);
+        d.c[k][v].forEach((i) => { pal++; if (!d.f[i]) mal.push(s + " " + k + ":" + v + " id " + i); });
+      }));
+    });
+    check("Septuaginta: 48 livros, " + pal + " palavras em versículos que existem", Object.keys(lx).length === 48 && !mal.length, mal.slice(0, 5).join(" · "));
     check(n + " referências resolvem no texto", ruins.length === 0, ruins.join(" · "));
   }
 
