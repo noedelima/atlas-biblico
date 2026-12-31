@@ -44,7 +44,7 @@ Três visões de conjunto: o [Panorama](panorama.html), a [Tábua das Nações](
 | `dados/lexico.js`, `usos-*.js`, `lugares.js` | léxico, ocorrências e lugares (gerados) |
 | `assets/atlas.css`, `ui.js`, `mapa.js` | sistema visual, componentes e o motor de mapa |
 | `assets/*.js` (demais) | o código de cada página |
-| `tools/` | os geradores dos dados e do relevo |
+| `tools/` | os geradores dos dados, do relevo e do ícone |
 | `tests/smoke.js` | testes em navegador real |
 
 ```bash
