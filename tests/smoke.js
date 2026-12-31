@@ -649,7 +649,9 @@ function check(name, ok, extra) {
 
     if (f === "trilhas.html") {
       const t = await page.evaluate(() => TRILHAS.map((x) => x.id + x.passos.length).join(" "));
-      check("8 trilhas", t.split(" ").length === 8, t);
+      check("9 trilhas", t.split(" ").length === 9, t);
+      const quebra = await page.evaluate(async () => { const r = []; for (const x of TRILHAS) for (const s of x.passos) { const p = await A.passagem(s.ref); if (!p || !p.length || p.some((g) => !g.versos.length)) r.push(x.id + " " + s.ref); } return r; });
+      check("todo passo abre o seu texto", !quebra.length, quebra.join(" · "));
       await page.evaluate(() => { location.hash = "#setenta.3"; });
       await page.waitForSelector("#tl");
       await page.click("#tl");
