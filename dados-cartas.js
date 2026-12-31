@@ -136,7 +136,7 @@ var ETAPAS = [
    nota:"Treze versos — cabia num só pedaço de papiro: talvez uma igreja saudada como 'senhora eleita'; o recado é o de sempre, 'que nos amemos uns aos outros'."},
   {perna:"gerais", lugar:"efeso", ref:"3Jo 1:4", leitura:"3Jo 1", titulo:"3 João — a Gaio",
    pre:"de", idl:"o círculo joanino — tradição de Éfeso",
-   nota:"O livro mais curto da Bíblia (14 versos): Gaio abre a casa aos missionários, Diótrefes fecha a porta — hospitalidade como doutrina. 'Não tenho maior alegria do que ouvir que os meus filhos andam na verdade.'"}
+   nota:"O livro mais curto da Bíblia em número de palavras gregas (2 João tem menos versos): Gaio abre a casa aos missionários, Diótrefes fecha a porta — hospitalidade como doutrina. 'Não tenho maior alegria do que ouvir que os meus filhos andam na verdade.'"}
 ];
 
 /* âncoras do período (d.C.) */

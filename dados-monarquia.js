@@ -47,7 +47,7 @@ var AF = [
   {id:"a-linhagem", fonte:"trad", conf:"att",
    txt:"A genealogia de Rt 4:18-22 (Perez → Boaz → Obede → Jessé → Davi) é retomada por Mt 1:3-6 — com Raabe e Rute, duas estrangeiras, na linhagem do Messias."},
   {id:"a-reinados", fonte:"calc", conf:"der",
-   txt:"Números dos reinados: Saul ‘quarenta anos’ segundo At 13:21 (o TM de 1Sm 13:1 está truncado — crux textual clássico); Davi 40 anos: 7,5 em Hebrom e 33 em Jerusalém (2Sm 5:4-5)."}
+   txt:"Números dos reinados: Saul ‘quarenta anos’ segundo At 13:21 (o TM de 1Sm 13:1 está truncado — problema textual clássico); Davi 40 anos: 7,5 em Hebrom e 33 em Jerusalém (2Sm 5:4-5)."}
 ];
 
 /* lugares — ldx/ldy: ajuste fino do rótulo no mapa */
@@ -59,11 +59,11 @@ var LUG = [
   {id:"asdode",   nome:"Asdode",          lon:34.65, lat:31.75, conf:"att",  idl:"Tel Ashdod — diante de Dagom", af:"a-asdode", ldx:-52, ldy:-6},
   {id:"quiriate", nome:"Quiriate-Jearim", lon:35.10, lat:31.80, conf:"prob", idl:"Deir el-‘Azar — vinte anos de espera", af:"a-quiriate", ldx:-108, ldy:-6},
   {id:"mispa",    nome:"Mispa",           lon:35.19, lat:31.90, conf:"prob", idl:"Tell en-Nasbeh — o Ebenézer", af:"a-mispa", ldx:-44, ldy:-8},
-  {id:"rama",     nome:"Ramá",            lon:35.26, lat:31.92, conf:"prob", idl:"er-Ram — a cidade de Samuel", af:"a-rama", ldy:-8},
+  {id:"rama",     nome:"Ramá",            lon:35.232, lat:31.854, conf:"prob", idl:"er-Ram — a cidade de Samuel", af:"a-rama", ldy:-8},
   {id:"gibea",    nome:"Gibeá de Saul",   lon:35.25, lat:31.82, conf:"prob", idl:"Tell el-Ful — a primeira capital", af:"a-gibea", ldy:13},
-  {id:"ela",      nome:"vale de Elá",     lon:34.97, lat:31.69, conf:"att",  idl:"Wadi es-Sant — Davi e Golias", af:"a-ela", ldx:-78, ldy:4},
+  {id:"ela",      nome:"vale de Elá",     lon:34.963, lat:31.690, conf:"att",  idl:"Wadi es-Sant — Davi e Golias", af:"a-ela", ldx:-78, ldy:4},
   {id:"engedi",   nome:"En-Gedi",         lon:35.39, lat:31.46, conf:"att",  idl:"o oásis dos esconderijos", af:"a-engedi", ldx:-56, ldy:10},
-  {id:"gilboa",   nome:"monte Gilboa",    lon:35.42, lat:32.50, conf:"att",  idl:"a última batalha de Saul", af:"a-gilboa", ldy:13},
+  {id:"gilboa",   nome:"monte Gilboa",    lon:35.414, lat:32.434, conf:"att",  idl:"a última batalha de Saul", af:"a-gilboa", ldy:13},
   {id:"hebrom",   nome:"Hebrom",          lon:35.10, lat:31.53, conf:"att",  idl:"capital de Davi por 7 anos", af:"a-hebrom", ldx:-58, ldy:4},
   {id:"jerusalem",nome:"Jerusalém",       lon:35.23, lat:31.77, conf:"att",  idl:"a cidade de Davi", af:"a-jerusalem", ldx:12, ldy:2}
 ];

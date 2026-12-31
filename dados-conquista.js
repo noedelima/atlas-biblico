@@ -69,7 +69,7 @@ var LUG = [
   {id:"debir",  nome:"Debir",    lon:34.99, lat:31.42, conf:"prob", idl:"Khirbet Rabud — Otniel", af:"a-debir", ldx:-46, ldy:10},
   {id:"tabor",  nome:"monte Tabor", lon:35.39, lat:32.69, conf:"att", idl:"Débora e Baraque — o Quisom", af:"a-tabor", ldx:12, ldy:-4},
   {id:"harode", nome:"fonte de Harode", lon:35.36, lat:32.55, conf:"prob", idl:"‘Ain Jalud — os trezentos de Gideão", af:"a-harode", ldy:13},
-  {id:"mispa-g",nome:"Mispa de Gileade", lon:35.78, lat:32.18, conf:"deb", idl:"base de Jefté — Transjordânia", af:"a-mispa-g"},
+  {id:"mispa-g",nome:"Mispa de Gileade", lon:35.777, lat:32.119, conf:"deb", idl:"base de Jefté — Transjordânia", af:"a-mispa-g"},
   {id:"zora",   nome:"Zorá",     lon:34.98, lat:31.77, conf:"prob", idl:"vale de Soreque — Sansão", af:"a-zora", ldx:-42, ldy:-6},
   {id:"belem",  nome:"Belém",    lon:35.20, lat:31.70, conf:"att",  idl:"a ponte para Rute e Davi", af:"a-belem", ldy:12}
 ];
@@ -134,7 +134,7 @@ var ETAPAS = [
    nota:"O rejeitado que vira libertador — e o voto trágico (Jz 11:34-40) que o atlas não esconde."},
   {perna:"juizes", lugar:"zora", ref:"Jz 13:24-25", leitura:"Jz 13:2-5,24-25; 16:28-30", titulo:"Sansão — de Zorá a Gaza",
    nota:"O nazireu do vale de Soreque: Timna, Léhi, Gaza — força e fraqueza, até o templo de Dagom."},
-  {perna:"juizes", lugar:"belem", ref:"Jz 21:25", leitura:"Jz 21:25", titulo:"“Não havia rei em Israel” (→ F5)", futura:true,
+  {perna:"juizes", lugar:"belem", ref:"Jz 21:25", leitura:"Jz 21:25", titulo:"“Não havia rei em Israel”", futura:true,
    nota:"O livro fecha em anarquia — e a esperança sai de Belém: nos dias dos juízes, a família de Rute parte para Moabe, e de Belém virá o rei. <a href='monarquia.html' style='color:#e9c46a'>Seguir Rute, Samuel e a monarquia →</a>"}
 ];
 

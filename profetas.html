@@ -3,23 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Atlas Bíblico Interativo — os profetas. Treze vozes, de Jonas a Joel, ancoradas na linha dos reis pelos títulos e sincronismos — com texto integral, as âncoras de 722, 612, 586 e 520, e as datações debatidas declaradas.">
-<title>Os profetas · as vozes</title>
-<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<meta name="theme-color" content="#0e1218">
-<link rel="manifest" href="manifest.webmanifest">
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Os profetas: treze vozes na linha dos reis</title>
+<meta name="description" content="Treze profetas no mapa e na linha do tempo, de Jonas a Joel: de onde cada um saiu, a quem falou e em que momento, com o texto bíblico completo.">
+<meta name="theme-color" content="#fbfbf8">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Atlas Bíblico Interativo">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Os profetas — as vozes na linha dos reis">
-<meta property="og:description" content="Treze vozes, de Jonas a Joel: cada profeta ancorado na linha dos reis, com texto integral — e as datações debatidas declaradas.">
+<meta property="og:site_name" content="Atlas Bíblico Interativo">
+<meta property="og:title" content="Os profetas: treze vozes na linha dos reis">
+<meta property="og:description" content="Treze profetas no mapa e na linha do tempo, de Jonas a Joel: de onde cada um saiu, a quem falou e em que momento, com o texto bíblico completo.">
 <meta property="og:url" content="https://noedelima.github.io/atlas-biblico/profetas.html">
 <meta property="og:image" content="https://noedelima.github.io/atlas-biblico/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/atlas.css">
+<script src="assets/tema.js"></script>
+</head>
+<body data-jornada="profetas">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo"></header>
+<main id="conteudo" class="palco">
+<div class="abre"><p class="livros">De Isaías a Zacarias</p><h1>Treze vozes, um mapa</h1><p class="sub">Um boiadeiro mandado ao santuário do rei, um homem que foge para o lado errado, outro jogado numa cisterna. Veja de onde cada profeta saiu, a quem falou e o que acontecia ao redor.</p></div>
+<div class="cena"></div>
+<section class="historia" aria-label="Etapas">
+<div class="seg" role="radiogroup" aria-label="Partes da jornada"></div>
+<p class="insight" id="insight"></p>
+<p class="spinehead" id="spinehead"></p>
+<div id="spine"></div><p class="fonte">No mapa, ponto cheio é lugar identificado com segurança; ponto vazado é provável ou discutido. Linha contínua é o caminho já percorrido.</p>
+</section>
+</main>
+<section class="fundo lar">
+<div class="grade"><section class="cartao"><h2>Quem falou quando</h2><p class="guia">Entre 800 e 400 a.C. Barras tracejadas têm data discutida. Toque num nome para ir à leitura.</p><div class="rol"><svg id="vozes" role="group" aria-label="Quem falou quando"></svg></div><div class="notas" id="ancnote"></div><p class="notas">Ezequiel, Daniel e Malaquias falam do exílio e da volta: estão em <a href="exilio.html">Exílio e retorno</a>. Lamentações está em <a href="escritos.html">Os Escritos</a>.</p></section></div>
+<nav class="seguir" aria-label="Continuar"><a href="evangelhos.html"><small>A voz seguinte é a do Batista, no Jordão.</small>Os Evangelhos</a><a href="trilhas.html"><small>Para estudar com perguntas</small>Trilhas de estudo</a></nav>
+</section>
+<footer class="rodape"></footer>
 <script src="dados-profetas.js"></script>
 <script src="texto/core.js"></script>
 <script src="texto/isaias.js"></script>
@@ -35,371 +55,9 @@
 <script src="texto/sofonias.js"></script>
 <script src="texto/ageu.js"></script>
 <script src="texto/zacarias.js"></script>
-<style>
-  /* ═══ DESIGN TOKENS · Atlas Bíblico Interativo · v1 · WCAG 2.1 AA ═══ */
-  :root{
-    color-scheme:dark;
-    --bg:#0e1218; --panel:#161d27; --panel-2:#131922; --field:#0f1620;
-    --line:#26303d; --line-strong:#5d7183;
-    --ink:#eceae3; --muted:#9aa6b6;
-    --gold1:#e9c46a; --gold2:#d4933c;
-    --focus:#e9c46a; --halo:#8a5f04;
-    --serif:Georgia,"Times New Roman",serif;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; background:
-      radial-gradient(1200px 600px at 80% -10%, #1b2a3a 0, transparent 60%),
-      radial-gradient(900px 500px at -10% 110%, #16202b 0, transparent 55%),
-      var(--bg);
-    color:var(--ink); font-family:var(--sans); line-height:1.5; -webkit-font-smoothing:antialiased;
-  }
-  :focus-visible{outline:2px solid var(--focus); outline-offset:2px; border-radius:4px}
-  .wrap{max-width:1240px; margin:0 auto; padding:26px 20px 56px}
-  .crumbs{margin-bottom:14px;font-size:13px}
-  .crumbs a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px}
-  .crumbs a:hover{color:var(--ink)}
-  .kicker{color:var(--gold1); font-size:12px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:8px}
-  h1{font-family:var(--serif); font-weight:600; font-size:clamp(22px,3.2vw,31px); margin:0 0 4px}
-  .sub{color:var(--muted); font-size:14px; max-width:74ch; margin:0}
-
-  .controls{display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin:20px 0 6px}
-  .seg{display:inline-flex; background:var(--panel); border:1px solid var(--line-strong); border-radius:12px; padding:4px; gap:2px}
-  .seg button{appearance:none; border:0; background:transparent; color:var(--muted); font:inherit; font-size:13px; padding:8px 14px; border-radius:9px; cursor:pointer; transition:.18s; white-space:nowrap; min-height:36px; display:flex; align-items:center; gap:7px}
-  .seg button .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-  .seg button:hover{color:var(--ink)}
-  .seg button[aria-checked="true"]{background:linear-gradient(180deg,#222c39,#1a2230); color:var(--gold1); box-shadow:inset 0 0 0 1px #36424f}
-  .seg button:focus-visible{outline:2px solid var(--focus); outline-offset:-2px}
-  .insight{flex:1; min-width:260px; background:linear-gradient(180deg,#172230,#141b24); border:1px solid var(--line); border-left:3px solid var(--gold1); border-radius:12px; padding:10px 14px; font-size:13px; color:var(--muted)}
-  .insight b{color:var(--gold1); font-weight:600}
-
-  .main{display:grid; grid-template-columns:minmax(330px,5fr) 7fr; gap:18px; margin-top:14px; align-items:start}
-  @media(max-width:900px){.main{grid-template-columns:1fr}}
-  .spinehead{color:var(--gold1); font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin:2px 2px 8px}
-
-  .peri{background:var(--panel-2); border:1px solid var(--line); border-radius:12px; margin-bottom:8px; overflow:hidden}
-  .peri[data-on="1"]{border-color:var(--gold2); background:linear-gradient(180deg,#1a2230,#141b24)}
-  .phead{display:block; width:100%; text-align:left; appearance:none; border:0; background:transparent; color:inherit; font:inherit; padding:11px 14px; cursor:pointer}
-  .phead:hover .ptit{color:var(--gold1)}
-  .phead:focus-visible{outline:2px solid var(--focus); outline-offset:-2px; border-radius:12px}
-  .pref{color:var(--muted); font-size:11px; letter-spacing:.08em; text-transform:uppercase}
-  .ptit{display:block; font-family:var(--serif); font-size:16.5px; margin-top:1px}
-  .peri[data-on="1"] .ptit{color:var(--gold1)}
-  .plug{display:block; color:var(--muted); font-size:12.5px; margin-top:2px}
-  .plug b{color:var(--ink); font-weight:600}
-  .pbody{padding:0 14px 13px}
-  .ptexto{font-family:var(--serif); font-size:14px; line-height:1.7; color:#e7e4da; background:var(--field); border:1px solid var(--line); border-left:3px solid var(--gold1); border-radius:10px; padding:11px 13px; margin:2px 0 10px}
-  .ptexto sup{color:var(--gold1); font-size:10px; margin-right:2px; font-weight:600}
-  .pnota{color:var(--muted); font-size:12.5px; margin:0 0 10px}
-  .ident{font-size:12px; color:var(--muted); background:var(--field); border:1px solid var(--line); border-radius:9px; padding:8px 10px; line-height:1.55}
-  .ident b{color:#cfe0ef; font-weight:600}
-  .ident a{color:var(--gold1)}
-  .confchip{display:inline-block; font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; border-radius:5px; padding:1px 7px; margin-right:6px}
-  .conf-att{background:#1d3326; color:#7ee0b0}
-  .conf-prob{background:#3a3322; color:#e9c46a}
-  .conf-deb{background:#3a2731; color:#f0a8c0}
-  .conf-der{background:#22303f; color:#9fc6ea}
-  details.leitura{margin:2px 0 10px; border:1px solid var(--line); border-radius:10px; background:var(--field)}
-  details.leitura summary{cursor:pointer; padding:9px 13px; color:var(--gold1); font-size:12.5px; list-style:none}
-  details.leitura summary::-webkit-details-marker{display:none}
-  details.leitura summary::before{content:"› "; color:var(--muted)}
-  details.leitura[open] summary::before{content:"⌄ "}
-  .versos{padding:2px 14px 12px; font-family:var(--serif); font-size:14px; line-height:1.85; color:#e7e4da}
-  .versos p{margin:4px 0}
-  .versos sup{color:var(--gold1); font-size:10px; margin-right:2px; font-weight:600}
-  .versos h4{font-family:var(--sans); color:var(--muted); font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin:10px 0 4px; font-weight:600}
-  .versos .fonte{color:var(--muted); font-size:11px; font-family:var(--sans); margin-top:8px}
-  .pnav{display:flex; gap:8px; margin-top:10px}
-  .chip{font-size:11.5px; color:var(--ink); background:#22303f; border:1px solid var(--line); border-radius:20px; padding:5px 11px; cursor:pointer; min-height:30px; appearance:none; font-family:inherit}
-  .chip:hover{border-color:var(--gold1); color:var(--gold1)}
-  .chip[disabled]{opacity:.4; cursor:default}
-  .chip[disabled]:hover{border-color:var(--line); color:var(--ink)}
-
-  .mapcard{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:6px; overflow:hidden; margin-bottom:14px}
-  .maphead{color:var(--gold1); font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin:6px 8px 4px}
-  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
-  svg.map{display:block; width:100%; min-width:680px; height:auto}
-  .viewnote{color:var(--muted); font-size:11.5px; margin:8px 8px 6px}
-  .viewnote b{color:var(--gold1)}
-  text{font-family:var(--sans)}
-
-  .vozrow{cursor:pointer}
-  .vozrow:hover .vbar{filter:brightness(1.3)}
-  .vozrow:focus-visible{outline:2px solid var(--focus)}
-  .vozrow text{pointer-events:none}
-  .row-l{fill:var(--ink); font-size:11.5px; text-anchor:end; font-family:var(--serif)}
-  .anc-s{stroke:#33404f; stroke-dasharray:3 4}
-  .anc-l{fill:var(--muted); font-size:9.5px; text-anchor:middle}
-  .note-l{fill:var(--muted); font-size:9.5px; font-style:italic}
-  .eixo{stroke:var(--line-strong)}
-  .eixo-l{fill:var(--muted); font-size:10px; text-anchor:middle}
-
-  footer{margin-top:26px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:14px; line-height:1.7}
-  footer b{color:var(--ink)}
-  footer a{color:var(--gold1)}
-  @media(max-width:640px){
-    .chip{min-height:38px}
-    .seg button{min-height:44px}
-  }
-  @media(prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <nav class="crumbs" aria-label="Navegação"><a href="./">← Atlas Bíblico Interativo</a> · <a href="escritos.html">os Escritos</a> · <a href="panorama.html">o panorama</a></nav>
-    <div class="kicker">Atlas Bíblico Interativo · Os profetas</div>
-    <h1>Os profetas — as vozes na linha dos reis</h1>
-    <p class="sub">Treze vozes, treze livros — de <b>Jonas</b> (~780 a.C.) a <b>Joel</b> (sem data, declarado assim). Cada profeta fala de dentro da história que o atlas já percorreu: <b>ao norte</b>, antes de 722 (Jonas, Amós, Oseias); <b>a Judá</b>, antes de 586 (de Isaías a Jeremias — e Obadias sobre Edom); <b>do retorno</b>, datados ao dia em 520 (Ageu, Zacarias). Ezequiel, Daniel e Malaquias falam do exílio: já têm casa no módulo 7.</p>
-  </header>
-
-  <div class="controls">
-    <div class="seg" role="radiogroup" aria-label="Grupo de vozes">
-      <button data-p="norte"   role="radio" aria-checked="true"  tabindex="0"><span class="dot" style="background:#e9c46a" aria-hidden="true"></span>Ao norte</button>
-      <button data-p="juda"    role="radio" aria-checked="false" tabindex="-1"><span class="dot" style="background:#7d8ef2" aria-hidden="true"></span>A Judá</button>
-      <button data-p="retorno" role="radio" aria-checked="false" tabindex="-1"><span class="dot" style="background:#2ea87d" aria-hidden="true"></span>Do retorno</button>
-    </div>
-    <div class="insight" id="insight" aria-live="polite"></div>
-  </div>
-
-  <div class="main">
-    <section aria-label="Antologia">
-      <div class="spinehead" id="spinehead">Etapa por etapa</div>
-      <div id="spine"></div>
-    </section>
-
-    <section aria-label="As vozes na linha do tempo">
-      <div class="mapcard">
-        <div class="maphead">As vozes na linha dos reis · 800–400 a.C.</div>
-        <div class="scroll">
-          <svg id="vozes" class="map" viewBox="0 0 1000 436" role="group" aria-label="Linha do tempo de 800 a 400 antes de Cristo com uma barra por profeta, as âncoras de 722, 701, 612, 586, 539 e 520 marcadas, e as datações debatidas em tracejado. Clique numa voz para ir à etapa correspondente."></svg>
-        </div>
-        <p class="viewnote" id="ancnote"></p>
-      </div>
-      <div class="mapcard">
-        <div class="maphead">As vozes que falam de outros módulos</div>
-        <p class="viewnote" style="font-size:12.5px; line-height:1.75; margin:10px 12px 12px">
-          <b>Ezequiel</b> (junto ao canal Quebar) e <b>Daniel</b> (na corte da Babilônia) profetizam de dentro do exílio, e <b>Malaquias</b> fecha o Antigo Testamento — os três já têm casa no <a href="exilio.html" style="color:var(--gold1)">módulo 7</a>. <b>Lamentações</b> chora 586 na <a href="escritos.html" style="color:var(--gold1)">estante da poesia (módulo 11)</a>. E depois de ~400 anos de silêncio, a voz seguinte é a do <b>Batista</b>, no Jordão — <a href="evangelhos.html" style="color:var(--gold1)">"endireitai o caminho do Senhor" (módulo 8)</a>.
-        </p>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <b>Proveniência:</b> texto integral <b>Bíblia Livre</b> (BLIVRE, CC-BY 3.0 BR) · datações pelos títulos e sincronismos (722, 701, 612, 586, 520 atestados; Obadias e Joel declarados debatidos/sem data) · selos do círculo de Jeremias escavados na Cidade de Davi · o Grande Rolo de Isaías (Qumran) como o livro bíblico completo mais antigo.
-    <br><b>As vozes conversam com:</b> <a href="reis.html">os reis (módulo 6)</a> · <a href="exilio.html">o exílio (módulo 7)</a> · <a href="evangelhos.html">Belém e o Hosana (módulo 8)</a> · <a href="atos.html">Pentecostes citando Joel (módulo 9)</a> · <a href="panorama.html">o panorama</a>
-  </footer>
-</div>
-
-<script>
-(function(){
-  "use strict";
-  var X=window.PROFETAS, T=window.TEXTO;
-  var NS="http://www.w3.org/2000/svg";
-  function el(t,a){var e=document.createElementNS(NS,t);if(a)for(var k in a)e.setAttribute(k,a[k]);return e;}
-  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  var cur=0, curPerna="norte";
-  function idxGlobais(pernaId){
-    var out=[]; X.ETAPAS.forEach(function(et,i){if(et.perna===pernaId)out.push(i);}); return out;
-  }
-
-  /* ── as vozes na linha dos reis ── */
-  var vozesSvg=document.getElementById("vozes");
-  var rows={};
-  (function(){
-    var X0=180, X1=950, T0=800, T1=400, YAX=402;
-    function x(t){return X0+(T0-t)*(X1-X0)/(T0-T1);}
-    /* eixo */
-    vozesSvg.appendChild(el("line",{class:"eixo",x1:X0,y1:YAX,x2:X1,y2:YAX}));
-    for(var a=800;a>=400;a-=50){
-      vozesSvg.appendChild(el("line",{class:"eixo",x1:x(a),y1:YAX,x2:x(a),y2:YAX+5}));
-      var tl=el("text",{class:"eixo-l",x:x(a),y:YAX+18}); tl.textContent=a; vozesSvg.appendChild(tl);
-    }
-    var tf=el("text",{class:"note-l",x:X1,y:YAX+32,"text-anchor":"end"}); tf.textContent="anos a.C. →"; vozesSvg.appendChild(tf);
-    /* âncoras */
-    [[722,"722 · Samaria",0],[701,"701 · Senaqueribe",1],[612,"612 · Nínive",0],
-     [586,"586 · Jerusalém",1],[539,"539 · Ciro",0],[520,"520 · o Templo",1]].forEach(function(an){
-      vozesSvg.appendChild(el("line",{class:"anc-s",x1:x(an[0]),y1:40,x2:x(an[0]),y2:YAX}));
-      var t=el("text",{class:"anc-l",x:x(an[0]),y:an[2]?16:30}); t.textContent=an[1]; vozesSvg.appendChild(t);
-    });
-    /* uma linha por voz */
-    var pernaDe={}; X.ETAPAS.forEach(function(et){pernaDe[et.voz]=et.perna;});
-    X.VOZES.forEach(function(v,i){
-      var y=58+i*26, cor=X.perna(pernaDe[v.id]).corUi;
-      var g=el("g",{class:"vozrow",tabindex:"0",role:"button",
-                    "aria-label":v.nome+" — "+v.tema+". Ir à etapa correspondente."});
-      var lbl=el("text",{class:"row-l",x:X0-10,y:y+4}); lbl.textContent=v.nome; g.appendChild(lbl);
-      var bar;
-      if(v.ini===null){
-        bar=el("rect",{class:"vbar",x:X0,y:y-4,width:X1-X0,height:8,rx:4,
-                       fill:"none",stroke:cor,"stroke-width":1.4,"stroke-dasharray":"3 6"});
-        g.appendChild(bar);
-        var nt=el("text",{class:"note-l",x:(X0+X1)/2,y:y-8,"text-anchor":"middle"});
-        nt.textContent="sem data — declarado em aberto"; g.appendChild(nt);
-      }else{
-        var bx=x(v.ini), bw=Math.max(10,x(v.fim)-x(v.ini)), att=v.conf==="att";
-        bar=el("rect",{class:"vbar",x:bx,y:y-5,width:bw,height:10,rx:5,
-                       fill:att?cor:"none",stroke:cor,"stroke-width":att?0:1.6});
-        if(!att) bar.setAttribute("stroke-dasharray","5 4");
-        g.appendChild(bar);
-        if(att){var ax=x(v.anc!==undefined?v.anc:v.ini);
-          g.appendChild(el("rect",{x:ax-4,y:y-4,width:8,height:8,transform:"rotate(45 "+ax+" "+y+")",
-                                   fill:"#f4e2b0",stroke:"#0e1218","stroke-width":.6,"pointer-events":"none"}));}
-      }
-      vozesSvg.appendChild(g);
-      g.addEventListener("click",function(){gotoVoz(v.id);});
-      g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();gotoVoz(v.id);}});
-      rows[v.id]={bar:bar};
-    });
-    var a=X.af("a-vozes");
-    document.getElementById("ancnote").innerHTML=
-      "<span class='confchip conf-der'>derivado</span><b>"+X.FONTES[a.fonte].nome+"</b> — "+a.txt;
-  })();
-  function paintVozes(){
-    var atual=X.ETAPAS[cur].voz;
-    Object.keys(rows).forEach(function(id){
-      var on=id===atual;
-      rows[id].bar.style.filter=on?"brightness(1.25)":"";
-      rows[id].bar.setAttribute("stroke",on?"#e9c46a":"");
-      if(on){rows[id].bar.setAttribute("stroke","#e9c46a");rows[id].bar.setAttribute("stroke-width",2.2);}
-      else{
-        var v=X.voz(id);
-        if(v.ini!==null&&v.conf==="att"){rows[id].bar.setAttribute("stroke-width",0);}
-        else{var pernaDe={}; X.ETAPAS.forEach(function(et){pernaDe[et.voz]=et.perna;});
-             rows[id].bar.setAttribute("stroke",X.perna(pernaDe[id]).corUi);
-             rows[id].bar.setAttribute("stroke-width",1.6);}
-      }
-    });
-  }
-
-  /* ── texto ── */
-  function versosHtml(p){
-    var h="";
-    p.forEach(function(g){
-      if(p.length>1) h+="<h4>"+g.nome+" "+g.cap+"</h4>";
-      h+="<p>"+g.versos.map(function(x){return "<sup>"+x.v+"</sup>"+x.t;}).join(" ")+"</p>";
-    });
-    return h;
-  }
-  function leituraHtml(ref){
-    var p=T.passagem(ref); if(!p) return "";
-    var h=versosHtml(p)+"<div class='fonte'>"+T.META.nome+" ("+T.META.sigla+") · "+T.META.nota+" · "+T.META.licenca+"</div>";
-    return "<details class='leitura'><summary>Ler o texto completo · "+ref+"</summary><div class='versos'>"+h+"</div></details>";
-  }
-
-  var spine=document.getElementById("spine");
-  function confChip(conf){return "<span class='confchip conf-"+conf+"'>"+X.CONF[conf].t+"</span>";}
-  function buildSpine(){
-    var p=X.perna(curPerna), gis=idxGlobais(curPerna);
-    spine.textContent="";
-    document.getElementById("spinehead").textContent=p.nome+" · etapas "+(gis[0]+1)+"–"+(gis[gis.length-1]+1)+" de "+X.ETAPAS.length;
-    gis.forEach(function(gi){
-      var et=X.ETAPAS[gi], l=X.voz(et.voz);
-      var art=document.createElement("article");
-      art.className="peri"; art.dataset.gi=gi; art.dataset.on="0";
-      var head=document.createElement("button");
-      head.className="phead"; head.setAttribute("aria-expanded","false");
-      head.innerHTML="<span class='pref'>Etapa "+(gi+1)+" · "+et.ref+"</span>"+
-        "<span class='ptit'>"+et.titulo+"</span>"+
-        "<span class='plug'>a <b>"+l.alvo+"</b> — "+l.tema+"</span>";
-      head.addEventListener("click",function(){selectEtapa(gi,false);});
-      art.appendChild(head);
-      var body=document.createElement("div");
-      body.className="pbody"; body.hidden=true;
-      var h="";
-      var dest=T.passagem(et.ref);
-      h+="<div class='ptexto'>"+(dest?versosHtml(dest):"—")+"</div>";
-      if(et.nota) h+="<p class='pnota'>"+et.nota+"</p>";
-      h+=leituraHtml(et.leitura||et.ref);
-      var a=X.af(l.af);
-      h+="<div class='ident'>"+confChip(l.conf)+"<b>"+X.FONTES[a.fonte].nome+"</b> — "+a.txt+
-         (et.anc2?"<br>⚓ <b>Ancoragem:</b> "+et.anc2+" · <a href='"+et.href2+"'>abrir o módulo →</a>":"")+"</div>";
-      body.innerHTML=h;
-      var nav=document.createElement("div"); nav.className="pnav";
-      var bPrev=document.createElement("button"); bPrev.type="button"; bPrev.className="chip"; bPrev.textContent="◂ etapa anterior";
-      var bNext=document.createElement("button"); bNext.type="button"; bNext.className="chip"; bNext.textContent="próxima etapa ▸";
-      if(gi===0) bPrev.disabled=true;
-      if(gi===X.ETAPAS.length-1) bNext.disabled=true;
-      bPrev.addEventListener("click",function(){if(gi>0)selectEtapa(gi-1,true);});
-      bNext.addEventListener("click",function(){if(gi<X.ETAPAS.length-1)selectEtapa(gi+1,true);});
-      nav.appendChild(bPrev); nav.appendChild(bNext);
-      body.appendChild(nav);
-      art.appendChild(body);
-      spine.appendChild(art);
-    });
-  }
-
-  var insEl=document.getElementById("insight");
-  function setInsight(){
-    var p=X.perna(curPerna), et=X.ETAPAS[cur];
-    insEl.innerHTML="<b>"+p.nome+"</b> — "+p.intro+
-      "<br>Etapa <b>"+(cur+1)+"/"+X.ETAPAS.length+"</b> · "+et.titulo+" · "+et.ref+".";
-  }
-
-  var btns=[].slice.call(document.querySelectorAll(".seg button"));
-  var ORDER=["norte","juda","retorno"];
-  function setActive(id){btns.forEach(function(b){
-    var on=b.dataset.p===id;
-    b.setAttribute("aria-checked",on?"true":"false");
-    b.setAttribute("tabindex",on?"0":"-1");
-  });}
-
-  function selectEtapa(gi,scroll){
-    cur=gi;
-    var perna=X.ETAPAS[gi].perna;
-    if(perna!==curPerna){curPerna=perna; setActive(perna); buildSpine();}
-    [].slice.call(spine.children).forEach(function(art){
-      var on=+art.dataset.gi===gi;
-      art.dataset.on=on?"1":"0";
-      art.querySelector(".phead").setAttribute("aria-expanded",on?"true":"false");
-      art.querySelector(".pbody").hidden=!on;
-    });
-    if(scroll){
-      var art=spine.querySelector("[data-gi='"+gi+"']");
-      if(art) art.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
-    }
-    if(history.replaceState) history.replaceState(null,"","#e"+(gi+1));
-    setInsight(); paintVozes();
-  }
-
-  function gotoVoz(id){
-    var cands=[];
-    X.ETAPAS.forEach(function(et,i){if(et.voz===id)cands.push(i);});
-    if(!cands.length) return;
-    var best=cands[0], bd=1e9;
-    cands.forEach(function(i){var d=Math.abs(i-cur); if(d<bd){bd=d;best=i;}});
-    selectEtapa(best,true);
-  }
-
-  btns.forEach(function(b){
-    b.addEventListener("click",function(){
-      if(b.dataset.p===curPerna) return;
-      selectEtapa(idxGlobais(b.dataset.p)[0],false);
-    });
-    b.addEventListener("keydown",function(e){
-      var d=0;
-      if(e.key==="ArrowRight"||e.key==="ArrowDown")d=1;
-      else if(e.key==="ArrowLeft"||e.key==="ArrowUp")d=-1;
-      else if(e.key==="Home")d="H"; else if(e.key==="End")d="E"; else return;
-      e.preventDefault();
-      var i=ORDER.indexOf(curPerna), n=d==="H"?0:d==="E"?ORDER.length-1:(i+d+ORDER.length)%ORDER.length;
-      selectEtapa(idxGlobais(ORDER[n])[0],false); btns[n].focus();
-    });
-  });
-
-  /* init + deep link (#eN) */
-  buildSpine();
-  var m=location.hash.match(/^#e(\d+)$/);
-  selectEtapa(m?Math.min(X.ETAPAS.length-1,Math.max(0,parseInt(m[1],10)-1)):0,false);
-  window.addEventListener("hashchange",function(){
-    var m2=location.hash.match(/^#e(\d+)$/);
-    if(!m2) return;
-    var gi=Math.min(X.ETAPAS.length-1,Math.max(0,parseInt(m2[1],10)-1));
-    if(gi!==cur) selectEtapa(gi,true);
-  });
-})();
-</script>
+<script src="assets/ui.js"></script>
+<script src="assets/mapa.js"></script>
+<script src="assets/estudo.js"></script>
+<script src="assets/jornada.js"></script>
 </body>
 </html>

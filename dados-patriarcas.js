@@ -65,7 +65,7 @@ var LUG = [
   {id:"gerar",  nome:"Gerar",     lon:34.60, lat:31.38, conf:"prob", idl:"Tell Haror (?)", af:"a-gerar", ldx:-48, ldy:-4},
   {id:"berseba",nome:"Berseba",   lon:34.79, lat:31.24, conf:"att",  idl:"Tell es-Seba — o poço do juramento", af:"a-berseba", ldy:12},
   {id:"peniel", nome:"Peniel",    lon:35.71, lat:32.19, conf:"deb",  idl:"Vau do Jaboque — Tulul adh-Dhahab (?)", af:"a-peniel", ldy:12},
-  {id:"dota",   nome:"Dotã",      lon:35.40, lat:32.42, conf:"att",  idl:"Tell Dothan — rota de caravanas", af:"a-dota"},
+  {id:"dota",   nome:"Dotã",      lon:35.240, lat:32.414, conf:"att",  idl:"Tell Dothan — rota de caravanas", af:"a-dota"},
   {id:"egito",  nome:"Egito",     lon:31.25, lat:29.85, conf:"att",  idl:"Mênfis — o Egito faraônico", af:"a-egito"},
   {id:"gosen",  nome:"Gósen",     lon:31.85, lat:30.75, conf:"prob", idl:"Delta oriental do Nilo", af:"a-gosen"}
 ];

@@ -1,10 +1,10 @@
 /* Atlas Bíblico Interativo — service worker
    Páginas e dados: rede-primeiro (o cache é só fallback offline), para
    que cada visita veja a versão publicada — e nunca um HTML novo com
-   dados velhos. Ativos estáveis e corpus: stale-while-revalidate. */
+   dados, código ou estilo velhos. Mapas, fontes, corpus e dados/: stale-while-revalidate. */
 "use strict";
-var CACHE = "atlas-biblico-v2";
-var CORE = ["./", "index.html", "assets/logo.svg", "assets/icone.svg", "manifest.webmanifest"];
+var CACHE = "atlas-biblico-v3";
+var CORE = ["./", "index.html", "assets/atlas.css", "assets/tema.js", "assets/ui.js", "assets/icone.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
@@ -26,7 +26,7 @@ self.addEventListener("activate", function (e) {
 function precisaFrescor(req, url) {
   if (req.mode === "navigate") return true;
   var p = url.pathname;
-  return /\.html$/.test(p) || /(^|\/)dados-[^/]*\.js$/.test(p) || /manifest\.webmanifest$/.test(p);
+  return /\.html$/.test(p) || /(^|\/)dados[^/]*\.js$/.test(p) || /\/assets\/[^/]+\.(js|css)$/.test(p) || /manifest\.webmanifest$/.test(p);
 }
 
 self.addEventListener("fetch", function (e) {

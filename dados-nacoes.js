@@ -45,7 +45,7 @@ var POVOS = [
   reinos:{nome:"Cimérios", lon:33.5, lat:40.0, ldy:-7, conf:"att", id:"Gimirrai dos anais assírios",
     txt:"Os cimérios (Gimirrai de Sargão II e Assurbanípal) irrompem do norte no séc. VIII–VII a.C., derrubam a Frígia e sacodem a Lídia — o nome de Gômer reaparecendo nos arquivos do império.",
     refs:["Ez 38:6"]},
-  horizonte:{papel:"coalizao", id:"'Gômer e tôdas as suas tropas'",
+  horizonte:{papel:"coalizao", id:"'Gômer e todas as suas tropas'",
     txt:"Ezequiel o alista, com Bete-Togarma, 'dos lados do norte' na coalizão de Gogue — profecia de escopo aberto, lida como futura por boa parte da tradição.",
     refs:["Ez 38:6"]}
 }},
@@ -69,7 +69,7 @@ var POVOS = [
   reinos:{nome:"Bete-Togarma", conf:"att", id:"feira de cavalos e mulas de Tiro",
     txt:"Ezequiel o conhece como fornecedor de 'cavalos, cavaleiros e mulas' ao mercado de Tiro — o comércio anatólio de cavalos é bem documentado.",
     refs:["Ez 27:14"]},
-  horizonte:{papel:"coalizao", id:"'da banda do norte, com tôdas as suas tropas'",
+  horizonte:{papel:"coalizao", id:"'da banda do norte, com todas as suas tropas'",
     txt:"Alistado com Gômer na companhia de Gogue (Ez 38:6).",
     refs:["Ez 38:6"]}
 }},
@@ -97,7 +97,7 @@ var POVOS = [
 }},
 {id:"java", nome:"Javã", lin:"J", pai:"Jafé", conf:"att", per:{
   tabua:{lon:26.5, lat:38.2, id:"Jônia — a costa grega do Egeu",
-    txt:"Filho de Jafé, pai de Elisá, Társis, Quitim e Rodanim: a família marítima — 'por êstes foram repartidas as ilhas das nações'.",
+    txt:"Filho de Jafé, pai de Elisá, Társis, Quitim e Rodanim: a família marítima — 'por estes foram repartidas as ilhas das nações'.",
     refs:["Gn 10:2","Gn 10:4-5"]},
   reinos:{nome:"Jônia (gregos)", lon:25, lat:38.2, id:"mercadores de gente e bronze",
     txt:"Ezequiel vê Javã no mercado de Tiro (escravos e bronze); Isaías o põe entre as 'ilhas remotas que não ouviram a minha fama'; Joel denuncia a venda de judeus 'aos filhos dos gregos'.",
@@ -226,7 +226,7 @@ var POVOS = [
     txt:"Pute aparece nos exércitos do Egito e de Tiro — 'Pute e Lude, que manejam o escudo' — e ao lado de Cuxe na queda de Tebas (Na 3:9).",
     refs:["Jr 46:9","Ez 27:10","Na 3:9"]},
   horizonte:{papel:"coalizao", id:"alistada com Gogue",
-    txt:"'Pérsia, Cuxe e Pute com êles' (Ez 38:5) — e também entre os que ouvirão a fama (Is 66:19, 'Pul').",
+    txt:"'Pérsia, Cuxe e Pute com eles' (Ez 38:5) — e também entre os que ouvirão a fama (Is 66:19, 'Pul').",
     refs:["Ez 38:5","Is 66:19"]}
 }},
 {id:"canaa", nome:"Canaã", lin:"C", pai:"Cam", conf:"att", per:{
@@ -295,7 +295,7 @@ var POVOS = [
     txt:"O grande clã das serras (Amurru dos textos acadianos, atestadíssimo). Em Gn 15:16, o relógio da promessa é dele: 'a medida da iniqüidade dos amorreus ainda não está cheia'.",
     refs:["Gn 10:16","Gn 15:16","Nm 13:29"]},
   reinos:{id:"Seom e Ogue — e o cedro cortado",
-    txt:"Seom e Ogue, reis amorreus da Transjordânia, caem diante de Israel (memória repetida nos Salmos); Amós resume: 'destruí diante dêles o amorreu, cuja altura era como a dos cedros'. O resto virou leva de trabalho sob Salomão.",
+    txt:"Seom e Ogue, reis amorreus da Transjordânia, caem diante de Israel (memória repetida nos Salmos); Amós resume: 'destruí diante deles o amorreu, cuja altura era como a dos cedros'. O resto virou leva de trabalho sob Salomão.",
     refs:["Nm 21:21-35","Sl 135:11","Am 2:9-10","1Rs 9:20-21"]}
 }},
 {id:"heveu", nome:"Heveu", lin:"C", pai:"Cam › Canaã", conf:"prob", fim:"reinos", per:{
@@ -308,7 +308,7 @@ var POVOS = [
 }},
 {id:"girgaseu", nome:"Girgaseu", lin:"C", pai:"Cam › Canaã", conf:"deb", fim:"reinos", per:{
   tabua:{lon:35.6, lat:32.85, ldx:10, id:"localização aberta — nas listas das sete nações",
-    txt:"Presente em tôdas as listas das nações de Canaã, mas sem cidade nem episódio próprio — um grgš aparece em textos de Ugarit; a localização segue aberta, e o atlas a declara assim.",
+    txt:"Presente em todas as listas das nações de Canaã, mas sem cidade nem episódio próprio — um grgš aparece em textos de Ugarit; a localização segue aberta, e o atlas a declara assim.",
     refs:["Gn 10:16","Dt 7:1","Js 3:10","Js 24:11"]}
 }},
 {id:"arqueu", nome:"Arqueu", lin:"C", pai:"Cam › Canaã", conf:"att", fim:"reinos", per:{
@@ -336,7 +336,7 @@ var POVOS = [
 }},
 {id:"hamateu", nome:"Hamateu", lin:"C", pai:"Cam › Canaã", conf:"att", fim:"reinos", per:{
   tabua:{lon:36.75, lat:35.13, ldx:10, id:"Hamate — o Orontes",
-    txt:"Hamate (Hama, no Orontes) guarda o nome até hoje; 'a entrada de Hamate' é a fronteira norte ideal de Israel em tôda a Bíblia.",
+    txt:"Hamate (Hama, no Orontes) guarda o nome até hoje; 'a entrada de Hamate' é a fronteira norte ideal de Israel em toda a Bíblia.",
     refs:["Gn 10:18","Nm 34:8","1Rs 8:65"]},
   reinos:{id:"de Toí a 'Hamate é como Arpade?'",
     txt:"Toí de Hamate manda presentes a Davi; Jeroboão II 'restaurou até Hamate'; a Assíria a engole ('não é Hamate como Arpade?') e Isaías a inclui no segundo ajuntamento (11:11).",
@@ -368,7 +368,7 @@ var POVOS = [
     refs:["Zc 9:7","Sl 87:4"]}
 }},
 {id:"saba", nome:"Sabá", lin:"C", pai:"Cam › Cuxe › Raamá (× Sem › Joctã)", conf:"deb", per:{
-  tabua:{lon:45.5, lat:16.5, id:"o sul da Arábia — e o crux da dupla genealogia",
+  tabua:{lon:45.5, lat:16.5, id:"o sul da Arábia — e o problema da dupla genealogia",
     txt:"Sabá aparece como neto de Cuxe (Gn 10:7) E como filho de Joctã (10:28) — a Tábua registrando, com honestidade, o entrelaçamento das rotas árabes entre África e Arábia.",
     refs:["Gn 10:7","Gn 10:28"]},
   reinos:{nome:"Sabá (sabeus)", lon:44.5, lat:17, conf:"att", id:"a rota do incenso — e a rainha",
@@ -428,7 +428,7 @@ var POVOS = [
     refs:["Gn 11:28-31","Hc 1:6","Dn 1:4"]}
 }},
 {id:"lude", nome:"Lude", lin:"S", pai:"Sem", conf:"deb", per:{
-  tabua:{lon:28, lat:38.6, id:"Lídia? (Sardes) — com o crux dos dois Ludes",
+  tabua:{lon:28, lat:38.6, id:"Lídia? (Sardes) — com a questão dos dois Ludes",
     txt:"Filho de Sem — mas há também 'ludim' filhos de Mizraim (Gn 10:13): dois Ludes na Tábua, semita e camita; a Lídia de Sardes é a identificação tradicional do primeiro.",
     refs:["Gn 10:22","Gn 10:13"]},
   reinos:{nome:"Lídia", id:"arqueiros de aluguel — e Creso",
@@ -465,13 +465,13 @@ var POVOS = [
     txt:"O nome estreia em Gn 14:13 — 'Abrão, o hebreu'; no Egito, 'hebreu' é como José e as parteiras são chamados: o nome de Héber virou identidade.",
     refs:["Gn 14:13","Gn 39:14","Êx 1:15","Êx 2:6"]},
   reinos:{nome:"Israel e Judá", lon:35.23, lat:31.77, ldx:-84, ldy:-8, id:"o povo da promessa, em dois reinos",
-    txt:"A linha de Héber, por Abraão e Jacó, vira nação e monarquia — e depois dois reinos, cuja história os módulos 5–7 percorrem.",
+    txt:"A linha de Héber, por Abraão e Jacó, vira nação e monarquia — e depois dois reinos, cuja história as páginas de Monarquia a Exílio percorrem.",
     refs:["2Sm 7:12-16","1Rs 12:16-20"]},
   imperios:{nome:"Judeus", id:"'a salvação vem dos judeus'",
     txt:"Do exílio em diante, 'judeu' (de Judá) é o nome corrente — o de Mardoqueu, o de Paulo, e o que Jesus assume: 'a salvação vem dos judeus'.",
     refs:["Et 2:5","Jo 4:22","Rm 1:16","Rm 9:4-5"]},
   horizonte:{papel:"bencao", id:"a orla do manto — e a oliveira",
-    txt:"Zacarias vê dez homens de tôdas as línguas pegando 'na orla do manto de um judeu: iremos convosco, porque ouvimos que Deus está convosco'; Paulo guarda o mistério da oliveira: 'todo o Israel será salvo'.",
+    txt:"Zacarias vê dez homens de todas as línguas pegando 'na orla do manto de um judeu: iremos convosco, porque ouvimos que Deus está convosco'; Paulo guarda o mistério da oliveira: 'todo o Israel será salvo'.",
     refs:["Zc 8:23","Rm 11:25-29","Is 2:2-4"]}
 }},
 {id:"jocta", nome:"Joctã", lin:"S", pai:"Sem › Héber", conf:"prob", per:{
@@ -496,7 +496,7 @@ var POVOS = [
 /* ═══ DESDOBRAMENTOS DE ABRAÃO E LÓ — os povos-irmãos ═══ */
 {id:"ismael", nome:"Ismael", lin:"A", pai:"Abraão › Ismael", conf:"att", per:{
   patriarcas:{lon:38, lat:29.5, id:"doze príncipes no deserto",
-    txt:"O filho de Agar, abençoado com dozes príncipes 'de Havilá até Sur' — entre êles Quedar e Nebaiote, que darão nome às tribos árabes do norte.",
+    txt:"O filho de Agar, abençoado com dozes príncipes 'de Havilá até Sur' — entre eles Quedar e Nebaiote, que darão nome às tribos árabes do norte.",
     refs:["Gn 16:10-12","Gn 21:13-21","Gn 25:12-18"]},
   reinos:{nome:"Quedar e Nebaiote", lon:39.5, lat:28.5, id:"as tendas escuras — e os arqueiros",
     txt:"'Formosa como as tendas de Quedar' (Cantares); os arqueiros de Quedar aparecem em Isaías, e os Qedarites/Nabaiate nos anais de Assurbanípal — os árabes do norte com o nome dos filhos de Ismael.",
@@ -505,7 +505,7 @@ var POVOS = [
     txt:"Os nabateus (de Nebaiote, na leitura tradicional) erguem Petra; Geshem 'o árabe' já se opusera a Neemias; 'árabes' ouvem em Pentecostes, e Paulo se recolhe 'à Arábia'.",
     refs:["Ne 2:19","At 2:11","Gl 1:17","2Co 11:32"]},
   horizonte:{papel:"bencao", id:"os rebanhos de Quedar 'com aceitação ao meu altar'",
-    txt:"Is 60:7: 'tôdas as ovelhas de Quedar se congregarão a ti, os carneiros de Nebaiote te servirão; com aceitação subirão ao meu altar' — os filhos de Ismael dentro da glória.",
+    txt:"Is 60:7: 'todas as ovelhas de Quedar se congregarão a ti, os carneiros de Nebaiote te servirão; com aceitação subirão ao meu altar' — os filhos de Ismael dentro da glória.",
     refs:["Is 60:7","Is 42:11-12"]}
 }},
 {id:"midia", nome:"Midiã", lin:"A", pai:"Abraão › Quetura", conf:"att", per:{
@@ -530,7 +530,7 @@ var POVOS = [
     txt:"Empurrados para o Neguebe (Idumeia), os edomitas são judaizados pelos Macabeus — e um idumeu, Herodes, acaba rei em Jerusalém: é um filho de Esaú quem manda matar os meninos de Belém. Malaquias abrira o livro com 'amei a Jacó, e aborreci a Esaú'.",
     refs:["Ml 1:2-4","Mt 2:16","Mc 3:8"]},
   horizonte:{papel:"simbolo", id:"'o resto de Edom' — citado no concílio",
-    txt:"Am 9:12 ('para que possuam o resto de Edom e tôdas as nações sôbre as quais se invoca o meu nome') é o verso que Tiago cita em At 15:17 para abrir a igreja aos gentios — na LXX, 'Edom' lido como 'adam', a humanidade: o irmão hostil virando figura de todos os alcançáveis.",
+    txt:"Am 9:12 ('para que possuam o resto de Edom e todas as nações sôbre as quais se invoca o meu nome') é o verso que Tiago cita em At 15:17 para abrir a igreja aos gentios — na LXX, 'Edom' lido como 'adam', a humanidade: o irmão hostil virando figura de todos os alcançáveis.",
     refs:["Am 9:12","At 15:16-17","Ob 1:21"]}
 }},
 {id:"moabe", nome:"Moabe", lin:"A", pai:"Ló", conf:"att", per:{
