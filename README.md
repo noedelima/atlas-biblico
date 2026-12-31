@@ -23,7 +23,7 @@ Um ambiente aberto para estudar a Bíblia a fundo em português: o texto integra
 
 Doze jornadas em que texto e mapa andam juntos, etapa por etapa: [Gênesis 1–11](atlas.html), [Patriarcas](patriarcas.html), [Êxodo](exodo.html), [Conquista e Juízes](conquista.html), [Rute, Samuel e Davi](monarquia.html), [Reis](reis.html), [Exílio e retorno](exilio.html), [Escritos](escritos.html), [Profetas](profetas.html), [Evangelhos](evangelhos.html), [Atos e Apocalipse](atos.html) e [Cartas](cartas.html).
 
-Três visões de conjunto: o [Panorama](panorama.html), a [Tábua das Nações](tabua-nacoes.html) (52 povos em cinco períodos) e as [Longevidades de Gênesis 5](genesis5.html).
+Quatro visões de conjunto: [Como a Bíblia chegou até nós](manuscritos.html) (quinze paradas, dos rolinhos de prata de Ketef Hinnom à Bíblia Livre, e cinco trechos em que as cópias discordam), o [Panorama](panorama.html), a [Tábua das Nações](tabua-nacoes.html) (52 povos em cinco períodos) e as [Longevidades de Gênesis 5](genesis5.html).
 
 ## Princípios
 

@@ -9,7 +9,7 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(__dirname, "..");
 const url = (f) => "file://" + path.join(ROOT, f);
 const PAGES = ["index.html", "atlas.html", "patriarcas.html", "exodo.html", "conquista.html", "monarquia.html", "reis.html", "exilio.html", "panorama.html", "evangelhos.html", "atos.html", "cartas.html", "escritos.html", "profetas.html", "biblioteca.html", "genesis5.html", "tabua-nacoes.html",
-  "palavras.html", "lugares.html", "sinopse.html", "trilhas.html", "alfabetos.html", "comecar.html", "caderno.html"];
+  "palavras.html", "lugares.html", "sinopse.html", "trilhas.html", "alfabetos.html", "comecar.html", "manuscritos.html", "caderno.html"];
 
 /* `node tests/smoke.js biblioteca caderno dados celular` roda só essas partes
    (o caderno precisa da biblioteca antes); sem argumentos, roda tudo. */
@@ -39,7 +39,7 @@ function check(name, ok, extra) {
 
     if (f === "index.html") {
       const links = await page.$$eval(".mods a.mod", (as) => as.map((a) => a.getAttribute("href")));
-      check("12 jornadas + 3 visões de conjunto na página inicial", links.length === 15 && new Set(links).size === 15, links.join(","));
+      check("12 jornadas + 4 visões de conjunto na página inicial", links.length === 16 && new Set(links).size === 16, links.join(","));
       const estudo = await page.$$eval(".ferr-casa a.mod", (as) => as.map((a) => a.getAttribute("href").split("#")[0]).join(","));
       check("6 ferramentas de estudo", estudo === "biblioteca.html,palavras.html,lugares.html,trilhas.html,sinopse.html,alfabetos.html", estudo);
       const ctas = await page.$$eval(".ctas a.cta", (as) => as.map((a) => a.getAttribute("href")));
@@ -613,6 +613,17 @@ function check(name, ok, extra) {
       check("console limpo após interações", errors.length === 0, errors.join(" | "));
     }
 
+    if (f === "manuscritos.html") {
+      check("15 paradas e 5 trechos em que as cópias discordam", (await page.$$(".msp")).length === 15 && (await page.$$(".msdif .cartao")).length === 5);
+      check("o acréscimo de Isaías começa escondido", !(await page.isVisible(".msrolo .heb ins")));
+      await page.click('[data-isa="1"]');
+      check("e aparece com um toque", await page.isVisible(".msrolo .heb ins"));
+      await page.click('.msdif [data-r="Is 53:11"][data-a="lxx"]'); await page.waitForSelector(".painel .pal");
+      check("a Septuaginta de Isaías 53:11 traz a luz", (await page.textContent(".painel")).includes("φῶς"));
+      await page.keyboard.press("Escape");
+      check("fechar devolve o foco ao botão", (await page.evaluate(() => document.activeElement.dataset.r)) === "Is 53:11");
+    }
+
     if (f === "comecar.html") {
       const salvo = await page.evaluate(() => { const s = {}; ["plano", "respostas"].forEach((k) => { s[k] = A.guarda(k); A.guarda(k, null); }); return s; });
       await page.reload(); await page.waitForSelector(".partes a");
@@ -763,7 +774,7 @@ function check(name, ok, extra) {
     ["Mt", "Mc", "Lc", "Jo"].forEach((s) => { const caps = c.TEXTO.livro(s).caps; Object.keys(caps).forEach((k) => caps[k].forEach((_, i) => { if (!vistos[s + k + ":" + (i + 1)]) faltam.push(s + " " + k + ":" + (i + 1)); })); });
     check("sinopse cobre os " + Object.keys(vistos).length + " versículos dos Evangelhos", !faltam.length, faltam.slice(0, 8).join(" · "));
     /* plano de leitura: minutos, palavra original e endereços conferem com os textos */
-    carrega("dados-plano.js"); carrega("dados/lexico.js");
+    carrega("dados-plano.js"); carrega("dados-manuscritos.js"); carrega("dados/lexico.js");
     const og = {}, pm = [], nw = (t) => t.split(/\s+/).length, lim = (t) => t.replace(/[/.,·;]/g, "").normalize("NFD").replace(/\u0300/g, "\u0301").normalize("NFC"); let nd = 0;
     c.ATLAS_ORIG = (s, d) => { og[s] = d; };
     c.BIBLIOTECA.filter((b) => !b.d).forEach((b) => carrega("dados/orig/" + b.f + ".js"));
@@ -776,6 +787,21 @@ function check(name, ok, extra) {
       if (d.l && !fs.existsSync(path.join(ROOT, d.l[0].split("#")[0]))) pm.push("dia " + nd + ": " + d.l[0]);
     }));
     check("plano de leitura: 30 dias, com minutos e palavras conferidos", nd === 30 && !pm.length, pm.join(" · "));
+    const ms = c.MANUSCRITOS, mm = [], ids = {};
+    ms.partes.forEach((p) => p.i.forEach((i) => {
+      ids[i.id] = 1;
+      if (i.v) { const t = c.TEXTO.passagem(i.v[0]); if (!t || t[0].versos[0].t !== i.v[1]) mm.push(i.id + ": citação de " + i.v[0]); }
+      if (i.l && !fs.existsSync(path.join(ROOT, i.l[0].split("#")[0]))) mm.push(i.id + ": " + i.l[0]);
+      if (!i.f.length) mm.push(i.id + ": sem fonte");
+    }));
+    ms.partes.flatMap((p) => p.i).concat(ms.dif).forEach((i) => (i.b || []).forEach((b) => { if (!c.TEXTO.passagem(b[1])) mm.push("botão " + b[1]); }));
+    ms.linha.forEach((l) => { if (!ids[l[2]]) mm.push("linha: " + l[2]); });
+    /* o trecho de Isaías mostrado no rolo é o do hebraico e o da tradução do atlas */
+    const src = fs.readFileSync(path.join(ROOT, "assets/manuscritos.js"), "utf8"), IS = vm.runInNewContext("(" + src.match(/var IS=(\{.*\});/)[1] + ")");
+    const hb = ["7", "8"].flatMap((v) => og.Is.c["40"][v].map((i) => og.Is.f[i].split("|")[0].replace(/[^א-ת]/g, ""))).filter((w) => w !== "יהוה").join(" ");
+    if (hb !== [IS.a, IS.b[0], IS.b[1], IS.c].join(" ")) mm.push("hebraico de Isaías 40: " + hb);
+    if (c.TEXTO.passagem("Is 40:7-8")[0].versos.map((v) => v.t).join(" ") !== [IS.pa, IS.pb, IS.pc].join(" ")) mm.push("português de Isaías 40");
+    check("como a Bíblia chegou: 15 paradas, com citações, botões e fontes conferidos", Object.keys(ids).length === 15 && ms.linha.length === 15 && !mm.length, mm.join(" · "));
     const lx = {}, mal = []; let pal = 0;
     c.ATLAS_LXX = (s, d) => { lx[s] = d; };
     fs.readdirSync(path.join(ROOT, "dados/lxx")).forEach((a) => carrega("dados/lxx/" + a));
