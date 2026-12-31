@@ -45,19 +45,20 @@ function grupo(l){return l.length>2?"tres":l.indexOf("Jo")>=0?"jo":l.join("");}
 
 /* ── episódio ── */
 function episodio(e){
-  var n=++seq, um=e.s.length===1; document.title=e.t+" | Sinopse dos Evangelhos | Atlas Bíblico";
+  var um=e.s.length===1; document.title=e.t+" | Sinopse dos Evangelhos | Atlas Bíblico";
   cx.innerHTML='<div class="lar sin"><nav class="sinn" aria-label="Sinopse"><a href="#">Todos os episódios</a><span>'+SINOPSE[e.g].t+"</span></nav><h1>"+e.t+"</h1>"+(e.n?'<p class="sub">'+e.n+"</p>":um?'<p class="sub">Só '+N[e.s[0]]+" conta este episódio.</p>":"")+
     '<div class="sinb"><div role="group" aria-label="Língua" id="sling"><button type="button" class="btn min" data-m="texto">Português</button><button type="button" class="btn min" data-m="grego">Grego</button></div><div id="sgru" role="group" aria-label="Palavras em comum" aria-live="polite"></div></div>'+
     '<div class="cols c'+e.s.length+'" tabindex="0" role="group" aria-label="Colunas dos Evangelhos">'+e.s.map(function(s){return '<section data-s="'+s+'"><h2>'+N[s]+' <a href="biblioteca.html#'+s+"."+versos(e.r[s])[0].join(".")+'">'+ref(e.r[s])+'</a></h2><div class="ctx"><p class="vazio">Abrindo…</p></div></section>';}).join("")+'</div><p class="fonte" id="sfon"></p><div class="pnav">'+(e.i?'<a class="btn" href="#'+EPS[e.i-1].h+'">'+A.ico("ant")+"<span>"+EPS[e.i-1].t+"</span></a>":"<span></span>")+(e.i<EPS.length-1?'<a class="btn" href="#'+EPS[e.i+1].h+'"><span>'+EPS[e.i+1].t+"</span>"+A.ico("prox")+"</a>":"")+"</div></div>";
-  A.$("#sling").onclick=function(ev){var b=ev.target.closest("button");if(b&&b.dataset.m!==modo){modo=b.dataset.m;A.guarda("sinopse",modo);pinta(e,n);}};
+  A.$("#sling").onclick=function(ev){var b=ev.target.closest("button");if(b&&b.dataset.m!==modo){modo=b.dataset.m;A.guarda("sinopse",modo);pinta(e);}};
   A.$("#sgru").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;var g=b.dataset.g;mudos[g]=!mudos[g];b.setAttribute("aria-pressed",!mudos[g]);A.$(".cols").classList.toggle("sem-"+g,!!mudos[g]);};
   var c=A.$(".cols"); c.addEventListener("mouseover",junta);c.addEventListener("focusin",junta);c.addEventListener("mouseleave",function(){solta();});
   c.addEventListener("click",function(ev){var b=ev.target.closest("[data-w]");if(!b)return;var p=b.dataset.w.split("|"),f=A.folha('<span class="gre" lang="grc">'+esc(p[0])+"</span>",'<div class="ficha"></div>');Estudo.ficha(A.$(".ficha",f.corpo),p[2],{s:p[0],t:p[1],m:p[3]});});
-  pinta(e,n);
+  pinta(e);
 }
 function solta(){A.$$(".cols .par").forEach(function(x){x.classList.remove("par");});}
 function junta(ev){var m=ev.target.closest("[data-l]");solta();if(m)A.$$('.cols [data-l="'+m.dataset.l+'"]').forEach(function(x){x.classList.add("par");});}
-function pinta(e,n){
+function pinta(e){
+  var n=++seq; /* cada pintura vale só até a próxima: trocar de língua ou de episódio descarta a anterior */
   A.$$("#sling button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.m===modo);});
   Promise.all(e.s.map(function(s){return modo==="grego"?Promise.all([A.original(s),A.texto(s)]).then(function(r){orig[s]=r[0];}):A.texto(s);})).then(function(){
     if(n!==seq)return; var D={},onde={},formas={};

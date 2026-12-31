@@ -599,6 +599,17 @@ function check(name, ok, extra) {
       check("palavra grega abre a ficha", true);
       await page.keyboard.press("Escape");
       await page.click('#sling [data-m="texto"]');
+      /* trocar de língua com o português ainda chegando: vale o último pedido, sem aviso de erro */
+      const troca = await page.evaluate(async () => {
+        const espera = (t) => new Promise((r) => setTimeout(r, t)), tx = A.texto, or = A.original;
+        A.texto = (x) => espera(300).then(() => tx(x)); A.original = (x) => espera(700).then(() => or(x));
+        location.hash = "#Jo.3.1"; await espera(100);
+        document.querySelector('#sling [data-m="grego"]').click(); await espera(400);
+        const meio = document.querySelector(".cols").textContent; await espera(1200);
+        A.texto = tx; A.original = or;
+        return { erro: /Não foi possível/.test(meio), gregas: document.querySelectorAll('.cols .gr button').length };
+      });
+      check("troca de língua durante o carregamento não mostra erro", !troca.erro && troca.gregas > 50, JSON.stringify(troca));
       check("console limpo após interações", errors.length === 0, errors.join(" | "));
     }
 
