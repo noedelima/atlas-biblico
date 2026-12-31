@@ -46,6 +46,8 @@ function mudou(){
 A.copiado=function(){A.guarda("mudou",null);A.guarda("adiado",null);A.guarda("copia",Date.now());};
 /* lembrete de cópia: só depois de duas semanas, e volta a esperar se a pessoa adiar */
 A.lembrete=function(alvo){
+  /* leitura de antes de o lembrete existir: o prazo começa agora */
+  if(!A.guarda("mudou")&&!A.guarda("copia")&&["notas","respostas","plano","trilhas"].some(function(k){var v=A.guarda(k);return v&&Object.keys(v).length;}))A.guarda("mudou",Date.now());
   var m=A.guarda("mudou"), a=A.guarda("adiado"), h=Date.now(); if(!alvo||!m||h-m<QUINZENA||(a&&h-a<QUINZENA))return;
   alvo.innerHTML='<div class="lembrete" role="note"><p><b>Sua leitura só existe neste aparelho.</b> Salve uma cópia para não perder o que você leu e anotou.</p><a class="btn min cheio" href="caderno.html#levar">Salvar uma cópia</a><button type="button" class="btn min leve">Agora não</button></div>';
   A.$("button",alvo).onclick=function(){A.guarda("adiado",Date.now());alvo.textContent="";};

@@ -593,6 +593,8 @@ function check(name, ok, extra) {
       const cedo = await page.$(".lembrete"); await page.evaluate(() => A.guarda("mudou", Date.now() - 15 * 864e5)); await page.reload();
       const tarde = await page.$(".lembrete"); await page.click(".lembrete button"); await page.reload();
       check("lembrete de cópia só depois de duas semanas, e pode ser adiado", !cedo && !!tarde && !(await page.$(".lembrete")));
+      await zera(); await page.evaluate(() => localStorage.setItem("atlas.plano", "[1]")); await page.reload();
+      check("quem já tinha leitura guardada também entra no prazo do lembrete", await page.evaluate(() => A.guarda("mudou") > 0));
       await zera(); await page.goto(url("caderno.html"));
       check("console limpo após guardar e levar", errors.length === 0, errors.join(" | "));
     }
