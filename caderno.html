@@ -28,12 +28,14 @@
 <main id="conteudo" class="lar cad">
 <div class="cabeca"><h1>Caderno</h1><p class="sub">Tudo o que você destacou ou anotou durante a leitura, na ordem da Bíblia. Fica só neste aparelho: exporte uma cópia de vez em quando.</p></div>
 <div id="cacoes"><input id="cq" class="campo" type="search" placeholder="Buscar nas notas" aria-label="Buscar nas notas"><button type="button" class="btn" id="ctxt">Exportar texto</button><button type="button" class="btn" id="cjson">Salvar cópia</button></div>
-<div id="cvazio"><h2>Ainda não há notas</h2><p>Na leitura, toque em um versículo e abra “Anotar”.</p><a class="btn cheio" href="biblioteca.html">Ir para a leitura</a></div>
-<ol id="notas"></ol><p class="recupera"><label class="btn min" for="cimp">Recuperar de uma cópia</label><input id="cimp" type="file" accept="application/json,.json" class="so-leitor"></p>
+<div id="cvazio"><h2>Ainda não há notas</h2><p>Na leitura, toque em um versículo e abra “Anotar”. O que você responder no <a href="comecar.html">plano de leitura</a> e nas trilhas também aparece aqui.</p><a class="btn cheio" href="biblioteca.html">Ir para a leitura</a></div>
+<ol id="notas"></ol><section id="respostas" hidden><h2>Suas respostas</h2><p class="guia">O que você escreveu no plano de leitura e nas trilhas.</p><ol id="rlista"></ol></section><p class="recupera"><label class="btn min" for="cimp">Recuperar de uma cópia</label><input id="cimp" type="file" accept="application/json,.json" class="so-leitor"></p>
 </main>
 <footer class="rodape"></footer>
 <script src="dados-biblioteca.js"></script>
 <script src="texto/core.js"></script>
+<script src="dados-plano.js"></script>
+<script src="dados-trilhas.js"></script>
 <script src="assets/ui.js"></script>
 <script src="assets/estudo.js"></script>
 <script src="assets/caderno.js"></script>

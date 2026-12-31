@@ -9,7 +9,7 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(__dirname, "..");
 const url = (f) => "file://" + path.join(ROOT, f);
 const PAGES = ["index.html", "atlas.html", "patriarcas.html", "exodo.html", "conquista.html", "monarquia.html", "reis.html", "exilio.html", "panorama.html", "evangelhos.html", "atos.html", "cartas.html", "escritos.html", "profetas.html", "biblioteca.html", "genesis5.html", "tabua-nacoes.html",
-  "palavras.html", "lugares.html", "sinopse.html", "trilhas.html", "alfabetos.html", "caderno.html"];
+  "palavras.html", "lugares.html", "sinopse.html", "trilhas.html", "alfabetos.html", "comecar.html", "caderno.html"];
 
 /* `node tests/smoke.js biblioteca caderno dados celular` roda só essas partes
    (o caderno precisa da biblioteca antes); sem argumentos, roda tudo. */
@@ -43,8 +43,8 @@ function check(name, ok, extra) {
       const estudo = await page.$$eval(".ferr-casa a.mod", (as) => as.map((a) => a.getAttribute("href").split("#")[0]).join(","));
       check("6 ferramentas de estudo", estudo === "biblioteca.html,palavras.html,lugares.html,trilhas.html,sinopse.html,alfabetos.html", estudo);
       const ctas = await page.$$eval(".ctas a.cta", (as) => as.map((a) => a.getAttribute("href")));
-      check("2 chamadas no hero (atlas + biblioteca)",
-        ctas.length === 2 && ctas.includes("atlas.html") && ctas.includes("biblioteca.html"), ctas.join(","));
+      check("2 chamadas no hero (plano de leitura + biblioteca)",
+        ctas.length === 2 && ctas.includes("comecar.html") && ctas.includes("biblioteca.html"), ctas.join(","));
       const verso = await page.evaluate(() => ({
         t: document.getElementById("vtx").textContent.length,
         r: document.getElementById("vref").textContent,
@@ -60,7 +60,7 @@ function check(name, ok, extra) {
       }));
       check("escolher jornada redesenha o mapa", rota.href === "atos.html" && rota.pts >= 12, JSON.stringify(rota));
       const secoes = await page.$$eval(".secao h2", (hs) => hs.length);
-      check("4 seções nomeadas", secoes === 4, secoes);
+      check("5 seções nomeadas", secoes === 5, secoes);
     }
 
     if (f === "atlas.html") {
@@ -613,6 +613,40 @@ function check(name, ok, extra) {
       check("console limpo após interações", errors.length === 0, errors.join(" | "));
     }
 
+    if (f === "comecar.html") {
+      const salvo = await page.evaluate(() => { const s = {}; ["plano", "respostas"].forEach((k) => { s[k] = A.guarda(k); A.guarda(k, null); }); return s; });
+      await page.reload(); await page.waitForSelector(".partes a");
+      check("30 leituras em 5 partes", (await page.$$eval(".partes a", (a) => a.length)) === 30 && (await page.$$eval(".partes section", (a) => a.length)) === 5);
+      await page.click(".plcab .btn.cheio");
+      await page.waitForSelector(".diatx .nv");
+      check("o primeiro dia traz Gênesis 1 inteiro", (await page.$$eval(".diatx .nv", (b) => b.length)) === 34);
+      await page.click('.diatx .nv[data-r="Gn 1:1"]');
+      await page.waitForSelector(".painel .pal");
+      check("número do versículo abre o hebraico", (await page.textContent(".painel")).includes("bereshit") || (await page.$$eval(".painel .pal", (p) => p.length)) === 7);
+      await page.keyboard.press("Escape");
+      await page.fill("#dn", "<b>luz</b>");
+      await page.click("#dok");
+      await page.waitForSelector(".feito");
+      check("concluir guarda o dia e convida para o seguinte", (await page.getAttribute(".feito .btn.cheio", "href")) === "#2" && (await page.$$eval(".dias30 .ok", (i) => i.length)) === 1);
+      await page.evaluate(() => { location.hash = "#7"; });
+      await page.waitForSelector("#dmapa .ponto");
+      check("mapa do dia 7: 4 lugares e 3 trechos", (await page.$$eval("#dmapa .ponto", (p) => p.length)) === 4);
+      await page.goto(url("caderno.html"));
+      await page.waitForSelector("#rlista li");
+      check("a resposta aparece no caderno, sem interpretar HTML", (await page.textContent("#rlista li p")) === "<b>luz</b>" && (await page.$$eval("#rlista p b", (b) => b.length)) === 0);
+      const [baixa] = await Promise.all([page.waitForEvent("download"), page.click("#cjson")]), copia = await baixa.path();
+      await page.evaluate(() => { A.guarda("respostas", null); A.guarda("plano", null); });
+      await page.reload(); await page.setInputFiles("#cimp", copia); await page.waitForSelector("#rlista li");
+      check("a cópia devolve respostas e progresso", await page.evaluate(() => A.guarda("respostas")["plano.1"] === "<b>luz</b>" && A.guarda("plano").join() === "1"));
+      await page.goto(url("index.html"));
+      check("a página inicial continua no dia 2", (await page.getAttribute("#plan", "href")) === "comecar.html#2");
+      await page.evaluate(() => A.guarda("plano", Array.from({ length: 29 }, (_, i) => i + 1)));
+      await page.goto(url("comecar.html") + "#30"); await page.click("#dok");
+      check("o último dia fecha o plano", /chegou ao fim/.test(await page.textContent(".feito")));
+      await page.evaluate((s) => { for (const k in s) A.guarda(k, s[k]); }, salvo);
+      check("console limpo após interações", errors.length === 0, errors.join(" | "));
+    }
+
     if (f === "trilhas.html") {
       const t = await page.evaluate(() => TRILHAS.map((x) => x.id + x.passos.length).join(" "));
       check("8 trilhas", t.split(" ").length === 8, t);
@@ -726,6 +760,20 @@ function check(name, ok, extra) {
     }))));
     ["Mt", "Mc", "Lc", "Jo"].forEach((s) => { const caps = c.TEXTO.livro(s).caps; Object.keys(caps).forEach((k) => caps[k].forEach((_, i) => { if (!vistos[s + k + ":" + (i + 1)]) faltam.push(s + " " + k + ":" + (i + 1)); })); });
     check("sinopse cobre os " + Object.keys(vistos).length + " versículos dos Evangelhos", !faltam.length, faltam.slice(0, 8).join(" · "));
+    /* plano de leitura: minutos, palavra original e endereços conferem com os textos */
+    carrega("dados-plano.js"); carrega("dados/lexico.js");
+    const og = {}, pm = [], nw = (t) => t.split(/\s+/).length, lim = (t) => t.replace(/[/.,·;]/g, "").normalize("NFD").replace(/\u0300/g, "\u0301").normalize("NFC"); let nd = 0;
+    c.ATLAS_ORIG = (s, d) => { og[s] = d; };
+    c.BIBLIOTECA.filter((b) => !b.d).forEach((b) => carrega("dados/orig/" + b.f + ".js"));
+    c.PLANO.forEach((q) => q.dias.forEach((d) => {
+      nd++; let t = nw(d.x + " " + d.w[5] + " " + d.p); const lido = {};
+      d.r.forEach((r) => c.TEXTO.passagem(r).forEach((p) => p.versos.forEach((v) => { t += nw(v.t); lido[r.split(" ")[0] + " " + p.cap + ":" + v.v] = 1; })));
+      if (Math.ceil(t / 180) !== d.m || d.m > 9) pm.push("dia " + nd + ": " + Math.ceil(t / 180) + " min, não " + d.m);
+      const [s, cv] = d.w[4].split(" "), [k, v] = cv.split(":"), f = og[s].c[k][v].map((i) => og[s].f[i].split("|")).filter((x) => x[2] === d.w[3]);
+      if (!lido[d.w[4]] || !f.length || !(f.some((x) => lim(x[0]) === lim(d.w[0])) || lim(c.ATLAS_LEX[d.w[3]][0]) === lim(d.w[0]))) pm.push("dia " + nd + ": palavra " + d.w[0]);
+      if (d.l && !fs.existsSync(path.join(ROOT, d.l[0].split("#")[0]))) pm.push("dia " + nd + ": " + d.l[0]);
+    }));
+    check("plano de leitura: 30 dias, com minutos e palavras conferidos", nd === 30 && !pm.length, pm.join(" · "));
     const lx = {}, mal = []; let pal = 0;
     c.ATLAS_LXX = (s, d) => { lx[s] = d; };
     fs.readdirSync(path.join(ROOT, "dados/lxx")).forEach((a) => carrega("dados/lxx/" + a));
