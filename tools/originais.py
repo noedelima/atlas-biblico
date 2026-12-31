@@ -55,7 +55,7 @@ for sig, vs in reserva.items():
     for r, ws in vs.items():
         if r not in livros[sig]: livros[sig][r] = ws; variantes.add((sig,) + r)
 glosas = {}
-for f in glob.glob(f"{RAIZ}/tools/glosas-*.txt"):
+for f in sorted(glob.glob(f"{RAIZ}/tools/glosas-*.txt")):
     for ln in open(f, encoding="utf8"):
         for par in ln.split("#")[0].split(";"):
             if "=" in par:
